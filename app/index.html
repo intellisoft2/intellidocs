@@ -148,6 +148,16 @@ pre.sql,pre.box{background:var(--panel-2);border:1px solid var(--line);border-ra
 
 .seg{display:flex;border:1px solid var(--line-2,#ddd);border-radius:10px;padding:3px;gap:3px;background:#f6f4fd}.seg button{flex:1;border:0;background:transparent;padding:8px 10px;border-radius:7px;font:inherit;font-weight:700;font-size:13px;color:#615d76;cursor:pointer}.seg button.on{background:#fff;color:#4b2fc9;box-shadow:0 1px 4px #2a1f6a1f}
 .plan-grid.g2{grid-template-columns:repeat(2,minmax(0,380px))}.plan-grid.g3{grid-template-columns:repeat(3,1fr)}@media(max-width:900px){.plan-grid.g2,.plan-grid.g3{grid-template-columns:1fr}}
+/* v1.2.1 workflow: next steps, getting-started guide, next-step bar, send wizard */
+.nexts{align-items:start}.guide h2{font-size:16px}.gsteps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.gsteps li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}.gsteps li>div{flex:1;min-width:0}.gsteps li.done{opacity:.62}.gsteps li.done b{text-decoration:line-through;text-decoration-color:#19a77e}
+.gnum{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:#efeafe;color:#4b2fc9;flex:none}.gsteps li.done .gnum{background:#e3f6ef;color:#12805f}
+.todo{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--line)}.todo .who{flex:1;min-width:0}.todo .who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.todo-empty{display:flex;gap:8px;align-items:center}
+.ticon{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800;flex:none;background:#efeafe;color:#4b2fc9}.ticon.k-fix,.ticon.k-revise{background:#fdecef;color:#b4233c}.ticon.k-sign_now,.ticon.k-done{background:#e3f6ef;color:#12805f}.ticon.k-submit,.ticon.k-wait_approval,.ticon.k-decide{background:#fff4dc;color:#946200}
+.nextbar{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fbfaff;margin:-4px 0 14px}.nextbar.k-fix,.nextbar.k-revise{background:#fff7f8;border-color:#f3c9d2}.nextbar.k-sign_now,.nextbar.k-done{background:#f3fbf8;border-color:#c8ebdd}
+.docbar{flex-wrap:nowrap}.docbar .title{min-width:120px;flex:1 1 auto}.docbar>.st,.docbar>.btn,.docbar>.dropdown{flex:none}@media(max-width:1100px){.docbar{flex-wrap:wrap}}
+.wiz{display:flex;gap:6px;margin:4px 0 16px;padding:0;list-style:none;counter-reset:w}.wiz li{flex:1;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--faint);border-top:3px solid var(--line);padding-top:8px;cursor:default}.wiz li .gnum{width:22px;height:22px;font-size:11px;background:#f1eff7;color:var(--faint)}.wiz li.on{color:#4b2fc9;border-color:#6d4ff0}.wiz li.on .gnum{background:#6d4ff0;color:#fff}.wiz li.done{color:#12805f;border-color:#19a77e}.wiz li.done .gnum{background:#e3f6ef;color:#12805f}.wiz li.done{cursor:pointer}
+.rv{display:grid;gap:10px}.rv .rvp{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px}.rv .rvp>div{flex:1}.chk{list-style:none;padding:0;margin:0;display:grid;gap:6px}.chk li{font-size:13px;display:flex;gap:8px}.chk li .ok{color:#12805f;font-weight:800}.chk li .no{color:#b4233c;font-weight:800}.chk li .wa{color:#946200;font-weight:800}
+.fchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.fchips span{font-size:11px;padding:2px 7px;border-radius:999px;background:#f1eefa;color:#4b2fc9;font-weight:700}
 </style>
 </head>
 <body>
@@ -296,7 +306,7 @@ var FieldCore = (function () {
 (function () {
 'use strict';
 var API_URL = 'https://script.google.com/macros/s/AKfycbwOKXG-Hucgd1ORGfHhps-ystEZ6H_tBmFRYt70b75qHsLUAFX8eFInp4t01zKTOl2DzQ/exec';
-var VERSION = '1.2.0';
+var VERSION = '1.2.1';
 var LOGO = 'data:image/png;base64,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';
 var SITE = 'https://docs.intellisoft-tech.com';
 var S = { token: null, session: null, route: 'overview', dirty: false, users: null };
@@ -600,9 +610,11 @@ function vOverview(v) {
   call('overview.get').then(function (r) {
     if (S.route !== 'overview') return;
     var k = r.kpis, u = S.session.user, hr = new Date().getHours();
+    if (r.envelopesUsed != null) S.session.org.envelopesUsed = r.envelopesUsed;
     var list = function (rows, empty, fn) { return rows.length ? rows.map(fn).join('') : '<div class="empty small">' + empty + '</div>'; };
     v.innerHTML = banner() +
       '<div class="welcome"><div><h2>Good ' + (hr < 12 ? 'morning' : hr < 18 ? 'afternoon' : 'evening') + ', ' + esc(u.name.split(' ')[0]) + '</h2><p>' + (r.myApprovals ? r.myApprovals + ' document' + (r.myApprovals > 1 ? 's' : '') + ' waiting for your approval · ' : '') + k.outForSignature + ' out for signature · ' + r.obligations.length + ' obligations due in the next 30 days</p></div><div class="row">' + (r.myApprovals ? '<a class="btn" href="#approvals">Review approvals</a>' : '') + (perm('docs.edit') ? '<button class="btn" id="ovNew">＋ New document</button>' : '') + '</div></div>' +
+      nextStepsCard(r) +
       '<div class="kpis"><div class="kpi violet"><div class="l">Documents</div><div class="v">' + k.documents + '</div><div class="s">' + k.drafts + ' drafts · ' + k.inReview + ' in review</div></div><div class="kpi amber"><div class="l">Out for signature</div><div class="v">' + k.outForSignature + '</div><div class="s">awaiting signers</div></div><div class="kpi teal"><div class="l">Completion rate</div><div class="v">' + k.completionRate + '%</div><div class="s">' + k.completed30 + ' completed in 30 days</div></div><div class="kpi"><div class="l">Avg. send → signed</div><div class="v">' + k.avgCycleDays + 'd</div><div class="s">cycle time</div></div><div class="kpi"><div class="l">Executed contract value</div><div class="v">' + money(k.contractValue) + '</div><div class="s">' + k.openObligations + ' open obligations</div></div></div>' +
       '<div class="grid2"><div class="card flush"><div class="card-head"><h2>Awaiting signatures</h2><a class="small" href="#agreements">All</a></div>' + list(r.awaitingOthers, 'Nothing out for signature.', function (e) { return '<div class="sigline" style="margin:8px 12px"><div class="who"><a href="#doc/' + esc(e.docId) + '/signing"><b>' + esc(e.title) + '</b></a><div class="xs faint">' + e.signed + ' of ' + e.signers + ' signed' + (e.next ? ' · waiting for ' + esc(e.next) : '') + ' · expires ' + day(e.expiresAt) + '</div></div>' + st(e.signed ? 'partially_signed' : 'sent') + '</div>'; }) + '</div>' +
       '<div class="card flush"><div class="card-head"><h2>Obligations — next 30 days</h2><a class="small" href="#obligations">Calendar</a></div><div style="padding:10px 12px" class="cal">' + list(r.obligations, 'No obligations due in the next 30 days.', obRow) + '</div></div></div>' +
@@ -611,9 +623,48 @@ function vOverview(v) {
       '<div class="card flush"><div class="card-head"><h2>Recent activity</h2>' + (perm('audit') ? '<a class="small" href="#audit">Audit trail</a>' : '') + '</div><table class="tbl">' + r.activity.map(function (a) { return '<tr class="click" data-doc="' + esc(a.docId) + '"><td class="nowrap small faint">' + when(a.ts) + '</td><td class="small"><b>' + esc(a.actor) + '</b> ' + esc(ACTIONS[a.action] || a.action) + ' <b>' + esc(a.title) + '</b><div class="xs faint ellip" style="max-width:720px">' + esc(a.detail) + '</div></td></tr>'; }).join('') + '</table></div>';
     wireBanner();
     if ($('#ovNew')) $('#ovNew').onclick = function () { newDocModal(); };
+    wireNextSteps(v);
     $$('[data-doc]', v).forEach(function (row) { row.onclick = function () { location.hash = '#doc/' + row.dataset.doc; }; });
     wireObRows(v, function () { vOverview(v); });
   }).catch(fail(v));
+}
+/* ---------- Next steps (Overview) and the next-step bar (document) ---------- */
+var STEP_ICON = { sign_now: '✍', decide: '✓', fix: '!', revise: '↺', fields: '⌖', submit: '➜', send: '✉', wait_approval: '…', track: '◷', done: '✓' };
+function stepAction(n, docId) {
+  var lbl = { sign_now: 'Sign now', decide: 'Review', fix: 'See findings', revise: 'Open', fields: 'Place fields', submit: 'Submit', send: 'Send', track: 'Track', wait_approval: 'Open', done: 'Open' }[n.key] || 'Open';
+  return '<button class="btn sm' + (['sign_now', 'send', 'decide'].indexOf(n.key) >= 0 ? ' primary' : '') + '" data-step="' + esc(n.key) + '" data-sdoc="' + esc(docId) + '" data-tab="' + esc(n.tab || '') + '" data-rid="' + esc(n.recipientId || '') + '">' + lbl + '</button>';
+}
+function nextStepsCard(r) {
+  var st0 = r.started || {}, todo = r.todo || [];
+  var steps = [
+    ['documents', 'Create or upload a document', 'Start from a template, import a Word file or upload a PDF to sign.', 'new'],
+    ['sent', 'Send it for signature', 'Add who signs; IntelliDocs places a signature block if you did not add fields.', todo.filter(function (t) { return t.key === 'send'; })[0] ? 'send:' + todo.filter(function (t) { return t.key === 'send'; })[0].docId : 'new'],
+    ['completed', 'Get it signed', 'Signers sign from the email link on any device; you get the executed PDF and certificate.', 'agreements'],
+    ['team', st0.individual ? 'Add your logo' : 'Invite your team', st0.individual ? 'Your logo and colours appear on signing pages and emails.' : 'Colleagues can draft, approve and send. Approval policies apply once someone else can approve.', st0.individual ? 'settings' : 'users']
+  ];
+  var showGuide = !st0.demo && !st0.completed;
+  var doneN = steps.filter(function (x) { return st0[x[0] === 'team' && st0.individual ? 'brand' : x[0]]; }).length;
+  var guide = showGuide ? '<div class="card guide"><div class="row sp"><h2 style="margin:0">Get started</h2><span class="xs faint">' + doneN + ' of 4 done</span></div><ol class="gsteps">' + steps.map(function (x, i) {
+    var done = st0[x[0] === 'team' && st0.individual ? 'brand' : x[0]];
+    return '<li class="' + (done ? 'done' : '') + '"><span class="gnum">' + (done ? '✓' : i + 1) + '</span><div><b>' + esc(x[1]) + '</b><div class="xs faint">' + esc(x[2]) + '</div></div>' + (done ? '' : '<button class="btn sm" data-guide="' + esc(x[3]) + '">' + (i === 0 ? 'New document' : i === 1 ? 'Send' : i === 2 ? 'Signatures' : st0.individual ? 'Branding' : 'People') + '</button>') + '</li>';
+  }).join('') + '</ol></div>' : '';
+  var list = todo.length ? '<div class="card flush"><div class="card-head"><h2>Your next steps</h2><span class="xs faint">' + todo.length + ' item' + (todo.length > 1 ? 's' : '') + '</span></div>' + todo.map(function (t) {
+    return '<div class="todo"><span class="ticon k-' + esc(t.key) + '">' + (STEP_ICON[t.key] || '•') + '</span><div class="who"><a href="#doc/' + esc(t.docId) + (t.tab ? '/' + esc(t.tab) : '') + '"><b>' + esc(t.title) + '</b></a><div class="xs faint">' + esc(t.label) + (t.hint ? ' · ' + esc(t.hint) : '') + '</div></div>' + stepAction(t, t.docId) + '</div>';
+  }).join('') + '</div>' : (showGuide ? '' : '<div class="card todo-empty"><b>You are all caught up.</b> <span class="small muted">Nothing needs your action right now.</span></div>');
+  return showGuide ? '<div class="grid2 nexts">' + guide + list + '</div>' : list;
+}
+function goStep(key, docId, tab, rid, btn) {
+  if (key === 'sign_now') { var w = window.open('', '_blank'); act(btn, call('envelopes.signNow', { docId: docId })).then(function (x) { var url = signUrl(x.token); if (w) w.location = url; else location.href = url; }).catch(function () { if (w) w.close(); }); return; }
+  if (key === 'send') { call('docs.get', { id: docId }).then(function (d) { S.doc = d; sendModal(d); }).catch(function (e) { toast(e.message, true); }); return; }
+  location.hash = '#doc/' + docId + (tab ? '/' + tab : '');
+}
+function wireNextSteps(root) {
+  $$('[data-step]', root).forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); goStep(b.dataset.step, b.dataset.sdoc, b.dataset.tab, b.dataset.rid, b); }; });
+  $$('[data-guide]', root).forEach(function (b) { b.onclick = function () { var g = b.dataset.guide; if (g === 'new') return newDocModal(); if (g.indexOf('send:') === 0) return goStep('send', g.slice(5)); location.hash = '#' + g; }; });
+}
+function nextBar(d) {
+  var n = d.nextStep || {}; if (!n.key || n.key === 'none') return '';
+  return '<div class="nextbar k-' + esc(n.key) + '"><span class="ticon k-' + esc(n.key) + '">' + (STEP_ICON[n.key] || '•') + '</span><div class="grow"><b>Next: ' + esc(n.label) + '</b>' + (n.hint ? '<div class="small muted">' + esc(n.hint) + '</div>' : '') + '</div>' + (n.can === false || ['done', 'send', 'submit'].indexOf(n.key) >= 0 ? '' : stepAction(n, d.id)) + '</div>';
 }
 function obRow(o) {
   var d = o.dueDate ? new Date(o.dueDate + 'T12:00:00Z') : null;
@@ -737,14 +788,15 @@ function vDoc(v, id, tab) {
     var me = S.session.user, editable = d.canEdit;
     tab = tab || ({ in_review: 'approval', sent: 'signing', partially_signed: 'signing', completed: 'evidence', declined: 'signing', voided: 'signing' })[d.status] || 'review';
     var primary = '';
-    if (['draft', 'changes_requested'].indexOf(d.status) >= 0 && editable) primary = '<button class="btn" data-go="approval">Submit for approval</button>' + (d.canSend ? '<button class="btn primary" id="sendBtn">Send for signature</button>' : '');
+    var nk = (d.nextStep || {}).key;
+    if (['draft', 'changes_requested'].indexOf(d.status) >= 0 && (editable || d.canPlaceFields)) primary = (nk === 'submit' ? '<button class="btn primary" data-go="approval">Submit for approval</button>' : '') + (d.canSend ? '<button class="btn' + (nk === 'submit' || nk === 'fix' ? '' : ' primary') + '" id="sendBtn">Send for signature</button>' : '');
     else if (d.status === 'approved' && d.canSend) primary = '<button class="btn primary" id="sendBtn">Send for signature</button>';
     else if (d.status === 'in_review') primary = '<button class="btn primary" data-go="approval">Approval status</button>';
     else if (d.status === 'sent' || d.status === 'partially_signed') primary = '<button class="btn primary" data-go="signing">Signing status</button>';
     else if (d.status === 'completed' && d.signedPdf) primary = '<button class="btn primary" id="dlExec">⤓ Executed PDF</button>';
     v.innerHTML = banner() + '<div class="docbar"><input class="title" id="dTitle" value="' + esc(d.title) + '"' + (editable || perm('docs.edit') ? '' : ' readonly') + ' aria-label="Document title">' + st(d.status, d.statusLabel) + (d.access === 'restricted' ? st('warn', '🔒 Restricted') : '') + (d.onHold ? st('denied', 'Legal hold') : '') +
       '<span class="xs faint mono" title="SHA-256 of the current version">v' + d.currentVersion + ' · ' + esc(d.contentHash.slice(0, 10)) + '…</span><span class="grow"></span>' + (editable ? '<button class="btn" id="saveBtn" disabled>Saved</button>' : '') + primary +
-      '<span class="dropdown"><button class="btn" id="expBtn">Export ▾</button></span><span class="dropdown"><button class="btn ghost" id="moreBtn">⋯</button></span></div>' + lifecycle(d) +
+      '<span class="dropdown"><button class="btn" id="expBtn">Export ▾</button></span><span class="dropdown"><button class="btn ghost" id="moreBtn" aria-label="More actions">⋯</button></span></div>' + lifecycle(d) + nextBar(d) +
       '<div class="ws"><div>' + (editable ? toolbarHtml() : '') + '<div class="paper-wrap' + (editable ? '' : ' ro') + '"><div class="paper" id="paper"' + (editable ? ' contenteditable="true" spellcheck="true"' : '') + '>' + toEditor(d.content) + '</div></div>' +
       (!editable && !d.editableStatus ? '<p class="help" style="text-align:center">' + esc(d.statusLabel) + ' documents are read-only.' + (d.status === 'in_review' ? ' Withdraw from review to edit.' : d.status === 'sent' || d.status === 'partially_signed' ? ' Void the envelope to edit.' : '') + '</p>' : '') + '</div>' +
       '<aside class="panel"><div class="ptabs">' + PTABS.map(function (t) { var n = t[0] === 'review' && d.findings.high ? '<span class="n r">' + d.findings.high + '</span>' : t[0] === 'comments' && d.comments ? '<span class="n">' + d.comments + '</span>' : t[0] === 'obligations' && d.obligations ? '<span class="n">' + d.obligations + '</span>' : ''; return '<button class="ptab" data-t="' + t[0] + '">' + t[1] + n + '</button>'; }).join('') + '</div><div class="ppane" id="pp"></div></aside></div>';
@@ -754,6 +806,7 @@ function vDoc(v, id, tab) {
     if (d.format === 'pdf') esPdfEditor($('.paper-wrap', v), d, function () { vDoc(v, d.id, tab); });
     $('#dTitle').onchange = function () { var t = this.value.trim(); if (t.length < 2) return; call('docs.updateMeta', { id: d.id, title: t }).then(function () { toast('Title saved'); title(t); }).catch(function (e) { toast(e.message, true); }); };
     $$('[data-go]', v).forEach(function (b) { b.onclick = function () { showTab(b.dataset.go); }; });
+    $$('.nextbar [data-step]', v).forEach(function (b) { b.onclick = function () { var k = b.dataset.step; if (k === 'send') { if (S.dirty) return toast('Save your changes first.', true); return sendModal(d); } if (k === 'fields') { var pe = $('.pdfed, .pdf-editor, .es-editor', v); if (pe) pe.scrollIntoView({ behavior: 'smooth' }); return; } if (k === 'sign_now') return goStep(k, d.id, '', b.dataset.rid, b); if (b.dataset.tab) showTab(b.dataset.tab); }; });
     if ($('#sendBtn')) $('#sendBtn').onclick = function () { if (S.dirty) return toast('Save your changes first.', true); sendModal(d); };
     if ($('#dlExec')) $('#dlExec').onclick = function () { act(this, call('docs.export', { id: d.id, format: 'executed' })).then(function (x) { downloadB64(x.name, x.mime, x.base64); }).catch(function () {}); };
     var exp = function (fmt) { act($('#expBtn'), call('docs.export', { id: d.id, format: fmt })).then(function (x) { downloadB64(x.name, x.mime, x.base64); }).catch(function () {}); };
@@ -1440,7 +1493,7 @@ function esCss() {
   if (document.getElementById('esCss')) return;
   var s = document.createElement('style'); s.id = 'esCss';
   s.textContent = '.estabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.estabs button{border:1px solid var(--line-2);background:#fff;border-radius:20px;padding:6px 14px;cursor:pointer;font:inherit;font-size:13px}.estabs button.on{background:#5635df;color:#fff;border-color:#5635df}' +
-    '.rc2{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;background:#fff}.rc2 .r1{display:grid;grid-template-columns:1.2fr 1.5fr 1fr .55fr .55fr auto;gap:6px;align-items:center}.rc2 details{margin-top:6px}.rc2 summary{cursor:pointer;font-size:12px;color:var(--dim)}.rc2 .r2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}' +
+    '.rc2{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;background:#fff}.rc2 .r1{display:grid;grid-template-columns:1.2fr 1.5fr 1fr .45fr .85fr auto;gap:6px;align-items:center}.rc2 details{margin-top:6px}.rc2 summary{cursor:pointer;font-size:12px;color:var(--dim)}.rc2 .r2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}' +
     '@media(max-width:760px){.rc2 .r1,.rc2 .r2{grid-template-columns:1fr 1fr}}' +
     '.pdfbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:10px;position:sticky;top:0;z-index:5}.pdfbar .tb{border:1px solid var(--line-2);background:#fff;border-radius:8px;padding:4px 9px;font:inherit;font-size:12.5px;cursor:grab}.pdfbar .tb.on{background:#5635df;color:#fff;border-color:#5635df}' +
     '.pdfpages{background:#eceaf3;padding:12px;border-radius:10px;max-height:80vh;overflow:auto}.pdfpg{position:relative;margin:0 auto 14px;box-shadow:0 2px 10px #0002;background:#fff;max-width:900px}.pdfpg canvas{display:block;width:100%;height:auto}.pdfpg .ov{position:absolute;left:0;top:0;right:0;bottom:0}.pdfpg .pn{position:absolute;right:6px;bottom:4px;font-size:11px;color:#888}.placing .ov{cursor:crosshair}' +
@@ -1824,9 +1877,14 @@ function sendModal(d) {
     var langs = c.langs || [];
     var rows = slots.map(function (sl, i) { return { name: i === 0 && slots.length > 1 ? me.name : (i === slots.length - 1 && cp.counterpartyEmail ? cp.counterparty || '' : ''), email: i === 0 && slots.length > 1 ? me.email : (i === slots.length - 1 ? cp.counterpartyEmail || '' : ''), role: 'signer', order: i + 1, slot: sl }; });
     var roleOpts = [['signer', 'Signer'], ['editor', 'Reviews & suggests edits'], ['cc', 'Receives copy'], ['viewer', 'Viewer']].concat(c.notaries && c.notaries.length ? [['notary', 'Notary public']] : []);
+    var slotChoices = function (sel) {
+      var n = Math.max(slots.length ? Math.max.apply(null, slots) : 1, rows.filter(function (r) { return r.role === 'signer' || r.role === 'notary'; }).length, Number(sel) || 0), out = '';
+      for (var k = 1; k <= Math.min(25, n); k++) out += '<option value="' + k + '"' + (Number(sel) === k ? ' selected' : '') + '>Signer ' + k + (slots.indexOf(k) >= 0 || !c.fieldCount ? '' : ' (no fields)') + '</option>';
+      return out;
+    };
     var rowHtml = function (r, i) {
       var more = !!(r.accessCode || r.phone || r.sms || r.idv || r.inPerson || r.delayHours || r.requestAttachments || r.lang);
-      return '<div class="rc2" data-i="' + i + '"><div class="r1"><input type="text" name="name" placeholder="Name" value="' + esc(r.name || '') + '"><input type="email" name="email" placeholder="Email" value="' + esc(r.email || '') + '"' + (r.role === 'notary' ? ' list="esNotaries"' : '') + '><select name="role">' + esOpts(roleOpts, r.role) + '</select><input type="number" name="order" min="1" max="25" value="' + esc(r.order || i + 1) + '" title="Order"><input type="number" name="slot" min="1" max="25" value="' + esc(r.slot || '') + '" title="Signer #"' + (r.role === 'signer' || r.role === 'notary' ? '' : ' disabled') + '><button type="button" class="btn sm ghost" data-rm="' + i + '" aria-label="Remove">✕</button></div>' +
+      return '<div class="rc2" data-i="' + i + '"><div class="r1"><input type="text" name="name" placeholder="Name" value="' + esc(r.name || '') + '"><input type="email" name="email" placeholder="Email" value="' + esc(r.email || '') + '"' + (r.role === 'notary' ? ' list="esNotaries"' : '') + '><select name="role">' + esOpts(roleOpts, r.role) + '</select><input type="number" name="order" min="1" max="25" value="' + esc(r.order || i + 1) + '" title="Order">' + (r.role === 'signer' || r.role === 'notary' ? '<select name="slot" title="Which signer’s fields this person fills">' + slotChoices(r.slot) + '</select>' : '<select name="slot" disabled><option value="">—</option></select>') + '<button type="button" class="btn sm ghost" data-rm="' + i + '" aria-label="Remove">✕</button></div>' +
         '<details' + (more ? ' open' : '') + '><summary>More options for this person</summary><div class="r2">' +
         '<label class="xs faint">Access code<input type="text" name="accessCode" value="' + esc(r.accessCode || '') + '" placeholder="Shared by phone"></label>' +
         '<label class="xs faint">Mobile number<input type="tel" name="phone" value="' + esc(r.phone || '') + '" placeholder="+1 555 123 4567"></label>' +
@@ -1867,42 +1925,106 @@ function sendModal(d) {
         var amt = Number(a.value); if (!amt) return null;
         return { amount: amt, currency: $('#' + prefix + 'PayC', m).value, slot: Number($('#' + prefix + 'PayS', m).value) || 1, description: $('#' + prefix + 'PayD', m).value };
       };
+      var wstep = 1;
+      var FT = { signature: 'Signature', initials: 'Initials', date: 'Date', name: 'Name', email: 'Email', title: 'Title', company: 'Company', text: 'Text', checkbox: 'Checkbox', dropdown: 'Dropdown', radio: 'Choice', number: 'Number', currency: 'Amount', dateinput: 'Date', attachment: 'Attachment', calc: 'Calculated', seal: 'Seal', note: 'Note' };
+      var fieldChips = function (slot) { var sm = (c.fieldSummary || {})[String(slot)] || {}, ks = Object.keys(sm); return ks.length ? '<div class="fchips">' + ks.map(function (k) { return '<span>' + esc((FT[k] || k) + (sm[k] > 1 ? ' ×' + sm[k] : '')) + '</span>'; }).join('') + '</div>' : '<div class="xs faint">No fields yet — a signature block with name and date is added at the end.</div>'; };
+      var payloadOne = function () {
+        collect();
+        var p = { docId: d.id, routing: $('#smRt', m).value, subject: $('#smSubj', m).value, message: $('#smMsg', m).value, expiresDays: Number($('#smExp', m).value), remindDays: Number($('#smRem', m).value), lang: $('#smLang', m).value,
+          recipients: rows.filter(function (r) { return r.email || r.name; }).map(function (r) { var sign = r.role === 'signer' || r.role === 'notary'; return { name: r.name, email: r.email, role: r.role, order: Number(r.order) || 1, slot: sign ? Number(r.slot) || 0 : 0, accessCode: r.accessCode, phone: r.phone, sms: !!r.sms, idv: sign && !!r.idv, inPerson: sign && !!r.inPerson, hostEmail: r.inPerson ? r.hostEmail : '', delayHours: Number(r.delayHours) || 0, requestAttachments: r.requestAttachments, lang: r.lang }; }) };
+        var at = $('#smAt', m).value; if (at) { var dt0 = new Date(at); if (isNaN(dt0) || dt0.getTime() < Date.now() + 4 * 60000) throw new Error('Choose a sending time at least 5 minutes from now.'); p.sendAt = dt0.toISOString(); }
+        if ($('#smAs', m) && $('#smAs', m).value) p.sendAs = $('#smAs', m).value;
+        var pay = payment('sm'); if (pay) p.payment = pay;
+        if ($('#smAct', m) && p.recipients.some(function (r) { return r.role === 'notary'; })) { p.notaryAct = $('#smAct', m).value; if ($('#smNs', m).value) p.notarySessionUrl = $('#smNs', m).value.trim(); }
+        var crm = {}, sf = $('#smSf', m).value.trim(), hi = $('#smHi', m).value.trim();
+        if (sf) { if (!/^[A-Za-z0-9]{15}([A-Za-z0-9]{3})?$/.test(sf)) throw new Error('A Salesforce record ID has 15 or 18 letters and digits.'); crm.salesforce = sf; }
+        if (hi) { if (!/^\d{1,20}$/.test(hi)) throw new Error('A HubSpot record ID is a number.'); crm.hubspot = { type: $('#smHt', m).value, id: hi }; }
+        if (Object.keys(crm).length) p.crm = crm;
+        return p;
+      };
+      /** Step 1 checks: everyone named, valid emails, at least one signer, every field slot has a signer. */
+      var checkPeople = function () {
+        collect();
+        var list = rows.filter(function (r) { return r.email || r.name; }), signers = list.filter(function (r) { return r.role === 'signer' || r.role === 'notary'; });
+        if (!signers.length) return 'Add at least one signer.';
+        for (var i = 0; i < list.length; i++) { var r = list[i]; if (!r.name || r.name.trim().length < 2) return 'Enter a name for recipient ' + (i + 1) + '.'; if (!r.inPerson && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email || '')) return 'Enter a valid email for ' + (r.name || 'recipient ' + (i + 1)) + (r.role === 'signer' ? ' (or tick “Signs in person” under More options)' : '') + '.'; if (r.sms && !r.phone) return 'Enter a mobile number for ' + r.name + ' to receive the text-message code.'; }
+        var have = {}; signers.forEach(function (r) { have[Number(r.slot) || 0] = 1; });
+        var orphan = (c.slots || []).filter(function (sl) { return !have[sl]; });
+        if (orphan.length && c.fieldCount) return 'The document has fields for signer ' + orphan.join(', ') + ' — assign a person to ' + (orphan.length > 1 ? 'those numbers' : 'that number') + ' (“Fills fields for”).';
+        var dup = {}; for (var j = 0; j < signers.length; j++) { var sl = Number(signers[j].slot) || 0; if (dup[sl]) return 'Two signers fill the fields for signer ' + sl + '. Give each signer a different number.'; dup[sl] = 1; }
+        return '';
+      };
+      var review = function () {
+        var p; try { p = payloadOne(); } catch (e) { return '<div class="banner" style="background:#fff6f8;border-color:#f2b8c4"><span>' + esc(e.message) + '</span></div>'; }
+        var signers = p.recipients.filter(function (r) { return r.role === 'signer' || r.role === 'notary'; });
+        var seq = p.routing === 'sequential', ordered = p.recipients.slice().sort(function (a, b) { return a.order - b.order; });
+        var roleName = { signer: 'Signs', notary: 'Notarizes', editor: 'Reviews and may suggest edits', cc: 'Gets a copy when complete', viewer: 'Can view' };
+        var checks = [
+          [!c.blockedByRisk, 'Playbook review', c.blockedByRisk ? 'High-risk findings block sending: ' + c.high.join(', ') : 'No blocking findings'],
+          [!c.needApproval, 'Approval', c.needApproval ? 'Needs ' + c.steps.join(' → ') : (c.approvalSkipped && c.approvalSkipped.length ? 'Skipped: ' + c.approvalSkipped[0] : 'Not required or already approved'), c.approvalSkipped && c.approvalSkipped.length && !c.needApproval ? 'wa' : ''],
+          [true, 'Fields', c.fieldCount ? c.fieldCount + ' field' + (c.fieldCount > 1 ? 's' : '') + ' for signer ' + c.slots.join(', ') : 'A signature block is added for each signer'],
+          [c.quota.next !== 'blocked', 'Envelopes', c.quota.next === 'blocked' ? 'Your plan’s envelope limit is reached' : (c.quota.limit ? (c.quota.used + 1) + ' of ' + c.quota.limit + ' this period' : 'Unlimited') + (c.quota.next === 'overage' || c.quota.next === 'metered' ? ' · this one is billed ' + money(c.quota.rate) : '')]
+        ];
+        return '<div class="rv"><div><h3 style="margin:0 0 8px">' + esc(p.subject || d.title) + '</h3><p class="small muted" style="margin:0">' + (seq ? 'One at a time, in the order below.' : 'Everyone at once.') + (p.sendAt ? ' Sends ' + esc(dt(p.sendAt)) + '.' : ' Sends now.') + ' Expires after ' + esc(p.expiresDays) + ' days' + (p.remindDays ? ', reminders every ' + esc(p.remindDays) + ' days' : ', no reminders') + '.' + (p.payment ? ' Collects ' + esc(p.payment.fromQuote ? 'the quote total' : FieldCore.fmtMoney(p.payment.amount, p.payment.currency)) + ' from signer ' + esc(p.payment.slot) + '.' : '') + '</p></div>' +
+          ordered.map(function (r, i) {
+            var sign = r.role === 'signer' || r.role === 'notary', extras = [];
+            if (r.accessCode) extras.push('access code'); if (r.sms) extras.push('text code to ' + r.phone); if (r.idv) extras.push('photo-ID check'); if (r.inPerson) extras.push('in person with ' + (r.hostEmail || 'you')); if (r.delayHours) extras.push('invited ' + r.delayHours + ' h after their turn'); if (r.requestAttachments) extras.push('uploads: ' + r.requestAttachments);
+            return '<div class="rvp"><span class="gnum">' + (seq ? r.order : '•') + '</span><div><b>' + esc(r.name) + '</b> <span class="small muted">' + esc(r.email || 'in person') + '</span><div class="small">' + esc(roleName[r.role] || r.role) + (sign ? ' · fills fields for signer ' + esc(r.slot) : '') + (extras.length ? ' · ' + esc(extras.join(' · ')) : '') + '</div>' + (sign ? fieldChips(r.slot) : '') + '</div></div>';
+          }).join('') +
+          '<div class="card" style="margin:0;padding:12px 14px"><b class="small">Before it goes out</b><ul class="chk" style="margin-top:8px">' + checks.map(function (x) { return '<li><span class="' + (x[3] || (x[0] ? 'ok' : 'no')) + '">' + (x[3] ? '!' : x[0] ? '✓' : '✕') + '</span><span><b>' + esc(x[1]) + ':</b> ' + esc(x[2]) + '</span></li>'; }).join('') + '</ul></div>' +
+          (p.message ? '<div class="small"><b>Message:</b> ' + esc(p.message) + '</div>' : '') + '</div>';
+      };
       var drawOne = function () {
-        body.innerHTML = '<p class="small muted">' + (c.fieldCount ? 'This document has fields for signer ' + esc(c.slots.join(', ')) + '. ' : 'No fields placed — a signature block is added for each signer. ') + 'Signer # matches the fields. In sequential routing, lower order numbers go first.</p>' +
-          '<div class="rc2 xs faint" style="border:0;padding:0 10px;margin:0;background:none"><div class="r1"><span>Name</span><span>Email</span><span>Role</span><span>Order</span><span>Signer #</span><span></span></div></div><div id="rcs"></div><button type="button" class="btn sm" id="addR">＋ Add recipient</button>' +
+        var skippedNote = c.approvalSkipped && c.approvalSkipped.length && !c.needApproval ? '<p class="help">ⓘ Approval step ' + esc(c.approvalSkipped.join(' ')) + '</p>' : '';
+        body.innerHTML = '<ol class="wiz" id="wiz"><li data-w="1"><span class="gnum">1</span>Recipients</li><li data-w="2"><span class="gnum">2</span>Message & options</li><li data-w="3"><span class="gnum">3</span>Review & send</li></ol>' +
+          '<div class="wpane" data-p="1"><p class="small muted">' + (c.fieldCount ? 'This document has fields for signer ' + esc(c.slots.join(', ')) + '. Choose who fills each one under “Fills fields for”.' : 'No fields placed — a signature block with name and date is added for each signer.') + (rows.length > 1 ? ' In sequential routing, lower order numbers go first.' : '') + '</p>' +
+          '<div class="rc2 xs faint" style="border:0;padding:0 10px;margin:0;background:none"><div class="r1"><span>Name</span><span>Email</span><span>Role</span><span>Order</span><span>Fills fields for</span><span></span></div></div><div id="rcs"></div><div class="row"><button type="button" class="btn sm" id="addR">＋ Add recipient</button><button type="button" class="btn sm ghost" id="addMe">＋ Add me</button></div>' +
           '<div class="grid2" style="margin-top:14px"><div class="field"><label class="f">Routing</label><select id="smRt"><option value="sequential">Sequential (in order)</option><option value="parallel">Parallel (all at once)</option></select></div>' +
-          (c.sendAs && c.sendAs.length ? '<div class="field"><label class="f">Send as</label><select id="smAs"><option value="">Myself</option>' + c.sendAs.map(function (u) { return '<option value="' + esc(u.id) + '">' + esc(u.name) + ' (on their behalf)</option>'; }).join('') + '</select></div>' : '<div></div>') + '</div>' +
-          common('sm') +
+          (c.sendAs && c.sendAs.length ? '<div class="field"><label class="f">Send as</label><select id="smAs"><option value="">Myself</option>' + c.sendAs.map(function (u) { return '<option value="' + esc(u.id) + '">' + esc(u.name) + ' (on their behalf)</option>'; }).join('') + '</select></div>' : '<div></div>') + '</div>' + skippedNote + '</div>' +
+          '<div class="wpane" data-p="2" hidden>' + common('sm') +
           '<details><summary class="small">Schedule for later</summary><div class="grid2" style="margin-top:8px"><div class="field"><label class="f">Send on</label><input type="datetime-local" id="smAt"></div><p class="help">Nothing goes out until then. You can send it early from the Signing tab.</p></div></details>' +
           payBlock('sm') +
           ((c.notaries || []).length ? '<details><summary class="small">Notarization</summary><div class="grid2" style="margin-top:8px"><div class="field"><label class="f">Notarial act</label><select id="smAct">' + esOpts([['acknowledgment', 'Acknowledgment'], ['jurat', 'Jurat (sworn statement)'], ['oath', 'Oath or affirmation'], ['copy_certification', 'Copy certification'], ['signature_witnessing', 'Signature witnessing']], 'acknowledgment') + '</select></div><div class="field"><label class="f">Video session link (for remote notarization)</label><input type="url" id="smNs" placeholder="https://"></div></div><p class="help">Add the notary as a recipient with the role “Notary public”. They sign last and complete the notarial certificate and journal entry.</p></details>' : '') +
-          '<details><summary class="small">Link to a CRM record</summary><div class="grid3" style="margin-top:8px"><div class="field"><label class="f">Salesforce record ID</label><input type="text" id="smSf" maxlength="18" placeholder="006…"></div><div class="field"><label class="f">HubSpot record</label><select id="smHt"><option value="deal">Deal</option><option value="contact">Contact</option><option value="company">Company</option></select></div><div class="field"><label class="f">HubSpot ID</label><input type="text" id="smHi" inputmode="numeric"></div></div><p class="help">When it’s signed, the status and executed PDF go to the connected app.</p></details>' +
-          '<div class="row" style="justify-content:flex-end;margin-top:10px"><button type="button" class="btn" id="smCancel">Cancel</button><button type="button" class="btn primary" id="smGo"' + (blocked ? ' disabled' : '') + '>Send</button></div>';
+          '<details><summary class="small">Link to a CRM record</summary><div class="grid3" style="margin-top:8px"><div class="field"><label class="f">Salesforce record ID</label><input type="text" id="smSf" maxlength="18" placeholder="006…"></div><div class="field"><label class="f">HubSpot record</label><select id="smHt"><option value="deal">Deal</option><option value="contact">Contact</option><option value="company">Company</option></select></div><div class="field"><label class="f">HubSpot ID</label><input type="text" id="smHi" inputmode="numeric"></div></div><p class="help">When it’s signed, the status and executed PDF go to the connected app.</p></details></div>' +
+          '<div class="wpane" data-p="3" hidden><div id="rvBox"></div></div>' +
+          '<div class="row" style="justify-content:space-between;margin-top:14px"><button type="button" class="btn" id="smBack">Cancel</button><div class="row"><span class="xs faint" id="wHint"></span><button type="button" class="btn primary" id="smNext">Next</button></div></div>';
         drawRows();
         $('#addR', m).onclick = function () { collect(); var mx = rows.reduce(function (s, r) { return Math.max(s, Number(r.slot) || 0); }, 0); rows.push({ name: '', email: '', role: 'signer', order: rows.length + 1, slot: mx + 1 }); drawRows(); };
-        $('#smCancel', m).onclick = close;
-        $('#smAt', m).onchange = function () { $('#smGo', m).textContent = this.value ? 'Schedule' : 'Send'; };
-        $('#smGo', m).onclick = function () {
-          collect();
-          var p = { docId: d.id, routing: $('#smRt', m).value, subject: $('#smSubj', m).value, message: $('#smMsg', m).value, expiresDays: Number($('#smExp', m).value), remindDays: Number($('#smRem', m).value), lang: $('#smLang', m).value,
-            recipients: rows.filter(function (r) { return r.email || r.name; }).map(function (r) { var sign = r.role === 'signer' || r.role === 'notary'; return { name: r.name, email: r.email, role: r.role, order: Number(r.order) || 1, slot: sign ? Number(r.slot) || 0 : 0, accessCode: r.accessCode, phone: r.phone, sms: !!r.sms, idv: sign && !!r.idv, inPerson: sign && !!r.inPerson, hostEmail: r.inPerson ? r.hostEmail : '', delayHours: Number(r.delayHours) || 0, requestAttachments: r.requestAttachments, lang: r.lang }; }) };
-          if (p.recipients.some(function (r) { return r.sms && !r.phone; })) return toast('Enter a mobile number for each person who gets a text-message code.', true);
-          var at = $('#smAt', m).value; if (at) { var dt0 = new Date(at); if (isNaN(dt0) || dt0.getTime() < Date.now() + 4 * 60000) return toast('Choose a time at least 5 minutes from now.', true); p.sendAt = dt0.toISOString(); }
-          if ($('#smAs', m) && $('#smAs', m).value) p.sendAs = $('#smAs', m).value;
-          var pay = payment('sm'); if (pay) p.payment = pay;
-          if ($('#smAct', m) && p.recipients.some(function (r) { return r.role === 'notary'; })) { p.notaryAct = $('#smAct', m).value; if ($('#smNs', m).value) p.notarySessionUrl = $('#smNs', m).value.trim(); }
-          var crm = {}, sf = $('#smSf', m).value.trim(), hi = $('#smHi', m).value.trim();
-          if (sf) { if (!/^[A-Za-z0-9]{15}([A-Za-z0-9]{3})?$/.test(sf)) return toast('A Salesforce record ID has 15 or 18 letters and digits.', true); crm.salesforce = sf; }
-          if (hi) { if (!/^\d{1,20}$/.test(hi)) return toast('A HubSpot record ID is a number.', true); crm.hubspot = { type: $('#smHt', m).value, id: hi }; }
-          if (Object.keys(crm).length) p.crm = crm;
+        /** Adds the sender as a signer: fills the first empty row, otherwise adds a row for the next signer number. */
+        $('#addMe', m).onclick = function () {
+          collect(); if (rows.some(function (r) { return (r.email || '').toLowerCase() === me.email.toLowerCase(); })) return toast('You are already on the list.');
+          var empty = rows.filter(function (r) { return !r.name && !r.email; })[0];
+          if (empty) { empty.name = me.name; empty.email = me.email; } else { var mx = rows.reduce(function (s, r) { return Math.max(s, Number(r.slot) || 0); }, 0); rows.push({ name: me.name, email: me.email, role: 'signer', order: rows.length + 1, slot: mx + 1 }); }
+          drawRows();
+        };
+        var go = function (n) {
+          if (n > wstep && wstep === 1) { var e1 = checkPeople(); if (e1) return toast(e1, true); }
+          if (n > wstep && wstep === 2) { try { payloadOne(); } catch (e2) { return toast(e2.message, true); } }
+          wstep = n;
+          $$('.wpane', m).forEach(function (x) { x.hidden = Number(x.dataset.p) !== n; });
+          $$('#wiz li', m).forEach(function (li) { var k = Number(li.dataset.w); li.className = k === n ? 'on' : k < n ? 'done' : ''; li.onclick = k < n ? function () { go(k); } : null; });
+          $('#smBack', m).textContent = n === 1 ? 'Cancel' : '← Back';
+          var nx = $('#smNext', m), sched = !!$('#smAt', m).value;
+          nx.textContent = n < 3 ? 'Next' : sched ? 'Schedule' : 'Send now'; nx.disabled = n === 3 && blocked;
+          $('#wHint', m).textContent = n === 3 && blocked ? (c.needApproval ? 'Submit for approval first' : 'Resolve the blocking findings first') : '';
+          if (n === 3) $('#rvBox', m).innerHTML = review();
+          var sc = m.closest('.modal') || m; if (sc.scrollTo) sc.scrollTo(0, 0);
+        };
+        $('#smBack', m).onclick = function () { if (wstep === 1) return close(); go(wstep - 1); };
+        $('#smNext', m).onclick = function () {
+          if (wstep < 3) return go(wstep + 1);
+          var p; try { p = payloadOne(); } catch (e) { return toast(e.message, true); }
           act(this, call('envelopes.send', p)).then(function (env) {
             close();
+            if (!S.session.org.demo) S.session.org.envelopesUsed = (Number(S.session.org.envelopesUsed) || 0) + 1;
             toast(p.sendAt ? 'Scheduled for ' + dt(p.sendAt) : env.demoNote ? 'Sent (demo — no emails)' : 'Sent for signature');
+            var meNext = (env.recipients || []).filter(function (r) { return r.email === me.email && (r.status === 'sent' || r.status === 'viewed'); })[0];
             var codes = p.recipients.filter(function (r) { return r.accessCode; }), inp = p.recipients.filter(function (r) { return r.inPerson; });
-            if (codes.length || inp.length) modal('<h2>Before they sign</h2>' + (codes.length ? '<p class="small">Give each signer their access code by phone or another channel — not by the same email.</p><ul>' + codes.map(function (r) { return '<li>' + esc(r.name) + ': <b class="mono">' + esc(r.accessCode) + '</b></li>'; }).join('') + '</ul>' : '') + (inp.length ? '<p class="small">In-person signers (' + esc(inp.map(function (r) { return r.name; }).join(', ')) + '): open the Signing tab and choose <b>Start in-person signing</b> next to their name when they’re with you.</p>' : ''));
+            if (codes.length || inp.length || meNext) modal('<h2>' + (p.sendAt ? 'Scheduled' : 'Sent') + '</h2>' + (meNext ? '<div class="nextbar k-sign_now"><span class="ticon k-sign_now">✍</span><div class="grow"><b>It’s your turn to sign</b><div class="small muted">You are the first signer. Sign now, and the next person is invited right after.</div></div><button class="btn sm primary" id="signMe">Sign now</button></div>' : '') + (codes.length ? '<p class="small">Give each signer their access code by phone or another channel — not by the same email.</p><ul>' + codes.map(function (r) { return '<li>' + esc(r.name) + ': <b class="mono">' + esc(r.accessCode) + '</b></li>'; }).join('') + '</ul>' : '') + (inp.length ? '<p class="small">In-person signers (' + esc(inp.map(function (r) { return r.name; }).join(', ')) + '): open the Signing tab and choose <b>Start in-person signing</b> next to their name when they’re with you.</p>' : ''), function (mm, close2) { var sb = $('#signMe', mm); if (sb) sb.onclick = function () { close2(); goStep('sign_now', d.id, '', '', sb); }; });
             location.hash = '#doc/' + d.id + '/signing';
           }).catch(function () {});
         };
+        go(1);
       };
       var bulk = { csv: '', parsed: null };
       var drawBulk = function () {
@@ -1934,6 +2056,7 @@ function sendModal(d) {
           confirmBox('Send ' + p.rows.length + ' copies?', 'Each person on the list gets their own copy to sign. Each copy counts as one envelope.', 'Send copies').then(function (y) {
             if (!y) return;
             act(btn, call('envelopes.bulk', p)).then(function (r) {
+              if (!S.session.org.demo) S.session.org.envelopesUsed = (Number(S.session.org.envelopesUsed) || 0) + r.sent.length;
               toast(r.sent.length + ' sent' + (r.errors.length ? ', ' + r.errors.length + ' skipped' : '') + (r.demoNote ? ' (demo — no emails)' : ''));
               $('#bkOut', m).innerHTML = '<div class="note-card" style="margin-top:10px"><b>' + r.sent.length + ' copies sent.</b>' + (r.errors.length ? '<br><span class="small">Skipped:</span><ul class="small">' + r.errors.map(function (er) { return '<li>Row ' + esc(er.row) + (er.email ? ' (' + esc(er.email) + ')' : '') + ': ' + esc(er.error || er.message || '') + '</li>'; }).join('') + '</ul>' : '') + '<p class="small">Track them under Agreements, or open any copy from Documents (tagged “bulk”).</p></div>';
               btn.disabled = true;

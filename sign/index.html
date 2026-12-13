@@ -53,7 +53,7 @@ select.lang{border:1px solid #d9d2ee;border-radius:8px;padding:5px 6px;font:13px
 .pill{display:inline-block;border-radius:20px;padding:2px 10px;font:700 12px "DM Sans",sans-serif;background:#efeafd;color:var(--brand)}.pill.ok{background:#e2f8ed;color:#087c60}
 .pages{max-width:900px;margin:0 auto}.pg{position:relative;margin:0 auto 16px;box-shadow:0 4px 24px #2d1d5c1a;background:#fff}.pg canvas.pdf{display:block;width:100%;height:auto;border:0;border-radius:0;background:#fff}
 .ov{position:absolute;inset:0}.pf{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:4px;overflow:visible}
-.pf>.f{width:100%;height:100%;min-height:0;padding:0 4px;justify-content:center;font-size:11px}.pf>.f input,.pf>.f select{width:100%;min-width:0;font-size:12px}
+.pf>.f{width:100%;height:100%;min-height:0;padding:0 4px;justify-content:center;font-size:11px;white-space:nowrap;overflow:hidden;line-height:1.1}.pf>.f input,.pf>.f select{width:100%;min-width:0;font-size:12px}
 .pf.filled{color:#1d1a2b;font:13px Georgia,serif;justify-content:flex-start;padding:0 2px}.pf.filled img{max-height:100%;max-width:100%}.pf.filled .sig{font:600 18px "Dancing Script",cursive;color:#2a1d7a}
 .pf.other{border:1px dashed #c9c0e6;background:#f6f3ff99;color:#8b87a0;font:600 10px "DM Sans",sans-serif;text-align:center}
 .pgno{position:absolute;right:8px;bottom:-18px;font-size:11px;color:var(--faint)}
@@ -209,7 +209,7 @@ var FieldCore = (function () {
   return { TYPES: TYPES, LABELS: LABELS, INPUT: INPUT, CUR: CUR, PATTERNS: PATTERNS, parseSpec: parseSpec, normalize: normalize, fromAnchor: fromAnchor, displayLabel: displayLabel, evalFormula: evalFormula, visible: visible, vars: vars, calcValue: calcValue, validate: validate, fmtMoney: fmtMoney, fmtNum: fmtNum, num: num, round: round, slugName: slugName };
 })();
 var I18N_STRINGS = {
-  en: {
+  en: { sign_by: 'Please sign by {date}',
     _name: 'English', loading: 'Loading…', error: 'Something went wrong', retry: 'Try again',
     code_title: 'Enter your access code', code_help: 'The sender gave you an access code by phone or another message.', code_label: 'Access code', cont: 'Continue', code_wrong: 'That code is not right.',
     sms_title: 'Confirm it’s you', sms_help: 'We’ll text a 6-digit code to {phone}.', sms_send: 'Text me a code', sms_enter: 'Enter the 6-digit code', sms_verify: 'Verify', sms_resend: 'Send a new code', sms_sent: 'Code sent.',
@@ -235,7 +235,7 @@ var I18N_STRINGS = {
     review_title: 'Review the text', review_help: 'You can approve the text as it is or suggest changes.', notary_title: 'Notarial act', notary_id: 'How you identified the signer(s)', notary_detail: 'ID details (type, issuing state, number ending)', notary_venue: 'Venue (county and state)', notary_fee: 'Fee charged', notary_attest: 'I performed this notarial act and the statements in the notarial certificate are true.', notary_session: 'Open the audio-video session', notary_remote: 'This was a remote notarization (audio-video)', notary_signers: 'Signers',
     upload_ok: 'File attached.', pay_cancelled: 'The payment was not completed.', quote_update: 'Update total', form_name: 'Your full name', form_email: 'Your email', open_doc: 'Open', back: 'Back', no_messages: 'No messages yet.', suggestion_status: 'Your suggestion: {status}', host_title: 'Hand the device back', choose_lang: 'Language'
   },
-  es: {
+  es: { sign_by: 'Firme antes del {date}',
     _name: 'Español', loading: 'Cargando…', error: 'Algo salió mal', retry: 'Reintentar',
     code_title: 'Introduzca su código de acceso', code_help: 'El remitente le dio un código de acceso por teléfono o por otro mensaje.', code_label: 'Código de acceso', cont: 'Continuar', code_wrong: 'El código no es correcto.',
     sms_title: 'Confirme que es usted', sms_help: 'Enviaremos un código de 6 dígitos a {phone}.', sms_send: 'Enviarme un código', sms_enter: 'Introduzca el código de 6 dígitos', sms_verify: 'Verificar', sms_resend: 'Enviar un código nuevo', sms_sent: 'Código enviado.',
@@ -259,7 +259,7 @@ var I18N_STRINGS = {
     room_title: 'Sala de negociación', room_post: 'Publicar', room_msg: 'Escriba un mensaje', room_docs: 'Documentos', room_open: 'Abrir', room_activity: 'Mensajes',
     approve_as_is: "Aprobar sin cambios", approved_title: "Gracias", approved_help: "Avisamos al remitente de que aprobó el texto.", paused_title: "Cambios en revisión", paused_help: "Alguien sugirió cambios. La firma continúa cuando el remitente los haya revisado.", review_title: "Revise el texto", review_help: "Puede aprobar el texto tal como está o sugerir cambios.", notary_title: "Acto notarial", notary_id: "Cómo identificó a los firmantes", notary_detail: "Datos del documento de identidad (tipo, estado emisor, últimos dígitos)", notary_venue: "Lugar (condado y estado)", notary_fee: "Honorarios cobrados", notary_attest: "Realicé este acto notarial y lo declarado en el certificado notarial es verdadero.", notary_session: "Abrir la sesión de audio y video", notary_remote: "Fue una notarización remota (audio y video)", notary_signers: "Firmantes", upload_ok: "Archivo adjuntado.", pay_cancelled: "El pago no se completó.", quote_update: "Actualizar total", form_name: "Su nombre completo", form_email: "Su correo electrónico", open_doc: "Abrir", back: "Volver", no_messages: "Aún no hay mensajes.", suggestion_status: "Su sugerencia: {status}", host_title: "Devuelva el dispositivo", choose_lang: "Idioma"
   },
-  fr: {
+  fr: { sign_by: 'À signer avant le {date}',
     _name: 'Français', loading: 'Chargement…', error: 'Une erreur est survenue', retry: 'Réessayer',
     code_title: 'Saisissez votre code d’accès', code_help: 'L’expéditeur vous a donné un code d’accès par téléphone ou par un autre message.', code_label: 'Code d’accès', cont: 'Continuer', code_wrong: 'Ce code est incorrect.',
     sms_title: 'Confirmez votre identité', sms_help: 'Nous allons envoyer un code à 6 chiffres au {phone}.', sms_send: 'M’envoyer un code', sms_enter: 'Saisissez le code à 6 chiffres', sms_verify: 'Vérifier', sms_resend: 'Envoyer un nouveau code', sms_sent: 'Code envoyé.',
@@ -283,7 +283,7 @@ var I18N_STRINGS = {
     room_title: 'Salle de négociation', room_post: 'Publier', room_msg: 'Écrire un message', room_docs: 'Documents', room_open: 'Ouvrir', room_activity: 'Messages',
     approve_as_is: "Approuver sans modification", approved_title: "Merci", approved_help: "Nous avons informé l’expéditeur que vous avez approuvé le texte.", paused_title: "Modifications en cours d’examen", paused_help: "Quelqu’un a proposé des modifications. La signature reprendra après leur examen par l’expéditeur.", review_title: "Relisez le texte", review_help: "Vous pouvez approuver le texte tel quel ou proposer des modifications.", notary_title: "Acte notarié", notary_id: "Comment vous avez identifié le ou les signataires", notary_detail: "Pièce d’identité (type, État émetteur, derniers chiffres)", notary_venue: "Lieu (comté et État)", notary_fee: "Honoraires perçus", notary_attest: "J’ai accompli cet acte notarié et les déclarations du certificat notarial sont exactes.", notary_session: "Ouvrir la session audio-vidéo", notary_remote: "Il s’agissait d’une notarisation à distance (audio-vidéo)", notary_signers: "Signataires", upload_ok: "Fichier joint.", pay_cancelled: "Le paiement n’a pas abouti.", quote_update: "Mettre à jour le total", form_name: "Votre nom complet", form_email: "Votre e-mail", open_doc: "Ouvrir", back: "Retour", no_messages: "Aucun message pour l’instant.", suggestion_status: "Votre proposition : {status}", host_title: "Rendez l’appareil", choose_lang: "Langue"
   },
-  de: {
+  de: { sign_by: 'Bitte unterschreiben bis {date}',
     _name: 'Deutsch', loading: 'Wird geladen…', error: 'Etwas ist schiefgelaufen', retry: 'Erneut versuchen',
     code_title: 'Zugangscode eingeben', code_help: 'Der Absender hat Ihnen einen Zugangscode telefonisch oder per Nachricht gegeben.', code_label: 'Zugangscode', cont: 'Weiter', code_wrong: 'Dieser Code ist nicht richtig.',
     sms_title: 'Bestätigen Sie Ihre Identität', sms_help: 'Wir senden einen 6-stelligen Code an {phone}.', sms_send: 'Code per SMS senden', sms_enter: '6-stelligen Code eingeben', sms_verify: 'Bestätigen', sms_resend: 'Neuen Code senden', sms_sent: 'Code gesendet.',
@@ -307,7 +307,7 @@ var I18N_STRINGS = {
     room_title: 'Verhandlungsraum', room_post: 'Senden', room_msg: 'Nachricht schreiben', room_docs: 'Dokumente', room_open: 'Öffnen', room_activity: 'Nachrichten',
     approve_as_is: "Ohne Änderungen genehmigen", approved_title: "Vielen Dank", approved_help: "Wir haben dem Absender mitgeteilt, dass Sie den Text genehmigt haben.", paused_title: "Änderungen werden geprüft", paused_help: "Jemand hat Änderungen vorgeschlagen. Die Unterzeichnung geht weiter, sobald der Absender sie geprüft hat.", review_title: "Text prüfen", review_help: "Sie können den Text so genehmigen oder Änderungen vorschlagen.", notary_title: "Notarielle Handlung", notary_id: "Wie Sie die Unterzeichner identifiziert haben", notary_detail: "Ausweisdaten (Art, ausstellender Staat, letzte Ziffern)", notary_venue: "Ort (County und Bundesstaat)", notary_fee: "Erhobene Gebühr", notary_attest: "Ich habe diese notarielle Handlung vorgenommen, und die Angaben in der notariellen Bescheinigung sind wahr.", notary_session: "Audio-Video-Sitzung öffnen", notary_remote: "Dies war eine Fernbeurkundung (Audio-Video)", notary_signers: "Unterzeichner", upload_ok: "Datei angehängt.", pay_cancelled: "Die Zahlung wurde nicht abgeschlossen.", quote_update: "Summe aktualisieren", form_name: "Ihr vollständiger Name", form_email: "Ihre E-Mail-Adresse", open_doc: "Öffnen", back: "Zurück", no_messages: "Noch keine Nachrichten.", suggestion_status: "Ihr Vorschlag: {status}", host_title: "Geben Sie das Gerät zurück", choose_lang: "Sprache"
   },
-  pt: {
+  pt: { sign_by: 'Assine até {date}',
     _name: 'Português', loading: 'Carregando…', error: 'Algo deu errado', retry: 'Tentar novamente',
     code_title: 'Digite seu código de acesso', code_help: 'O remetente forneceu um código de acesso por telefone ou outra mensagem.', code_label: 'Código de acesso', cont: 'Continuar', code_wrong: 'Esse código não está correto.',
     sms_title: 'Confirme que é você', sms_help: 'Enviaremos um código de 6 dígitos para {phone}.', sms_send: 'Enviar código por SMS', sms_enter: 'Digite o código de 6 dígitos', sms_verify: 'Verificar', sms_resend: 'Enviar novo código', sms_sent: 'Código enviado.',
@@ -441,7 +441,7 @@ function handoff(r) {
 }
 function consent(r) {
   var e = r.envelope;
-  screen1(head(r) + '<h1>' + esc(e.title) + '</h1><p class="muted">' + esc(T('from', { sender: e.sender, org: e.org })) + (e.sentBy ? ' · ' + esc(e.sentBy) : '') + (e.expiresAt ? ' · ' + new Date(e.expiresAt).toLocaleDateString(lang) : '') + '</p>' + (e.message ? '<p style="border-left:3px solid var(--brand);padding-left:12px;color:#514b69">' + esc(e.message) + '</p>' : '') +
+  screen1(head(r) + '<h1>' + esc(e.title) + '</h1><p class="muted">' + esc(T('from', { sender: e.sender, org: e.org })) + (e.sentBy ? ' · ' + esc(e.sentBy) : '') + (e.expiresAt ? ' · ' + esc(T('sign_by', { date: new Date(e.expiresAt).toLocaleDateString(lang, { year: 'numeric', month: 'long', day: 'numeric' }) })) : '') + '</p>' + (e.message ? '<p style="border-left:3px solid var(--brand);padding-left:12px;color:#514b69">' + esc(e.message) + '</p>' : '') +
     '<h3 style="font:800 15px Manrope,sans-serif">' + esc(T('consent_title')) + '</h3><div class="disc"><b>' + esc(r.disclosure[0]) + '</b>' + r.disclosure.slice(1).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div><div class="row" style="margin-top:14px"><button class="btn primary" id="go">' + esc(T('agree')) + '</button>' + (r.canSign ? '<button class="btn ghost" id="dec">' + esc(T('decline')) + '</button>' : '') + '</div>');
   $('#go').onclick = function () { var b = this; busy(b, true); call('sign.consent', { client: client() }).then(function () { r.consented = true; documentView(r); }).catch(function (er) { busy(b, false); toast(er.message, true); }); };
   if ($('#dec')) $('#dec').onclick = decline;
@@ -537,6 +537,7 @@ function redrawSigs() {
 function progress() {
   var req = requiredFields(), v = liveVars(), d = req.filter(function (f) { return fieldDone(f, v); }).length, left = req.length - d;
   if ($('#prog')) $('#prog').textContent = left ? T('left', { n: left }) : '✓';
+  if (window.requestAnimationFrame) requestAnimationFrame(fitFields);
   if ($('#fin')) $('#fin').className = 'btn ' + (left ? 'primary' : 'teal');
 }
 function next(scroll) {
@@ -583,6 +584,8 @@ function pdfView(r) {
     refresh(); setTimeout(function () { next(true); }, 300);
   }).catch(function (e) { $('#pages').innerHTML = '<div class="card bad">' + esc(e.message) + '</div>'; });
 }
+/** Shrinks the text in small PDF fields (for example a date in a narrow box) until it fits on one line. */
+function fitFields() { $$('.pf>.f').forEach(function (el) { el.style.fontSize = ''; var fs = parseFloat(getComputedStyle(el).fontSize) || 11; while (el.scrollWidth > el.clientWidth + 1 && fs > 7) { fs -= 0.5; el.style.fontSize = fs + 'px'; } }); }
 function place(d, f) { d.style.left = (f.x * 100) + '%'; d.style.top = (f.y * 100) + '%'; d.style.width = (f.w * 100) + '%'; d.style.height = (f.h * 100) + '%'; return d; }
 function drawPage(doc, n, width, box) {
   var pg = document.createElement('div'); pg.className = 'pg'; pg.dataset.page = n; pg.innerHTML = '<canvas class="pdf"></canvas><div class="ov" id="ov' + n + '"></div><span class="pgno">' + esc(T('page', { n: n })) + ' ' + esc(T('of')) + ' ' + doc.numPages + '</span>'; box.appendChild(pg);
