@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Review and sign · IntelliDocs</title>
+<link rel="icon" href="/brand/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#5635df;--ink:#211b3b;--dim:#615d76;--faint:#8b87a0;--line:#e7e3f2;--bg:#f2eff9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "DM Sans",system-ui,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.hb{max-width:1000px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font:800 17px Manrope,sans-serif;color:var(--ink);text-decoration:none}.brand img{width:26px;height:26px;border-radius:7px}.brand span{color:#6542e8}
+.grow{flex:1}.muted{color:var(--dim)}.faint{color:var(--faint)}.small{font-size:13px}.xs{font-size:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #d9d2ee;background:#fff;border-radius:10px;padding:9px 15px;font:700 14px "DM Sans",sans-serif;color:var(--ink);cursor:pointer;text-decoration:none}
+.btn.primary{background:linear-gradient(115deg,#5734dc,#7048ed);color:#fff;border-color:transparent;box-shadow:0 6px 16px #5635df30}.btn.teal{background:#087c60;border-color:#087c60;color:#fff}.btn:disabled{opacity:.5;cursor:default}.btn.ghost{background:transparent;border-color:transparent}
+main{max-width:1000px;margin:auto;padding:18px 14px 80px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:0 10px 30px #34205c10;max-width:640px;margin:30px auto}
+.card h1{font:800 24px/1.2 Manrope,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+input[type=text],input[type=password],textarea{width:100%;padding:11px 12px;border:1px solid #d9d2ee;border-radius:10px;font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px #5635df1f}
+.disc{background:#f8f6fd;border:1px solid var(--line);border-radius:12px;padding:12px 16px;max-height:280px;overflow:auto;font-size:13.5px;color:#3f3a59}.disc p{margin:0 0 8px}.disc b{display:block;margin-bottom:6px}
+.paper{background:#fff;max-width:820px;margin:0 auto;padding:54px 60px;box-shadow:0 4px 24px #2d1d5c1a;border-radius:4px;font:15.5px/1.65 Georgia,"Times New Roman",serif;color:#1d1a2b}
+.paper h1{font:800 25px/1.2 Manrope,sans-serif;margin:0 0 14px}.paper h2{font:800 18px Manrope,sans-serif;margin:22px 0 8px}.paper h3{font:800 15.5px Manrope,sans-serif;margin:18px 0 6px}.paper p{margin:0 0 12px}.paper table{border-collapse:collapse;width:100%}.paper td,.paper th{border:1px solid #d6d0e6;padding:7px 9px;vertical-align:top}.paper th{background:#f3f0fb;text-align:left}
+.paper .pending{color:#9b6a00;font:italic 13px "DM Sans",sans-serif;background:#fff8e6;border-radius:5px;padding:1px 6px}
+.paper .sig{font:600 26px "Dancing Script",cursive;color:#2a1d7a}.paper .sigimg{height:46px;vertical-align:bottom}.paper .fld{border-bottom:1px solid #6b6585;padding:0 6px}
+.f{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;border:2px dashed #e5a23b;background:#fff8e6;border-radius:8px;padding:4px 10px;font:700 13px "DM Sans",sans-serif;color:#7a5300;cursor:pointer;min-height:34px;scroll-margin:120px}
+.f.done{border:2px solid #19a77e;background:#effbf5;color:#065f46;cursor:pointer}.f.cur{box-shadow:0 0 0 4px #e5a23b55}.f input[type=text]{border:0;background:transparent;font:15px Georgia,serif;padding:2px 4px;min-width:150px;box-shadow:none}.f img{height:40px}.f .sig{font-size:24px}
+.f.req:after{content:'*';color:#b3263e}
+.bar{display:flex;align-items:center;gap:10px}.prog{font-size:13px;color:var(--dim)}
+.modal-bg{position:fixed;inset:0;background:#1b14306b;display:flex;align-items:flex-start;justify-content:center;padding:6vh 12px;z-index:50}.modal{background:#fff;border-radius:18px;padding:20px 22px;width:100%;max-width:560px}
+.tabs{display:flex;gap:18px;border-bottom:1px solid var(--line);margin:10px 0 14px}.tab{border:0;background:none;border-bottom:3px solid transparent;padding:8px 0;font:700 14px "DM Sans",sans-serif;color:var(--dim);cursor:pointer}.tab.on{color:var(--brand);border-color:var(--brand)}
+canvas{width:100%;height:170px;border:1px dashed #b9a8f3;border-radius:12px;background:#fdfcff;touch-action:none;display:block}
+.typed{font:600 40px "Dancing Script",cursive;color:#2a1d7a;border-bottom:2px solid #d9d2ee;padding:6px 4px;min-height:66px}
+.ok{background:#e2f8ed;color:#087c60;border-radius:12px;padding:12px 14px;font-weight:700}.bad{background:#fde9ee;color:#b3263e;border-radius:12px;padding:12px 14px}
+.hash{font:12px ui-monospace,Menlo,monospace;word-break:break-all;color:var(--dim)}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid #cbbcf7;border-top-color:var(--brand);border-radius:50%;animation:s .7s linear infinite;vertical-align:-3px}@keyframes s{to{transform:rotate(360deg)}}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#211b3b;color:#fff;border-radius:12px;padding:10px 16px;z-index:80;max-width:92vw}.toast.bad{background:#7d1a2c;color:#fff}
+@media(max-width:700px){.paper{padding:26px 18px;font-size:15px}.hb{padding:8px 10px}}
+</style>
+</head>
+<body>
+<header><div class="hb"><a class="brand" href="/"><img src="/brand/logo-192.png" alt=""><b>Intelli<span>Docs</span></b></a><span class="grow"></span><div class="bar" id="bar"></div></div></header>
+<main id="m"><div class="card"><span class="spin"></span> Loading your document…</div></main>
+<script>
+(function () {
+'use strict';
+var API_URL = 'https://script.google.com/macros/s/AKfycbwOKXG-Hucgd1ORGfHhps-ystEZ6H_tBmFRYt70b75qHsLUAFX8eFInp4t01zKTOl2DzQ/exec';
+var token = (location.hash.match(/t=([a-f0-9]{64})/) || location.search.match(/t=([a-f0-9]{64})/) || [])[1] || '';
+var code = '', S = {}, adopted = null, values = {};
+function $(s, el) { return (el || document).querySelector(s); }
+function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function toast(t, bad) { var el = $('.toast') || document.body.appendChild(Object.assign(document.createElement('div'), { className: 'toast' })); el.className = 'toast' + (bad ? ' bad' : ''); el.textContent = t; el.style.display = 'block'; clearTimeout(el._t); el._t = setTimeout(function () { el.style.display = 'none'; }, bad ? 6000 : 3000); }
+function client() { var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {} return { ua: navigator.userAgent, tz: tz, lang: navigator.language, screen: screen.width + 'x' + screen.height }; }
+function call(action, payload) {
+  payload = Object.assign({ token: token, code: code }, payload || {});
+  if (!/^https?:/.test(API_URL)) return Promise.reject(new Error('This page is not connected to the IntelliDocs service.'));
+  return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: action, payload: payload }), redirect: 'follow' })
+    .then(function (r) { return r.json(); }, function () { throw new Error('Could not reach IntelliDocs. Check your connection and try again.'); })
+    .then(function (r) { if (!r.ok) { var e = new Error(r.error || 'Request failed'); e.code = r.code; throw e; } return r.data; });
+}
+function screen1(html) { $('#bar').innerHTML = ''; $('#m').innerHTML = '<div class="card">' + html + '</div>'; }
+function today() { return new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }); }
+function initials(n) { return String(n || '').split(/\s+/).filter(Boolean).map(function (w) { return w[0].toUpperCase(); }).join('').slice(0, 4); }
+
+function load() {
+  if (!token) return screen1('<h1>Link not recognized</h1><p class="muted">Open the “Review and sign” button in your email again. The link must be complete.</p>');
+  call('sign.open').then(render).catch(function (e) { screen1('<h1>' + (e.code === 'auth' ? 'This link no longer works' : 'Something went wrong') + '</h1><p class="muted">' + esc(e.message) + '</p>'); });
+}
+function head(r) { return '<div class="xs faint" style="text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:#5635df">' + esc(r.envelope.org) + '</div>'; }
+function render(r) {
+  S = r; var e = r.envelope;
+  document.title = e.title + ' · IntelliDocs';
+  if (r.needCode) { screen1(head(r) + '<h1>' + esc(e.title) + '</h1><p class="muted">' + esc(e.sender) + ' protected this document with an access code. They will have shared it with you separately (for example by phone or text).</p><form id="cf"><input type="password" id="code" placeholder="Access code" autocomplete="one-time-code" autofocus><p><button class="btn primary">Continue</button></p></form>'); $('#cf').onsubmit = function (ev) { ev.preventDefault(); code = $('#code').value.trim(); call('sign.open').then(function (x) { if (x.needCode) { toast('That code is not correct.', true); return; } render(x); }).catch(function (er) { toast(er.message, true); }); }; return; }
+  if (r.completed) { screen1(head(r) + '<h1>✓ Completed</h1><p class="muted"><b>' + esc(e.title) + '</b> has been signed by everyone.</p><p><button class="btn primary" id="dl">Download the signed PDF</button></p>' + (r.sha256 ? '<p class="small muted">SHA-256 fingerprint<br><span class="hash">' + esc(r.sha256) + '</span></p><p class="small"><a href="/verify/' + (r.tokenId ? '?t=' + esc(r.tokenId) : '') + '">Verify a copy</a></p>' : '')); $('#dl').onclick = download; return; }
+  if (r.closed) { screen1(head(r) + '<h1>' + esc(e.statusLabel || 'Closed') + '</h1><p class="muted">This envelope is ' + esc((e.statusLabel || e.status).toLowerCase()) + ' and can no longer be signed. Contact ' + esc(e.sender) + ' (' + esc(e.senderEmail) + ') if you have questions.</p>'); return; }
+  if (r.waiting) { screen1(head(r) + '<h1>Not your turn yet</h1><p class="muted"><b>' + esc(e.title) + '</b> is being signed in order. We will email you when it is your turn.</p>'); return; }
+  if (r.done) { screen1(head(r) + '<h1>✓ You have signed</h1><p class="muted">Thank you, ' + esc(r.recipient.name) + '. Everyone will receive the completed document by email when all parties have signed.</p>'); return; }
+  if (r.recipient.role === 'signer' && !r.consented) return consent(r);
+  documentView(r);
+}
+function consent(r) {
+  var e = r.envelope;
+  screen1(head(r) + '<h1>' + esc(e.title) + '</h1><p class="muted">' + esc(e.sender) + ' (' + esc(e.senderEmail) + ') sent this document for your signature' + (e.expiresAt ? ' by ' + new Date(e.expiresAt).toLocaleDateString() : '') + '.</p>' + (e.message ? '<p style="border-left:3px solid #8c70ef;padding-left:12px;color:#514b69">' + esc(e.message) + '</p>' : '') +
+    '<div class="disc"><b>' + esc(r.disclosure[0]) + '</b>' + r.disclosure.slice(1).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div><label style="display:flex;gap:8px;margin:14px 0;font-size:14px"><input type="checkbox" id="agree"> I agree to use electronic records and signatures.</label><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="go" disabled>Continue</button><button class="btn ghost" id="dec">Decline to sign</button></div>');
+  $('#agree').onchange = function () { $('#go').disabled = !this.checked; };
+  $('#go').onclick = function () { var b = this; b.disabled = true; call('sign.consent', { client: client() }).then(function () { r.consented = true; documentView(r); }).catch(function (er) { b.disabled = false; toast(er.message, true); }); };
+  $('#dec').onclick = decline;
+}
+function fieldHtml(f) {
+  var label = f.label || ({ signature: 'Sign', initials: 'Initial', date: 'Date', name: 'Name', email: 'Email', title: 'Title', company: 'Company', text: 'Text', checkbox: '' })[f.type];
+  if (f.type === 'date') return '<span class="f done" data-f="' + f.id + '">' + esc(today()) + '</span>';
+  if (f.type === 'email') return '<span class="f done" data-f="' + f.id + '">' + esc(S.recipient.email) + '</span>';
+  if (f.type === 'name') return '<span class="f' + (adopted ? ' done' : '') + '" data-f="' + f.id + '" data-t="name">' + esc(adopted ? adopted.name : 'Your name') + '</span>';
+  if (['text', 'title', 'company'].indexOf(f.type) >= 0) return '<span class="f' + (f.required ? ' req' : '') + '" data-f="' + f.id + '" data-t="text"><input type="text" placeholder="' + esc(label) + '" maxlength="200" value="' + esc(values[f.id] || '') + '"></span>';
+  if (f.type === 'checkbox') return '<span class="f' + (f.required ? ' req' : '') + '" data-f="' + f.id + '" data-t="check"><input type="checkbox"' + (values[f.id] ? ' checked' : '') + '> ' + esc(String(label).replace(/\*\s*$/, '')) + '</span>';
+  return '<span class="f req" data-f="' + f.id + '" data-t="' + f.type + '">' + (f.type === 'signature' ? '✍ Sign here' : '✍ Initial') + '</span>';
+}
+function stamp(el, type) {
+  if (!adopted) return adopt(function () { stamp(el, type); });
+  el.classList.add('done'); values[el.dataset.f] = true;
+  if (type === 'signature') el.innerHTML = adopted.image ? '<img src="' + adopted.image + '" alt="Signature">' : '<span class="sig">' + esc(adopted.name) + '</span>';
+  else el.innerHTML = adopted.initialsImage ? '<img src="' + adopted.initialsImage + '" alt="Initials" style="height:30px">' : '<span class="sig" style="font-size:20px">' + esc(adopted.initials) + '</span>';
+  $$('[data-t=name]').forEach(function (n) { n.classList.add('done'); n.textContent = adopted.name; });
+  progress(); next(false);
+}
+function documentView(r) {
+  var e = r.envelope, signer = r.recipient.role === 'signer';
+  var wrap = document.createElement('div'); wrap.innerHTML = r.html;
+  $$('.sf', wrap).forEach(function (s) { var f = r.fields.filter(function (x) { return x.id === s.dataset.fid; })[0] || { id: s.dataset.fid, type: s.dataset.type, label: s.dataset.label }; var t = document.createElement('span'); t.innerHTML = fieldHtml(f); s.replaceWith(t.firstChild); });
+  $('#m').innerHTML = '<div style="max-width:820px;margin:0 auto 12px"><div class="xs faint">' + esc(e.org) + ' · from ' + esc(e.sender) + '</div><h2 style="font:800 20px Manrope,sans-serif;margin:2px 0 4px">' + esc(e.title) + '</h2><div class="xs faint">Signers: ' + r.signers.map(function (x) { return (x.status === 'signed' ? '✓ ' : '') + esc(x.name) + (x.me ? ' (you)' : ''); }).join(' · ') + '</div></div><div class="paper" id="doc"></div><div style="max-width:820px;margin:16px auto;text-align:center" class="xs faint">Signing as ' + esc(r.recipient.name) + ' &lt;' + esc(r.recipient.email) + '&gt; · Your consent, views and signature are recorded with the time and your browser details.</div>';
+  $('#doc').appendChild(wrap);
+  $('#bar').innerHTML = signer ? '<span class="prog" id="prog"></span><button class="btn" id="nx">Next field</button><button class="btn primary" id="fin">Finish</button><button class="btn ghost" id="dec2" title="Decline to sign">⋯</button>' : '<span class="prog">View only</span>';
+  if (!signer) return;
+  $$('.f[data-t=signature], .f[data-t=initials]').forEach(function (el) { el.onclick = function () { if (el.classList.contains('done')) { adopt(function () { stamp(el, el.dataset.t); }); } else stamp(el, el.dataset.t); }; });
+  $$('.f[data-t=text] input').forEach(function (i) { i.oninput = function () { values[i.parentNode.dataset.f] = i.value; i.parentNode.classList.toggle('done', !!i.value.trim()); progress(); }; });
+  $$('.f[data-t=check] input').forEach(function (i) { i.onchange = function () { values[i.parentNode.dataset.f] = i.checked; i.parentNode.classList.toggle('done', i.checked); progress(); }; });
+  $('#nx').onclick = function () { next(true); }; $('#fin').onclick = finish; $('#dec2').onclick = decline;
+  progress(); setTimeout(function () { next(true); }, 300);
+}
+function required() { return S.fields.filter(function (f) { return f.required; }); }
+function isDone(f) { var el = $('[data-f="' + f.id + '"]'); return el && el.classList.contains('done'); }
+function progress() { var req = required(), d = req.filter(isDone).length; if ($('#prog')) $('#prog').textContent = d + ' of ' + req.length + ' required fields'; if ($('#fin')) $('#fin').className = 'btn ' + (d === req.length ? 'teal' : 'primary'); }
+function next(scroll) { $$('.f.cur').forEach(function (x) { x.classList.remove('cur'); }); var f = required().filter(function (x) { return !isDone(x); })[0]; if (!f) { if (scroll) $('#fin').focus(); return; } var el = $('[data-f="' + f.id + '"]'); el.classList.add('cur'); if (scroll) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); var i = $('input', el); if (i && scroll) setTimeout(function () { i.focus(); }, 300); }
+function adopt(done) {
+  var bg = document.createElement('div'); bg.className = 'modal-bg';
+  bg.innerHTML = '<div class="modal"><h2 style="font:800 19px Manrope,sans-serif;margin:0 0 4px">Adopt your signature</h2><p class="small muted" style="margin:0">Used wherever you sign or initial in this document.</p><div style="margin-top:12px"><label class="xs faint" style="font-weight:700">FULL NAME</label><input type="text" id="an" value="' + esc(adopted ? adopted.name : S.recipient.name) + '"></div><div class="tabs"><button class="tab on" data-k="type">Type</button><button class="tab" data-k="draw">Draw</button></div><div id="ap"></div><p class="xs faint">By selecting “Adopt and sign”, I agree that this signature is the electronic representation of my signature for this document.</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" id="ac">Cancel</button><button class="btn primary" id="ao">Adopt and sign</button></div></div>';
+  document.body.appendChild(bg);
+  var mode = 'type', cv = null, ctx = null, drew = false;
+  var draw = function () {
+    $$('.tab', bg).forEach(function (t) { t.classList.toggle('on', t.dataset.k === mode); });
+    if (mode === 'type') { $('#ap', bg).innerHTML = '<div class="typed" id="tp"></div><div class="xs faint" style="margin-top:4px">Initials: <b id="ti"></b></div>'; var upd = function () { $('#tp', bg).textContent = $('#an', bg).value; $('#ti', bg).textContent = initials($('#an', bg).value); }; $('#an', bg).oninput = upd; upd(); }
+    else { $('#ap', bg).innerHTML = '<canvas id="cv"></canvas><div style="display:flex;justify-content:space-between;margin-top:4px"><span class="xs faint">Draw with your mouse, finger or stylus</span><button class="btn ghost" id="clr" style="padding:2px 8px;font-size:12px">Clear</button></div>'; cv = $('#cv', bg); var r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; cv.width = r.width * dpr; cv.height = r.height * dpr; ctx = cv.getContext('2d'); ctx.scale(dpr, dpr); ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#2a1d7a'; drew = false;
+      var down = false, last = null, pos = function (e) { var b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+      cv.onpointerdown = function (e) { down = true; last = pos(e); cv.setPointerCapture(e.pointerId); }; cv.onpointermove = function (e) { if (!down) return; var p = pos(e); ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); last = p; drew = true; }; cv.onpointerup = cv.onpointercancel = function () { down = false; };
+      $('#clr', bg).onclick = function () { ctx.clearRect(0, 0, cv.width, cv.height); drew = false; }; }
+  };
+  $$('.tab', bg).forEach(function (t) { t.onclick = function () { mode = t.dataset.k; draw(); }; });
+  draw();
+  $('#ac', bg).onclick = function () { bg.remove(); };
+  $('#ao', bg).onclick = function () {
+    var name = $('#an', bg).value.trim(); if (name.length < 2) return toast('Type your full name.', true);
+    if (mode === 'draw' && !drew) return toast('Draw your signature, or switch to Type.', true);
+    adopted = { method: mode === 'draw' ? 'drawn' : 'typed', name: name, initials: initials(name), image: mode === 'draw' ? scaled(cv) : '' };
+    if (adopted.image && adopted.image.length > 290000) { adopted.image = ''; adopted.method = 'typed'; toast('The drawing was too detailed; using your typed name instead.', true); }
+    bg.remove(); done();
+  };
+}
+function scaled(c) { var w = Math.min(600, c.width), h = Math.round(c.height * w / c.width), o = document.createElement('canvas'); o.width = w; o.height = h; o.getContext('2d').drawImage(c, 0, 0, w, h); return o.toDataURL('image/png'); }
+function finish() {
+  var miss = required().filter(function (f) { return !isDone(f); });
+  if (miss.length) { toast(miss.length + ' required field' + (miss.length > 1 ? 's' : '') + ' left.', true); next(true); return; }
+  if (!adopted) return adopt(finish);
+  var vals = {}; S.fields.forEach(function (f) { if (f.type === 'checkbox') vals[f.id] = values[f.id] === true; else if (['text', 'title', 'company'].indexOf(f.type) >= 0) vals[f.id] = values[f.id] || ''; });
+  var b = $('#fin'); b.disabled = true; b.innerHTML = '<span class="spin"></span> Signing…';
+  call('sign.submit', { signature: { method: adopted.method, name: adopted.name, image: adopted.image, initials: adopted.initials }, values: vals, client: client() }).then(function (r) {
+    screen1('<h1>✓ Signed</h1><p class="muted">Thank you, ' + esc(adopted.name) + '. ' + (r.completed ? 'Everyone has signed — the completed document is ready.' : 'We will email everyone the completed document when all parties have signed.') + '</p>' + (r.completed ? '<p><button class="btn primary" id="dl">Download the signed PDF</button></p><p class="small muted">SHA-256 fingerprint<br><span class="hash">' + esc(r.sha256) + '</span></p>' + (r.tokenId ? '<p class="small">Registered in TrustChain as <b>' + esc(r.tokenId) + '</b> · <a href="/verify/?t=' + esc(r.tokenId) + '">verify</a></p>' : '') : ''));
+    if ($('#dl')) $('#dl').onclick = download;
+  }).catch(function (e) { b.disabled = false; b.textContent = 'Finish'; toast(e.message, true); });
+}
+function decline() {
+  var bg = document.createElement('div'); bg.className = 'modal-bg';
+  bg.innerHTML = '<div class="modal"><h2 style="font:800 19px Manrope,sans-serif;margin:0 0 8px">Decline to sign?</h2><p class="small muted">The sender is notified and the envelope is closed for everyone.</p><textarea id="rs" rows="3" placeholder="Reason (required)"></textarea><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button class="btn ghost" id="c">Cancel</button><button class="btn" id="d" style="color:#b3263e;border-color:#f2b8c4">Decline</button></div></div>';
+  document.body.appendChild(bg);
+  $('#c', bg).onclick = function () { bg.remove(); };
+  $('#d', bg).onclick = function () { var reason = $('#rs', bg).value.trim(); if (reason.length < 3) return toast('Tell the sender why.', true); call('sign.decline', { reason: reason, client: client() }).then(function () { bg.remove(); screen1('<h1>You declined</h1><p class="muted">' + esc(S.envelope.sender) + ' has been notified.</p>'); }).catch(function (e) { toast(e.message, true); }); };
+}
+function download() { var b = this; b.disabled = true; call('sign.download').then(function (x) { var bin = atob(x.base64), a = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); var l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([a], { type: 'application/pdf' })); l.download = x.name; document.body.appendChild(l); l.click(); b.disabled = false; }).catch(function (e) { b.disabled = false; toast(e.message, true); }); }
+load();
+})();
+</script>
+</body>
+</html>

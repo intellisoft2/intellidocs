@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify a document · IntelliDocs TrustChain™</title>
+<meta name="description" content="Check whether a file is byte-for-byte identical to a document registered in IntelliDocs TrustChain. The file is hashed in your browser and never uploaded.">
+<link rel="icon" href="/brand/favicon.ico">
+<link rel="canonical" href="https://docs.intellisoft-tech.com/verify/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#5635df;--ink:#211b3b;--dim:#615d76;--line:#e7e3f2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 88% 0,#e2d6ff 0,transparent 50%),#f8f5ff;color:var(--ink);font:15px/1.55 "DM Sans",system-ui,sans-serif;min-height:100vh}
+header{max-width:980px;margin:auto;padding:18px;display:flex;align-items:center;gap:10px}.brand{display:flex;align-items:center;gap:9px;font:800 19px Manrope,sans-serif;color:var(--ink);text-decoration:none}.brand img{width:30px;height:30px;border-radius:8px}.brand span{color:#6542e8}header .g{flex:1}header a.l{color:var(--dim);font-size:14px;text-decoration:none;margin-left:14px}
+main{max-width:980px;margin:auto;padding:6px 18px 60px}
+h1{font:800 clamp(30px,4vw,46px)/1.08 Manrope,sans-serif;letter-spacing:-.04em;margin:18px 0 10px}p.lead{color:#514b69;font-size:17px;max-width:640px;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 10px 30px #34205c0d}.card h2{font:800 17px Manrope,sans-serif;margin:0 0 10px}
+.drop{display:block;border:2px dashed #b9a8f3;border-radius:16px;padding:34px 18px;text-align:center;background:#fdfcff;cursor:pointer;transition:all .15s}.drop.over{background:#f1ecff;border-color:var(--brand)}.drop b{font:800 17px Manrope,sans-serif;display:block}
+input[type=text],textarea{width:100%;padding:10px 12px;border:1px solid #d9d2ee;border-radius:10px;font:inherit;outline:none}textarea{font:12px ui-monospace,Menlo,monospace;min-height:120px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #d9d2ee;background:#fff;border-radius:10px;padding:9px 15px;font:700 14px "DM Sans",sans-serif;color:var(--ink);cursor:pointer}.btn.primary{background:linear-gradient(115deg,#5734dc,#7048ed);color:#fff;border-color:transparent}
+.hash{font:12px ui-monospace,Menlo,monospace;word-break:break-all;color:var(--dim)}
+.res{margin-top:16px;border-radius:14px;padding:16px 18px}.res.ok{background:#e9faf1;border:1px solid #bfe8d3}.res.bad{background:#fff4f6;border:1px solid #f2b8c4}.res.warn{background:#fffaf0;border:1px solid #f4dfb3}.res h3{font:800 18px Manrope,sans-serif;margin:0 0 6px}
+dl{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;font-size:13.5px;margin:10px 0 0}dt{color:#8b87a0}dd{margin:0;word-break:break-word}
+.chk{font-size:14px;margin:4px 0}.small{font-size:13px}.muted{color:var(--dim)}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.spin{display:inline-block;width:15px;height:15px;border:2px solid #cbbcf7;border-top-color:var(--brand);border-radius:50%;animation:s .7s linear infinite;vertical-align:-3px}@keyframes s{to{transform:rotate(360deg)}}
+footer{max-width:980px;margin:auto;padding:0 18px 30px;color:#8b87a0;font-size:12.5px}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/"><img src="/brand/logo-192.png" alt=""><b>Intelli<span>Docs</span></b></a><span class="g"></span><a class="l" href="/">Product</a><a class="l" href="/app/">Sign in</a></header>
+<main>
+<div style="font:800 12px 'DM Sans';letter-spacing:.12em;text-transform:uppercase;color:#5635df">TrustChain™ verification</div>
+<h1>Is this the document that was signed?</h1>
+<p class="lead">Drop a PDF or any file. Your browser computes its SHA-256 fingerprint and checks it against the IntelliDocs registry. <b>The file never leaves your device</b> — only the 64-character fingerprint is sent.</p>
+<div class="grid">
+  <div class="card">
+    <h2>1 · Check a file</h2>
+    <label class="drop" id="drop"><input type="file" id="file" hidden><b>Drop a file here or click to choose</b><span class="small muted">Executed PDFs, or any file registered in TrustChain</span></label>
+    <div id="fh" class="small" style="margin-top:10px"></div>
+    <div id="out"></div>
+  </div>
+  <div class="card">
+    <h2>2 · Look up a token</h2>
+    <p class="small muted" style="margin-top:0">Certificates and completion emails show a token like <b>IDT-1A2B3C4D5E6F</b>. If you also chose a file, both must match.</p>
+    <div class="row"><input type="text" id="tok" placeholder="IDT-…" style="flex:1;text-transform:uppercase"><button class="btn primary" id="tb">Look up</button></div>
+    <h2 style="margin-top:20px">3 · Check a proof package offline</h2>
+    <p class="small muted" style="margin-top:0">Paste the proof JSON exported from IntelliDocs. The commitment and Merkle path are recomputed in your browser; the anchor is then compared with the public ledger record.</p>
+    <textarea id="proof" placeholder='{"schema":"intellidocs-proof-v1", …}'></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" id="pb">Verify proof</button></div>
+    <div id="pout"></div>
+  </div>
+</div>
+<p class="small muted" style="margin-top:18px">A fingerprint match proves the file is byte-for-byte identical to the registered one. It does not by itself validate signatures, identities or legal effect. Registrations are batched daily into a hash-chained Merkle ledger; where the platform publishes anchor roots externally, the anchor shows “published”.</p>
+</main>
+<footer>IntelliDocs™ · Intellisoft Technologies · 3615 Chain Bridge Road, Suite D, Fairfax, VA 22030</footer>
+<script>
+(function () {
+'use strict';
+var API_URL = 'https://script.google.com/macros/s/AKfycbwOKXG-Hucgd1ORGfHhps-ystEZ6H_tBmFRYt70b75qHsLUAFX8eFInp4t01zKTOl2DzQ/exec', fileHash = '';
+function $(s) { return document.querySelector(s); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function call(action, payload) {
+  if (!/^https?:/.test(API_URL)) return Promise.reject(new Error('This page is not connected to the IntelliDocs service yet.'));
+  return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: action, payload: payload }), redirect: 'follow' })
+    .then(function (r) { return r.json(); }, function () { throw new Error('Could not reach the IntelliDocs registry.'); }).then(function (r) { if (!r.ok) throw new Error(r.error || 'Request failed'); return r.data; });
+}
+function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
+function sha(text) { return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(hex); }
+function show(el, r) {
+  if (!r.found) { el.innerHTML = '<div class="res bad"><h3>✕ Not registered</h3><div class="small">' + esc(r.message) + '</div></div>'; return; }
+  if (r.match === false) { el.innerHTML = '<div class="res bad"><h3>✕ Does not match</h3><div class="small">' + esc(r.message) + '</div></div>'; return; }
+  var rev = r.status === 'revoked';
+  el.innerHTML = '<div class="res ' + (rev ? 'warn' : 'ok') + '"><h3>' + (rev ? '⚠ Registered — revoked by the issuer' : '✓ Authentic, unchanged copy') + '</h3><div class="small">' + esc(r.message) + '</div><dl><dt>Token</dt><dd><b>' + esc(r.token) + '</b> (' + esc(r.kind) + ')</dd><dt>Issuer</dt><dd>' + esc(r.issuer) + '</dd><dt>Registered</dt><dd>' + esc(new Date(r.registeredAt).toUTCString()) + '</dd>' +
+    (r.signed ? '<dt>Signing</dt><dd>Completed ' + esc(new Date(r.signed.completedAt).toUTCString()) + ' · ' + r.signed.signers + ' signer(s)</dd>' : '') + '<dt>Fingerprint</dt><dd class="hash">' + esc(r.sha256) + '</dd>' +
+    '<dt>Ledger anchor</dt><dd>' + (r.anchor ? esc(r.anchor.id) + ' · ' + esc(r.anchor.day) + ' · Merkle proof ' + (r.anchor.proofValid ? '✓ valid' : '✕ invalid') + (r.anchor.external ? ' · published' : '') : 'Pending — anchored in the next daily batch') + '</dd>' + (rev ? '<dt>Revoked</dt><dd>' + esc(r.reason) + '</dd>' : '') + '</dl></div>';
+}
+function lookup(p, el) { el.innerHTML = '<p class="small"><span class="spin"></span> Checking the registry…</p>'; call('public.verify', p).then(function (r) { show(el, r); }).catch(function (e) { el.innerHTML = '<div class="res bad">' + esc(e.message) + '</div>'; }); }
+function hashFile(f) {
+  if (!window.crypto || !crypto.subtle) { $('#fh').textContent = 'Your browser cannot compute SHA-256 here (use HTTPS and a current browser).'; return; }
+  $('#fh').innerHTML = '<span class="spin"></span> Hashing ' + esc(f.name) + '…';
+  f.arrayBuffer().then(function (b) { return crypto.subtle.digest('SHA-256', b); }).then(function (h) { fileHash = hex(h); $('#fh').innerHTML = '<b>' + esc(f.name) + '</b> · ' + f.size.toLocaleString() + ' bytes<br>SHA-256 <span class="hash">' + fileHash + '</span>'; lookup({ sha256: fileHash }, $('#out')); });
+}
+var drop = $('#drop');
+$('#file').onchange = function () { if (this.files[0]) hashFile(this.files[0]); };
+['dragenter', 'dragover'].forEach(function (e) { drop.addEventListener(e, function (ev) { ev.preventDefault(); drop.classList.add('over'); }); });
+['dragleave', 'drop'].forEach(function (e) { drop.addEventListener(e, function (ev) { ev.preventDefault(); drop.classList.remove('over'); }); });
+drop.addEventListener('drop', function (ev) { var f = ev.dataTransfer.files[0]; if (f) hashFile(f); });
+$('#tb').onclick = function () { var t = $('#tok').value.trim().toUpperCase(); if (!/^IDT-[A-F0-9]{12}$/.test(t)) { $('#out').innerHTML = '<div class="res bad">Token ids look like IDT-1A2B3C4D5E6F.</div>'; return; } var p = { token: t }; if (fileHash) p.sha256 = fileHash; lookup(p, $('#out')); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+$('#pb').onclick = function () {
+  var out = $('#pout'), j; try { j = JSON.parse($('#proof').value); } catch (e) { out.innerHTML = '<div class="res bad">That is not valid JSON.</div>'; return; }
+  if (j.schema !== 'intellidocs-proof-v1') { out.innerHTML = '<div class="res bad">Not an IntelliDocs proof package.</div>'; return; }
+  var line = function (ok, t) { return '<div class="chk">' + (ok ? '✓' : '✕') + ' ' + t + '</div>'; }, rows = [];
+  sha(j.salt + '|' + j.sha256 + '|' + j.token).then(function (c) {
+    rows.push(line(c === j.commitment, 'Commitment recomputes from salt, fingerprint and token'));
+    if (!j.merkle || !j.anchor) { rows.push(line(false, 'Not anchored yet — anchoring happens in the next daily batch')); return null; }
+    var h = Promise.resolve(j.commitment);
+    j.merkle.path.forEach(function (s) { h = h.then(function (cur) { return sha(s.side === 'R' ? cur + s.hash : s.hash + cur); }); });
+    return h.then(function (root) { rows.push(line(root === j.anchor.root, 'Merkle path folds to the anchor root')); return sha([j.anchor.prevHash, j.anchor.id, j.anchor.day, j.anchor.root, j.anchor.count].join('|')); })
+      .then(function (ah) { rows.push(line(ah === j.anchor.hash, 'Anchor hash chains to the previous anchor')); return call('public.anchor', { id: j.anchor.id }); })
+      .then(function (a) { rows.push(line(a.found && a.root === j.anchor.root && a.hash === j.anchor.hash, 'Anchor matches the IntelliDocs ledger record')); });
+  }).then(function () { var bad = rows.some(function (r) { return r.indexOf('✕') >= 0; }); out.innerHTML = '<div class="res ' + (bad ? 'warn' : 'ok') + '"><h3>' + (bad ? 'Some checks did not pass' : '✓ Proof verified') + '</h3>' + rows.join('') + '<div class="small muted" style="margin-top:6px">Token ' + esc(j.token) + ' · fingerprint <span class="hash">' + esc(j.sha256) + '</span>' + (fileHash ? '<br>Chosen file ' + (fileHash === j.sha256 ? '✓ matches' : '✕ does not match') + ' this proof' : '') + '</div></div>'; }).catch(function (e) { out.innerHTML = '<div class="res bad">' + esc(e.message) + '</div>'; });
+};
+var t = (location.search.match(/[?&]t=(IDT-[A-Fa-f0-9]{12})/) || [])[1];
+if (t) { $('#tok').value = t.toUpperCase(); lookup({ token: t.toUpperCase() }, $('#out')); }
+})();
+</script>
+</body>
+</html>
