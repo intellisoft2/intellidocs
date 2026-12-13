@@ -306,7 +306,7 @@ var FieldCore = (function () {
 (function () {
 'use strict';
 var API_URL = 'https://script.google.com/macros/s/AKfycbwOKXG-Hucgd1ORGfHhps-ystEZ6H_tBmFRYt70b75qHsLUAFX8eFInp4t01zKTOl2DzQ/exec';
-var VERSION = '1.2.1';
+var VERSION = '1.2.2';
 var LOGO = 'data:image/png;base64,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';
 var SITE = 'https://docs.intellisoft-tech.com';
 var S = { token: null, session: null, route: 'overview', dirty: false, users: null };
@@ -1497,6 +1497,7 @@ function esCss() {
     '@media(max-width:760px){.rc2 .r1,.rc2 .r2{grid-template-columns:1fr 1fr}}' +
     '.pdfbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:10px;position:sticky;top:0;z-index:5}.pdfbar .tb{border:1px solid var(--line-2);background:#fff;border-radius:8px;padding:4px 9px;font:inherit;font-size:12.5px;cursor:grab}.pdfbar .tb.on{background:#5635df;color:#fff;border-color:#5635df}' +
     '.pdfpages{background:#eceaf3;padding:12px;border-radius:10px;max-height:80vh;overflow:auto}.pdfpg{position:relative;margin:0 auto 14px;box-shadow:0 2px 10px #0002;background:#fff;max-width:900px}.pdfpg canvas{display:block;width:100%;height:auto}.pdfpg .ov{position:absolute;left:0;top:0;right:0;bottom:0}.pdfpg .pn{position:absolute;right:6px;bottom:4px;font-size:11px;color:#888}.placing .ov{cursor:crosshair}' +
+    '.pdfsig{margin:8px 0}.pdfsig:empty{display:none}.sgl{display:flex;flex-wrap:wrap;gap:8px}.sgc{display:flex;gap:10px;align-items:flex-start;border:1.5px solid #5635df;background:#5635df10;border-radius:10px;padding:8px 12px;min-width:220px;flex:1 1 220px;color:#211b3b}.sgc.s2{border-color:#0e9f8a;background:#0e9f8a10}.sgc.s3{border-color:#c77d00;background:#c77d0010}.sgc.s4{border-color:#c2185b;background:#c2185b10}.sgc.s5{border-color:#1e6fd9;background:#1e6fd910}.sgn{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font:800 12px var(--display,sans-serif);background:#5635df;color:#fff;flex:none}.s2 .sgn,.sgn.s2{background:#0e9f8a}.s3 .sgn,.sgn.s3{background:#c77d00}.s4 .sgn,.sgn.s4{background:#c2185b}.s5 .sgn,.sgn.s5{background:#1e6fd9}' +
     '.pbox{position:absolute;border:1.5px solid #5635df;background:#5635df22;border-radius:4px;font-size:11px;line-height:1.25;color:#3a2a9a;overflow:hidden;cursor:move;touch-action:none;padding:1px 4px;white-space:nowrap;box-sizing:border-box;user-select:none}.pbox.s2{border-color:#0e9f8a;background:#0e9f8a22;color:#0b6e60}.pbox.s3{border-color:#c77d00;background:#c77d0022;color:#8a5600}.pbox.s4{border-color:#c2185b;background:#c2185b22;color:#8e1243}.pbox.s5{border-color:#1e6fd9;background:#1e6fd922;color:#13509f}.pbox.sel{outline:2px solid #211b3b;z-index:2}.pbox.ro{cursor:default}.pbox .rz{position:absolute;right:0;bottom:0;width:11px;height:11px;background:currentColor;cursor:nwse-resize;opacity:.7}' +
     '.esbar{height:9px;background:#eeeaf8;border-radius:5px;overflow:hidden;min-width:60px}.esbar i{display:block;height:100%;background:#5635df}.qline{border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px;background:#fff}.qline .g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.qline input,.qline select{width:100%}.qtot{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}.qtot div{display:flex;justify-content:space-between}' +
     '.chat{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff}.chat .m{margin:6px 0}.chat .m.external b{color:#0b6e60}.intg{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}.intg .card{margin:0}.brandprev{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fff}';
@@ -1601,70 +1602,197 @@ function esOpenPdf(lib, b64) { return lib.getDocument({ data: esBytes(b64), isEv
 /* Default box sizes (fractions of the page). */
 var ES_SIZE = { signature: [0.26, 0.05], initials: [0.09, 0.045], checkbox: [0.026, 0.02], radio: [0.2, 0.05], date: [0.16, 0.028], name: [0.24, 0.028], email: [0.26, 0.028], title: [0.22, 0.028], company: [0.24, 0.028], text: [0.3, 0.028], dropdown: [0.2, 0.03], number: [0.12, 0.028], currency: [0.14, 0.028], dateinput: [0.16, 0.028], attachment: [0.24, 0.034], calc: [0.14, 0.028] };
 
-/** Finds likely signing fields: the PDF's own form fields, then labels such as "Signature:" or "Date ____". */
+/* ---------- automatic field detection ----------
+   Works on what pdf.js reports for each page: form widgets, and text runs with their positions.
+   1. Candidates: every blank a person could fill — an underscore run after a label ("By: ____", "Date: ____"), a label
+      on its own ("Printed name"), or a line with the label underneath ("______" / "Authorized Signature").
+   2. Each candidate gets a type from its label; filled-in labels ("Name: Ramesh Addanki") are kept as facts, not fields.
+   3. Signers: every signature line starts a signature block. Fields and facts belong to the block in the same column
+      and nearby rows; blocks are numbered top-to-bottom, left-to-right, and blocks for the same party share a number.
+      Each signer gets the party (the company line above the block), printed name and title found in the block.
+   Boxes are sized to the blank they sit on, never taller than the space under the text above.
+   The same candidates can be sent to the organization's AI model (pdf.detectAi), which may re-type them, assign them
+   to signers or drop them; the positions always come from the PDF, never from the model. */
 function esDetect(doc) {
-  var out = [], n = Math.min(doc.numPages, 80), i = 0;
+  var pds = [], n = Math.min(doc.numPages, 80), i = 0;
   var next = function () {
-    if (++i > n) return Promise.resolve(out.slice(0, 250));
+    if (++i > n) { var r = esBuild(pds), pg = {}; r.candidates.forEach(function (c) { pg[c.page] = 1; }); r.pds = pds; r.lines = []; pds.forEach(function (pd) { if (pg[pd.page]) pd.lines.forEach(function (l) { r.lines.push({ page: pd.page, text: l.text }); }); }); r.lines = r.lines.slice(0, 400); return Promise.resolve(r); }
     return doc.getPage(i).then(function (pg) {
       var vp = pg.getViewport({ scale: 1 });
-      return Promise.all([pg.getAnnotations().catch(function () { return []; }), pg.getTextContent().catch(function () { return { items: [] }; })]).then(function (r) { esDetectPage(i, vp, r[0], r[1].items || [], out); return next(); });
+      return Promise.all([pg.getAnnotations().catch(function () { return []; }), pg.getTextContent().catch(function () { return { items: [] }; })]).then(function (r) { pds.push(esPageData(i, vp, r[0], r[1].items || [])); return next(); });
     });
   };
   return next();
 }
 function esGuessType(s) {
   s = String(s || '').toLowerCase();
-  if (/sign(ature|ed)?\b|sign here|signature/.test(s) && !/date/.test(s)) return 'signature';
+  if (/sign(ature|ed)?\b|sign here|signature|^by$/.test(s) && !/date/.test(s)) return 'signature';
   if (/initial/.test(s)) return 'initials';
   if (/date/.test(s)) return /birth|dob|start|end|effective|due/.test(s) ? 'dateinput' : 'date';
   if (/e-?mail/.test(s)) return 'email';
-  if (/company|organi[sz]ation|employer|business/.test(s)) return 'company';
-  if (/\btitle\b|position|job/.test(s)) return 'title';
+  if (/company|organi[sz]ation|employer|business|entity/.test(s)) return 'company';
+  if (/\btitle\b|position|job|capacity/.test(s)) return 'title';
   if (/\bname\b/.test(s)) return /company|business|first|last/.test(s) ? 'text' : 'name';
   if (/amount|price|total|fee|cost|salary|\$/.test(s)) return 'currency';
   if (/qty|quantity|number of|count|\bage\b|seats/.test(s)) return 'number';
   return 'text';
 }
-function esDetectPage(pn, vp, anns, items, out) {
-  var W = vp.width, H = vp.height, mine = 0;
-  var add = function (f) {
-    if (!(f.w > 0.005 && f.h > 0.004) || mine >= 40) return;
-    f.x = Math.max(0, Math.min(0.98, f.x)); f.y = Math.max(0, Math.min(0.98, f.y)); f.w = Math.min(f.w, 1 - f.x); f.h = Math.min(f.h, 1 - f.y);
-    if (out.some(function (g) { return g.page === pn && Math.abs(g.x - f.x) < 0.03 && Math.abs(g.y - f.y) < 0.012; })) return;
-    f.page = pn; f.slot = f.slot || 1; f.id = 'D' + pn + '_' + out.length; mine++; out.push(f);
+var ES_LABEL = '(?:(?:[A-Z][A-Za-z\'’]+\\s+){0,2}(?:authori[sz]ed\\s+)?signature|sign\\s+here|signed(?:\\s+by)?|by|initials?|date(?:\\s+signed)?|(?:printed|print|full|legal)\\s+name|name|title|position|capacity|company|organi[sz]ation|e-?mail(?:\\s+address)?|phone|telephone|mobile|address)';
+var ES_LABEL_RE = new RegExp('(^|[\\s(])(' + ES_LABEL + ')\\s*(:)?', 'gi');
+var ES_PARTY_RE = /\b(inc|incorporated|llc|l\.l\.c|ltd|limited|corp|corporation|company|co|llp|lp|plc|gmbh|ag|pvt|pty|s\.a|sas|bv|n\.v|university|college|county|city of|state of|department|agency|bank|trust|foundation|partners|holdings|group|technologies|solutions|services)\b\.?/i;
+function esIsParty(s) {
+  s = String(s || '').trim(); if (s.length < 4 || s.length > 90 || /_{3,}|:\s*$/.test(s)) return false;
+  if (/^(signatures?|in witness whereof.*|witness(es)?|agreed and accepted.*|accepted and agreed.*|exhibit.*|schedule.*|page \d+.*|by|name|title|date)$/i.test(s.replace(/[.:,]+$/, ''))) return false;
+  if (ES_PARTY_RE.test(s)) return true;
+  var letters = s.replace(/[^A-Za-z]/g, ''); return letters.length >= 6 && /\s/.test(s) && letters.replace(/[^A-Z]/g, '').length / letters.length > 0.85;
+}
+/** Text runs and widgets of one page, in viewport units (top-left origin). */
+function esPageData(pn, vp, anns, items) {
+  var W = vp.width, H = vp.height, sc = vp.scale || 1;
+  var segs = (items || []).filter(function (it) { return it && it.str && it.str.trim(); }).map(function (it) {
+    var t = it.transform || [1, 0, 0, 1, 0, 0], p = vp.convertToViewportPoint(t[4], t[5]), fh = (Math.hypot(t[2], t[3]) || 10) * sc, w = (it.width || 0) * sc;
+    return { s: it.str, x: p[0], base: p[1], fh: fh, w: w || it.str.length * fh * 0.5, cw: (w || it.str.length * fh * 0.5) / Math.max(1, it.str.length) };
+  }).sort(function (a, b) { return a.base - b.base || a.x - b.x; });
+  var lines = [];
+  segs.forEach(function (g) { var l = lines.filter(function (x) { return Math.abs(x.base - g.base) < Math.max(2, g.fh * 0.45); })[0]; if (!l) { l = { base: g.base, fh: g.fh, segs: [] }; lines.push(l); } l.segs.push(g); g.line = l; });
+  lines.forEach(function (l) { l.segs.sort(function (a, b) { return a.x - b.x; }); l.text = l.segs.map(function (g) { return g.s; }).join(' ').replace(/\s+/g, ' ').trim(); });
+  return { page: pn, W: W, H: H, segs: segs, lines: lines, anns: anns || [], vp: vp };
+}
+/** Every fillable blank on a page, with the label that names it (or none). */
+function esCandidates(pd) {
+  var W = pd.W, out = [], facts = [];
+  var add = function (c) { if (out.some(function (o) { return Math.abs(o.bx - c.bx) < 6 && Math.abs(o.base - c.base) < 4; })) return; c.page = pd.page; out.push(c); };
+  pd.segs.forEach(function (g) {
+    var s = g.s, m, used = [];
+    ES_LABEL_RE.lastIndex = 0;
+    while ((m = ES_LABEL_RE.exec(s))) {
+      var lab = m[2], start = m.index + m[1].length, after = m.index + m[0].length, rest = s.slice(after);
+      var colon = !!m[3], under = /^\s*_{3,}/.exec(rest), whole = !s.slice(0, start).trim() && !rest.replace(/^[\s:]*$/, '');
+      if (!colon && !under && !whole) continue;
+      if (lab.toLowerCase() === 'by' && !colon && !under) continue;
+      if (!colon && !under && pd.segs.some(function (o) { return /_{6,}/.test(o.s) && o.base < g.base && g.base - o.base < g.fh * 2.6 && o.x < g.x + g.w && o.x + o.w > g.x; })) continue; // caption under a signature line
+      if (!colon && !under && whole && /^(name|title|date|address|phone|company|by)$/i.test(lab) && g.line.segs.length === 1 && !esNextBlank(g)) { /* lone column heading: still a candidate (e.g. "Printed name") */ }
+      var lx = g.x + g.cw * start;
+      if (under) { var u0 = after + under[0].indexOf('_'), ul = under[0].length - under[0].indexOf('_'); add({ label: lab, line: g.line.text, bx: g.x + g.cw * u0, bw: g.cw * ul, base: g.base, fh: g.fh, lx: lx, kind: 'under' }); used.push(u0); continue; }
+      var val = rest.replace(/^[\s:]+/, '').split(/\s{3,}|\s(?=(?:title|date|name|by)\s*:)/i)[0].trim();
+      if (val && !/^_+/.test(val)) { if (val.length > 1) facts.push({ kind: /name/i.test(lab) ? 'name' : /title|position|capacity/i.test(lab) ? 'title' : /mail/i.test(lab) ? 'email' : /company|organi/i.test(lab) ? 'party' : 'other', value: val.slice(0, 80), x: lx, base: g.base, fh: g.fh, page: pd.page }); continue; }
+      var nb = esNextBlank(g);
+      if (nb) { add({ label: lab, line: g.line.text, bx: nb.x, bw: nb.w, base: g.base, fh: g.fh, lx: lx, kind: 'under' }); nb.taken = true; continue; }
+      var endX = g.x + g.cw * after + 4, stop = g.line.segs.filter(function (o) { return o.x > endX + 2; })[0];
+      add({ label: lab, line: g.line.text, bx: endX, bw: Math.max(20, Math.min((stop ? stop.x - 8 : W * 0.92) - endX, W * 0.3)), base: g.base, fh: g.fh, lx: lx, kind: 'open' });
+    }
+  });
+  // underscore runs with the label underneath ("________" over "Authorized Signature"), or with no label at all
+  pd.segs.forEach(function (g) {
+    var re = /_{6,}/g, m;
+    while ((m = re.exec(g.s))) {
+      var bx = g.x + g.cw * m.index, bw = g.cw * m[0].length;
+      if (g.taken || out.some(function (o) { return Math.abs(o.base - g.base) < 4 && o.bx < bx + bw - 4 && o.bx + o.bw > bx + 4; })) continue;
+      var below = pd.lines.filter(function (l) { return l.base > g.base && l.base - g.base < g.fh * 2.4; })[0], lab = '';
+      if (below) below.segs.forEach(function (o) { if (!lab && o.x < bx + bw && o.x + o.w > bx - 10) { ES_LABEL_RE.lastIndex = 0; var mm = ES_LABEL_RE.exec(o.s); if (mm) lab = o.s.trim(); } });
+      var pre = g.s.slice(0, m.index).trim();
+      if (!lab && pre && /[a-z]/i.test(pre)) continue; // blanks inside sentences ("within ____ days") are not signing fields
+      add({ label: lab, line: g.line.text, bx: bx, bw: bw, base: g.base, fh: g.fh, lx: bx, kind: lab ? 'below' : 'bare' });
+    }
+  });
+  out.forEach(function (c) { c.type = c.label ? esGuessType(c.label) : ''; c.text = c.line.slice(0, 160); });
+  pd.lines.forEach(function (l) { l.segs.forEach(function (o) { if (esIsParty(o.s)) facts.push({ kind: 'party', value: o.s.trim().replace(/[:,]+$/, ''), x: o.x, base: o.base, fh: o.fh, page: pd.page }); }); });
+  // party named in a label: "Tenant Signature", "Client's signature"
+  out.forEach(function (c) { var pm = /^([A-Z][A-Za-z]+)(?:['’]s)?\s+(?:authori[sz]ed\s+)?signature/i.exec(c.label || ''); if (pm && !/^(authori[sz]ed|your|my|the)$/i.test(pm[1])) c.party = pm[1]; });
+  return { cands: out, facts: facts };
+}
+function esNextBlank(g) { var l = g.line; if (!l) return null; return l.segs.filter(function (o) { return o !== g && !o.taken && o.x >= g.x + g.w - 3 && o.x < g.x + g.w + l.fh * 14 && /^_{3,}\s*$/.test(o.s.trim()); })[0] || null; }
+/** Box for a candidate: on the blank, as wide as the blank, no taller than the gap under the line above. */
+function esBox(pd, c, type) {
+  var W = pd.W, H = pd.H, fh = c.fh, sig = type === 'signature' || type === 'initials';
+  var above = pd.lines.filter(function (l) { return l.base < c.base - fh * 0.6 && l.segs.some(function (o) { return o.x < c.bx + c.bw && o.x + o.w > c.bx; }); }).pop();
+  var bottom = c.base + fh * 0.28, room = above ? c.base - above.base - fh * 0.4 : fh * 3;
+  var h = Math.max(fh * 1.15, Math.min(sig ? fh * 2.3 : fh * 1.35, room));
+  var minW = { signature: W * 0.12, initials: W * 0.05, date: W * 0.09, checkbox: fh * 1.1 }[type] || W * 0.08, w = c.bw;
+  if (type === 'checkbox') w = Math.min(w, fh * 1.4);
+  if (w < minW) { var right = c.bx + minW, stop = (c.base && pd.lines.filter(function (l) { return Math.abs(l.base - c.base) < 3; })[0] || { segs: [] }).segs.filter(function (o) { return o.x > c.bx + c.bw + 2; })[0]; w = Math.min(minW, (stop ? stop.x - 4 : W * 0.98) - c.bx); if (right < 0) w = minW; }
+  return { x: c.bx / W, y: (bottom - h) / H, w: Math.max(w, 8) / W, h: h / H };
+}
+/** Signature blocks → signer numbers, and the facts (party, name, title, email) of each signer. */
+function esSigners(pds, cands, facts) {
+  var anchors = cands.filter(function (c) { return c.type === 'signature'; }).sort(function (a, b) { return a.page - b.page || a.base - b.base || a.bx - b.bx; });
+  var rows = [];
+  anchors.forEach(function (a) { var r = rows.filter(function (x) { return x.page === a.page && Math.abs(x.base - a.base) < a.fh * 1.6; })[0]; if (!r) { r = { page: a.page, base: a.base, list: [] }; rows.push(r); } r.list.push(a); });
+  rows.forEach(function (r) {
+    var pd = pds.filter(function (p) { return p.page === r.page; })[0], W = pd ? pd.W : 612;
+    r.list.sort(function (a, b) { return a.bx - b.bx; });
+    r.list.forEach(function (a, i) {
+      var lx = Math.min(a.lx, a.bx);
+      a.colL = i === 0 ? 0 : (r.list[i - 1].bx + r.list[i - 1].bw + lx) / 2; a.colR = i === r.list.length - 1 ? W : (a.bx + a.bw + Math.min(r.list[i + 1].lx, r.list[i + 1].bx)) / 2;
+    });
+  });
+  var owner = function (x, base, page, fh) {
+    var best = null, bd = 1e9;
+    anchors.forEach(function (a) { if (a.page !== page || x < a.colL - 2 || x > a.colR + 2) return; var dy = base - a.base, d = dy >= 0 ? dy : -dy * 1.6; if (dy < -fh * 7 || dy > fh * 9) return; if (d < bd) { bd = d; best = a; } });
+    return best;
   };
-  (anns || []).forEach(function (a) {
+  facts.forEach(function (f) { var a = owner(f.x, f.base, f.page, f.fh); if (a) (a.facts = a.facts || []).push(f); });
+  var signers = [], key = function (a) { var p = (a.facts || []).filter(function (f) { return f.kind === 'party'; }).sort(function (x, y) { return Math.abs(x.base - a.base) - Math.abs(y.base - a.base); })[0], nm = (a.facts || []).filter(function (f) { return f.kind === 'name'; })[0]; return { party: a.party || (p ? p.value : ''), name: nm ? nm.value : '', title: ((a.facts || []).filter(function (f) { return f.kind === 'title'; })[0] || {}).value || '', email: ((a.facts || []).filter(function (f) { return f.kind === 'email'; })[0] || {}).value || '' }; };
+  anchors.forEach(function (a) {
+    var k = key(a), id = (k.name || k.party || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    var s = id ? signers.filter(function (x) { return x.id === id; })[0] : null;
+    if (!s) { s = { slot: signers.length + 1, id: id || 'signer ' + (signers.length + 1), party: k.party, name: k.name, title: k.title, email: k.email }; signers.push(s); }
+    a.slot = s.slot;
+  });
+  cands.forEach(function (c) { if (c.slot) return; var a = owner(c.bx, c.base, c.page, c.fh); c.slot = a ? a.slot : 1; });
+  return signers.map(function (s) { return { slot: s.slot, party: s.party, name: s.name, title: s.title, email: s.email }; });
+}
+/** Widgets (the PDF's own form fields) → fields. */
+function esWidgets(pd) {
+  var out = [], vp = pd.vp, W = pd.W, H = pd.H;
+  (pd.anns || []).forEach(function (a) {
     if (a.subtype !== 'Widget' || a.hidden || a.pushButton || a.radioButton) return;
-    var r = vp.convertToViewportRectangle(a.rect), x = Math.min(r[0], r[2]) / W, y = Math.min(r[1], r[3]) / H, w = Math.abs(r[2] - r[0]) / W, h = Math.abs(r[3] - r[1]) / H;
+    var r = vp.convertToViewportRectangle(a.rect), x = Math.min(r[0], r[2]), y = Math.min(r[1], r[3]), w = Math.abs(r[2] - r[0]), h = Math.abs(r[3] - r[1]);
     var nm = String(a.alternativeText || a.fieldName || '').replace(/[_.\[\]]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80), t;
     if (a.fieldType === 'Sig') t = 'signature';
     else if (a.fieldType === 'Btn') { if (!a.checkBox) return; t = 'checkbox'; }
     else if (a.fieldType === 'Ch') t = 'dropdown';
     else t = esGuessType(nm);
-    var f = { type: t, label: esTxt(nm.replace(/\d+$/, ''), 120), x: x, y: y, w: w, h: h };
-    if (t === 'dropdown') { f.options = (a.options || []).map(function (o) { return esTxt(o.displayValue || o.exportValue, 80).replace(/,/g, ''); }).filter(Boolean).slice(0, 40); if (f.options.length < 2) f.type = 'text', delete f.options; }
-    if (t === 'checkbox' || t === 'text') f.required = false;
-    add(f);
+    var f = { type: t, label: esTxt(nm.replace(/\d+$/, ''), 120), page: pd.page, bx: x, bw: w, base: y + h, fh: Math.max(8, h / 1.3), lx: x, widget: { x: x / W, y: y / H, w: w / W, h: h / H } };
+    if (t === 'dropdown') { f.options = (a.options || []).map(function (o) { return esTxt(o.displayValue || o.exportValue, 80).replace(/,/g, ''); }).filter(Boolean).slice(0, 40); if (f.options.length < 2) { f.type = 'text'; delete f.options; } }
+    out.push(f);
   });
-  var geo = items.filter(function (it) { return it && it.str && it.str.trim(); }).map(function (it) {
-    var t = it.transform || [1, 0, 0, 1, 0, 0], p = vp.convertToViewportPoint(t[4], t[5]), fh = Math.hypot(t[2], t[3]) || 10;
-    return { s: it.str, x: p[0], base: p[1], fh: fh, w: (it.width || 0) * (vp.scale || 1) };
+  return out;
+}
+/** Builds fields and signers for all pages. ai (optional) = { fields: { candidateId: {type, slot} | null }, signers: [...] } from pdf.detectAi. */
+function esBuild(pds, ai) {
+  var cands = [], facts = [], n = 0;
+  pds.forEach(function (pd) {
+    esWidgets(pd).forEach(function (w) { w.kind = 'widget'; w.text = w.label; cands.push(w); });
+    var r = esCandidates(pd);
+    r.cands.forEach(function (c) { if (cands.some(function (o) { return o.page === c.page && o.kind === 'widget' && Math.abs(o.bx - c.bx) < 20 && Math.abs(o.base - c.base) < 10; })) return; cands.push(c); });
+    facts = facts.concat(r.facts);
   });
-  var LAB = /^(signature|sign here|signed|signed by|authori[sz]ed signature|initials?|date|date signed|name|printed name|print name|full name|title|company|email|e-mail)\s*:?\s*(_{3,}.*)?$/i;
-  geo.forEach(function (g) {
-    var s = g.s.trim(), m = LAB.exec(s); if (!m) return;
-    var t = esGuessType(m[1]), sz = ES_SIZE[t], fx, fw, us = s.indexOf('___');
-    var h = Math.max(t === 'signature' || t === 'initials' ? g.fh * 2.4 : g.fh * 1.5, H * sz[1] * 0.8);
-    if (us > 0) { fx = g.x + g.w * us / s.length; fw = Math.max(g.w * (s.length - us) / s.length, W * 0.08); }
-    else {
-      var line = geo.filter(function (o) { return o !== g && Math.abs(o.base - g.base) < g.fh * 0.6 && o.x > g.x + g.w - 2 && o.x < g.x + g.w + W * 0.5 && /^_{4,}\s*$/.test(o.s.trim()); })[0];
-      if (line) { fx = line.x; fw = line.w; }
-      else { fx = g.x + g.w + 6; fw = Math.min(W * sz[0], W * 0.96 - fx); }
-    }
-    if (fw < W * 0.08) { add({ type: t, x: g.x / W, y: (g.base + 4) / H, w: sz[0], h: h / H }); return; }
-    add({ type: t, x: fx / W, y: (g.base - h + g.fh * 0.25) / H, w: Math.min(fw, W * 0.5) / W, h: h / H });
+  cands.forEach(function (c) { c.cid = 'c' + (++n); });
+  var signers = esSigners(pds, cands, facts);
+  if (ai && ai.fields) {
+    cands.forEach(function (c) { var a = ai.fields[c.cid]; if (a === null) c.type = ''; else if (a) { if (a.type && FieldCore.TYPES.indexOf(a.type) >= 0) c.type = a.type; if (a.slot) c.slot = a.slot; if (a.label) c.aiLabel = a.label; } });
+    if (ai.signers && ai.signers.length) signers = ai.signers;
+  }
+  var fields = [];
+  cands.forEach(function (c) {
+    if (!c.type) return;
+    if (fields.filter(function (f) { return f.page === c.page; }).length >= 60) return;
+    var pd = pds.filter(function (p) { return p.page === c.page; })[0], b = c.widget || esBox(pd, c, c.type);
+    var f = { id: 'D' + c.page + '_' + fields.length, cid: c.cid, type: c.type, slot: c.slot || 1, page: c.page, x: Math.max(0, Math.min(0.98, b.x)), y: Math.max(0, Math.min(0.98, b.y)), w: b.w, h: b.h, label: esTxt(c.aiLabel || (c.kind === 'widget' ? c.label : ''), 120) };
+    f.w = Math.min(f.w, 1 - f.x); f.h = Math.min(f.h, 1 - f.y);
+    if (c.options) f.options = c.options;
+    if (f.type === 'checkbox' || f.type === 'text') f.required = false;
+    fields.push(f);
   });
+  return { fields: fields.slice(0, 250), signers: signers, candidates: cands };
+}
+/** Compatibility wrapper used by the tests: detects one page and appends new fields to out. */
+function esDetectPage(pn, vp, anns, items, out) {
+  var r = esBuild([esPageData(pn, vp, anns, items)]);
+  r.fields.forEach(function (f) { if (out.some(function (g) { return g.page === f.page && Math.abs(g.x - f.x) < 0.03 && Math.abs(g.y - f.y) < 0.012; })) return; f.id = 'D' + pn + '_' + out.length; out.push(f); });
+  out.signers = r.signers;
+  return out;
 }
 
 /** "PDF to sign": extracts each page's text for search and review, detects fields, and uploads. */
@@ -1674,10 +1802,10 @@ function esUploadPdf(file, o) {
       return esOpenPdf(lib, b64).then(function (doc) {
         var texts = [], i = 0, n = Math.min(doc.numPages, 500);
         var next = function () { if (++i > n) return Promise.resolve(); return doc.getPage(i).then(function (pg) { return pg.getTextContent(); }).then(function (tc) { texts.push((tc.items || []).map(function (it) { return (it.str || '') + (it.hasEOL ? '\n' : ' '); }).join('').replace(/[ \t]+/g, ' ').trim()); return next(); }, function () { texts.push(''); return next(); }); };
-        return next().then(function () { return esDetect(doc); }).then(function (fields) { return { pages: doc.numPages, text: texts, fields: fields }; });
+        return next().then(function () { return esDetect(doc); }).then(function (r) { return { pages: doc.numPages, text: texts, fields: r.fields, signers: r.signers }; });
       });
     }, function () { return { pages: 0, text: [], fields: [] }; });
-    return info.then(function (x) { return call('pdf.create', { name: file.name, base64: b64, title: o.title, docType: o.docType, folder: o.folder, tags: o.tags, meta: o.meta, access: o.access, pages: x.pages, text: x.text, fields: x.fields }); });
+    return info.then(function (x) { return call('pdf.create', { name: file.name, base64: b64, title: o.title, docType: o.docType, folder: o.folder, tags: o.tags, meta: o.meta, access: o.access, pages: x.pages, text: x.text, fields: x.fields, signers: x.signers || [] }); });
   });
 }
 
@@ -1685,19 +1813,42 @@ function esUploadPdf(file, o) {
 function esPdfEditor(wrap, d, reload) {
   esCss();
   if (!wrap) return;
-  var edit = !!d.canPlaceFields, fields = [], doc = null, sel = null, tool = null, slot = 1, dirty = false, pagesEl, overlays = {};
+  var edit = !!d.canPlaceFields, fields = [], signers = [], doc = null, sel = null, tool = null, slot = 1, dirty = false, pagesEl, overlays = {};
+  var who = function (n) { var x = signers.filter(function (g) { return g.slot === Number(n); })[0]; return x ? (x.name || x.party || '') : ''; };
+  var shortWho = function (n) { var w = who(n); return w ? w.split(/[\s,]+/).slice(0, 2).join(' ') : '#' + n; };
+  /** The signers found in the document (or set here); the send dialog starts from this list. */
+  var drawSigners = function () {
+    var box = $('#pdfSigners', wrap); if (!box) return;
+    var ms = Math.max(maxSlot(), signers.reduce(function (m, g) { return Math.max(m, g.slot); }, 0));
+    if (!ms || (!signers.length && !fields.length)) { box.innerHTML = ''; return; }
+    var list = []; for (var k = 1; k <= ms; k++) list.push(signers.filter(function (g) { return g.slot === k; })[0] || { slot: k });
+    box.innerHTML = '<div class="row sp" style="margin-bottom:6px"><b class="small">Signers in this document</b>' + (edit ? '<button type="button" class="btn sm ghost" id="sgEdit">Edit signers</button>' : '') + '</div><div class="sgl">' + list.map(function (g) {
+      var n = fields.filter(function (f) { return Number(f.slot) === g.slot; }).length;
+      return '<div class="sgc ' + esSlotCls(g.slot) + '"><span class="sgn">' + g.slot + '</span><div><b>' + esc(g.name || g.party || 'Signer ' + g.slot) + '</b><div class="xs faint">' + esc([g.name ? g.party : '', g.title, g.email].filter(Boolean).join(' · ') || 'Who signs is chosen when you send') + '</div><div class="xs">' + n + ' field' + (n === 1 ? '' : 's') + '</div></div></div>';
+    }).join('') + '</div>';
+    var eb = $('#sgEdit', box); if (eb) eb.onclick = function () { editSigners(list); };
+  };
+  var editSigners = function (list) {
+    modal('<h2>Signers in this document</h2><p class="small muted">Who signs for each party. The send dialog fills in these people; you can still change them there.</p>' + list.map(function (g) { return '<div class="rc2" data-s="' + g.slot + '"><div class="row" style="gap:6px;align-items:center"><span class="sgn ' + esSlotCls(g.slot) + '">' + g.slot + '</span><input type="text" name="party" placeholder="Party (company)" value="' + esc(g.party || '') + '"><input type="text" name="name" placeholder="Printed name" value="' + esc(g.name || '') + '"><input type="text" name="title" placeholder="Title" value="' + esc(g.title || '') + '"><input type="email" name="email" placeholder="Email" value="' + esc(g.email || '') + '"></div></div>'; }).join('') + '<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="sgC">Cancel</button><button class="btn primary" id="sgO">Save signers</button></div>', function (m, close) {
+      $('#sgC', m).onclick = close;
+      $('#sgO', m).onclick = function () {
+        var out = $$('[data-s]', m).map(function (el) { var o = { slot: Number(el.dataset.s) }; $$('[name]', el).forEach(function (x) { o[x.name] = x.value.trim(); }); return o; });
+        act(this, call('pdf.saveSigners', { id: d.id, signers: out }), 'Signers saved').then(function (r) { signers = r.signers || []; close(); bar(); drawAll(); }).catch(function () {});
+      };
+    }, true);
+  };
   var maxSlot = function () { return fields.reduce(function (s, f) { return Math.max(s, Number(f.slot) || 1); }, 1); };
   wrap.classList.remove('ro'); wrap.style.padding = '0';
-  wrap.innerHTML = (edit ? '<div class="pdfbar" id="pdfBar"></div>' : '<p class="help" style="margin:0 0 8px">Fields are placed on the original PDF. ' + (['draft', 'changes_requested', 'approved'].indexOf(d.status) >= 0 ? 'You need edit permission to move them.' : 'They can’t be changed after sending.') + '</p>') + '<div class="pdfpages" id="pdfPages"><div class="loading"><span class="spin"></span> Opening the PDF…</div></div>';
+  wrap.innerHTML = (edit ? '<div class="pdfbar" id="pdfBar"></div>' : '<p class="help" style="margin:0 0 8px">Fields are placed on the original PDF. ' + (['draft', 'changes_requested', 'approved'].indexOf(d.status) >= 0 ? 'You need edit permission to move them.' : 'They can’t be changed after sending.') + '</p>') + '<div id="pdfSigners" class="pdfsig"></div><div class="pdfpages" id="pdfPages"><div class="loading"><span class="spin"></span> Opening the PDF…</div></div>';
   pagesEl = $('#pdfPages', wrap);
   var setDirty = function (on) { dirty = on; S.dirty = on; var b = $('#pdfSave', wrap); if (b) { b.disabled = !on; b.textContent = on ? 'Save fields' : 'Saved'; } };
   var bar = function () {
     if (!edit) return;
     var ms = Math.max(maxSlot(), slot);
     var sf = sel ? fields.filter(function (f) { return f.id === sel; })[0] : null;
-    $('#pdfBar', wrap).innerHTML = '<label class="xs faint">Signer</label><select id="pdfSlot" style="width:auto">' + Array.apply(null, Array(Math.min(ms + 1, 25))).map(function (x, i) { return '<option value="' + (i + 1) + '"' + (i + 1 === slot ? ' selected' : '') + '>#' + (i + 1) + (i + 1 > maxSlot() ? ' (new)' : '') + '</option>'; }).join('') + '</select>' +
+    $('#pdfBar', wrap).innerHTML = '<label class="xs faint">Signer</label><select id="pdfSlot" style="width:auto">' + Array.apply(null, Array(Math.min(ms + 1, 25))).map(function (x, i) { return '<option value="' + (i + 1) + '"' + (i + 1 === slot ? ' selected' : '') + '>#' + (i + 1) + (who(i + 1) ? ' · ' + esc(who(i + 1)) : '') + (i + 1 > maxSlot() && !who(i + 1) ? ' (new)' : '') + '</option>'; }).join('') + '</select>' +
       FieldCore.TYPES.map(function (t) { return '<button type="button" class="tb' + (tool === t ? ' on' : '') + '" draggable="true" data-t="' + t + '" title="Click, then click on the page — or drag onto the page">' + esc(FieldCore.LABELS[t]) + '</button>'; }).join('') +
-      '<span class="grow"></span><button type="button" class="btn sm" id="pdfDet">Detect fields</button><button type="button" class="btn sm primary" id="pdfSave"' + (dirty ? '' : ' disabled') + '>' + (dirty ? 'Save fields' : 'Saved') + '</button>' +
+      '<span class="grow"></span><button type="button" class="btn sm" id="pdfDet" title="Finds blanks such as “By: ____” and “Date: ____”, and which party signs each one">Detect fields</button>' + (hasFeature('ai') ? '<button type="button" class="btn sm" id="pdfAi" title="Your organization’s AI model checks every blank and names the signers. Positions always come from the PDF.">✦ Detect with AI</button>' : '') + '<button type="button" class="btn sm primary" id="pdfSave"' + (dirty ? '' : ' disabled') + '>' + (dirty ? 'Save fields' : 'Saved') + '</button>' +
       (sf ? '<div style="flex-basis:100%;display:flex;gap:6px;align-items:center;border-top:1px solid var(--line);padding-top:6px;margin-top:2px"><span class="small"><b>' + esc(FieldCore.displayLabel(FieldCore.normalize(sf))) + '</b> · signer #' + sf.slot + ' · page ' + sf.page + '</span><span class="grow"></span><button type="button" class="btn sm" id="pdfEd">Edit…</button><button type="button" class="btn sm" id="pdfDup">Duplicate</button><button type="button" class="btn sm danger" id="pdfDel">Delete</button></div>' : '');
     $('#pdfSlot', wrap).onchange = function () { slot = Number(this.value) || 1; bar(); };
     $$('.tb', wrap).forEach(function (b) {
@@ -1705,14 +1856,30 @@ function esPdfEditor(wrap, d, reload) {
       b.ondragstart = function (e) { e.dataTransfer.setData('text/plain', 'idfield:' + b.dataset.t); e.dataTransfer.effectAllowed = 'copy'; };
     });
     $('#pdfSave', wrap).onclick = save;
+    var applyDetected = function (r, engine) {
+      var found = r.fields || [], after = function (replace) {
+        var added = 0;
+        if (replace) { fields = []; }
+        found.forEach(function (f) { if (fields.some(function (g) { return Number(g.page) === Number(f.page) && Math.abs(g.x - f.x) < 0.04 && Math.abs(g.y - f.y) < 0.02; })) return; f = Object.assign({}, f); delete f.cid; f.id = newId(); fields.push(f); added++; });
+        var who2 = (r.signers || []).map(function (g) { return g.name || g.party; }).filter(Boolean);
+        if (added || replace) { setDirty(true); }
+        var saveS = (r.signers || []).length ? call('pdf.saveSigners', { id: d.id, signers: r.signers }).then(function (x) { signers = x.signers || []; }) : Promise.resolve();
+        saveS.catch(function () {}).then(function () { drawAll(); });
+        toast(added ? added + ' field(s)' + (who2.length ? ' for ' + who2.length + ' signer(s): ' + who2.join(', ') : '') + (engine ? ' (checked by AI)' : '') + ' — check them, then Save fields' : 'No new fields found. Place them yourself.');
+      };
+      if (!found.length) return after(false);
+      if (!fields.length) return after(true);
+      confirmBox('Replace the current fields?', 'Detection found ' + found.length + ' field(s). Replace your ' + fields.length + ' current field(s) with them? Choose Cancel to keep yours and add only new ones.', 'Replace').then(function (y) { after(!!y); });
+    };
     $('#pdfDet', wrap).onclick = function () {
       var btn = this; busy(btn, true);
-      esDetect(doc).then(function (found) {
-        busy(btn, false);
-        var added = 0; found.forEach(function (f) { if (fields.some(function (g) { return g.page === f.page && Math.abs(g.x - f.x) < 0.04 && Math.abs(g.y - f.y) < 0.02; })) return; f.id = newId(); fields.push(f); added++; });
-        if (added) { setDirty(true); drawAll(); }
-        toast(added ? added + ' field(s) found — check each one, then save' : 'No new fields found. Place them yourself.');
-      }).catch(function (e) { busy(btn, false); toast(e.message, true); });
+      esDetect(doc).then(function (r) { busy(btn, false); applyDetected(r); }).catch(function (e) { busy(btn, false); toast(e.message, true); });
+    };
+    if ($('#pdfAi', wrap)) $('#pdfAi', wrap).onclick = function () {
+      var btn = this; busy(btn, true);
+      esDetect(doc).then(function (r) {
+        return call('pdf.detectAi', { id: d.id, lines: r.lines, candidates: r.candidates.map(function (c) { return { cid: c.cid, page: c.page, label: c.label || '', text: c.text || '', type: c.type || '', slot: c.slot || 0 }; }) }).then(function (ai) { return { r: esBuild(r.pds, ai), ai: ai }; });
+      }).then(function (x) { busy(btn, false); applyDetected(x.r, x.ai.engine); }).catch(function (e) { busy(btn, false); toast(e.message, true); });
     };
     if (sf) {
       $('#pdfDel', wrap).onclick = function () { fields = fields.filter(function (f) { return f.id !== sel; }); sel = null; setDirty(true); drawAll(); };
@@ -1743,7 +1910,7 @@ function esPdfEditor(wrap, d, reload) {
     var ov = overlays[pn]; if (!ov) return;
     ov.innerHTML = fields.filter(function (f) { return Number(f.page) === pn; }).map(function (f) {
       var nf = FieldCore.normalize(f);
-      return '<div class="pbox ' + esSlotCls(f.slot) + (f.id === sel ? ' sel' : '') + (edit ? '' : ' ro') + '" data-id="' + esc(f.id) + '" style="left:' + (f.x * 100) + '%;top:' + (f.y * 100) + '%;width:' + (f.w * 100) + '%;height:' + (f.h * 100) + '%" title="' + esc(FieldCore.displayLabel(nf) + ' · signer #' + f.slot + (nf.required ? ' · required' : '') + (f.cond ? ' · shown when ' + f.cond : '')) + '">' + (f.type === 'signature' ? '✍ ' : '') + esc(f.type === 'checkbox' ? '☐' : FieldCore.displayLabel(nf)) + ' <span style="opacity:.7">#' + f.slot + '</span>' + (edit ? '<span class="rz"></span>' : '') + '</div>';
+      return '<div class="pbox ' + esSlotCls(f.slot) + (f.id === sel ? ' sel' : '') + (edit ? '' : ' ro') + '" data-id="' + esc(f.id) + '" style="left:' + (f.x * 100) + '%;top:' + (f.y * 100) + '%;width:' + (f.w * 100) + '%;height:' + (f.h * 100) + '%" title="' + esc(FieldCore.displayLabel(nf) + ' · signer #' + f.slot + (nf.required ? ' · required' : '') + (f.cond ? ' · shown when ' + f.cond : '')) + '">' + (f.type === 'signature' ? '✍ ' : '') + esc(f.type === 'checkbox' ? '☐' : FieldCore.displayLabel(nf)) + ' <span style="opacity:.7">' + esc(shortWho(f.slot)) + '</span>' + (edit ? '<span class="rz"></span>' : '') + '</div>';
     }).join('');
     if (!edit) return;
     $$('.pbox', ov).forEach(function (b) {
@@ -1763,7 +1930,7 @@ function esPdfEditor(wrap, d, reload) {
       };
     });
   };
-  var drawAll = function () { Object.keys(overlays).forEach(function (k) { drawBoxes(Number(k)); }); bar(); };
+  var drawAll = function () { Object.keys(overlays).forEach(function (k) { drawBoxes(Number(k)); }); bar(); drawSigners(); };
   var save = function () {
     var btn = $('#pdfSave', wrap);
     act(btn, call('pdf.saveLayout', { id: d.id, fields: fields, pages: doc ? doc.numPages : undefined })).then(function (r) {
@@ -1803,10 +1970,10 @@ function esPdfEditor(wrap, d, reload) {
   };
   document.addEventListener('keydown', keys);
   Promise.all([call('pdf.file', { id: d.id }), esPdfJs()]).then(function (r) {
-    fields = (r[0].layout || []).map(function (f) { return Object.assign({}, f); });
+    fields = (r[0].layout || []).map(function (f) { return Object.assign({}, f); }); signers = r[0].signers || [];
     slot = 1; bar();
     return esOpenPdf(r[1], r[0].base64);
-  }).then(function (pdf) { doc = pdf; return renderPages(); }).catch(function (e) { pagesEl.innerHTML = '<div class="empty"><b>Could not show the PDF</b>' + esc(e.message) + '</div>'; });
+  }).then(function (pdf) { doc = pdf; drawSigners(); return renderPages(); }).catch(function (e) { pagesEl.innerHTML = '<div class="empty"><b>Could not show the PDF</b>' + esc(e.message) + '</div>'; });
 }
 
 /* ---------- pricing tables (quotes) ---------- */
@@ -1876,6 +2043,7 @@ function sendModal(d) {
     var c = res[0], forms = (res[1] || []).filter(function (f) { return f.docId === d.id && f.status !== 'closed'; }), me = S.session.user, slots = c.slots.length ? c.slots : [1], cp = d.meta || {}, tab = 'one';
     var langs = c.langs || [];
     var rows = slots.map(function (sl, i) { return { name: i === 0 && slots.length > 1 ? me.name : (i === slots.length - 1 && cp.counterpartyEmail ? cp.counterparty || '' : ''), email: i === 0 && slots.length > 1 ? me.email : (i === slots.length - 1 ? cp.counterpartyEmail || '' : ''), role: 'signer', order: i + 1, slot: sl }; });
+    if ((c.signers || []).length) rows = c.signers.map(function (g, i) { return { name: g.name || '', email: g.email || '', role: 'signer', order: i + 1, slot: g.slot, party: g.party || '' }; }).concat(slots.filter(function (sl) { return !c.signers.some(function (g) { return g.slot === sl; }); }).map(function (sl) { return { name: '', email: '', role: 'signer', order: 99, slot: sl }; }));
     var roleOpts = [['signer', 'Signer'], ['editor', 'Reviews & suggests edits'], ['cc', 'Receives copy'], ['viewer', 'Viewer']].concat(c.notaries && c.notaries.length ? [['notary', 'Notary public']] : []);
     var slotChoices = function (sel) {
       var n = Math.max(slots.length ? Math.max.apply(null, slots) : 1, rows.filter(function (r) { return r.role === 'signer' || r.role === 'notary'; }).length, Number(sel) || 0), out = '';
@@ -1885,6 +2053,7 @@ function sendModal(d) {
     var rowHtml = function (r, i) {
       var more = !!(r.accessCode || r.phone || r.sms || r.idv || r.inPerson || r.delayHours || r.requestAttachments || r.lang);
       return '<div class="rc2" data-i="' + i + '"><div class="r1"><input type="text" name="name" placeholder="Name" value="' + esc(r.name || '') + '"><input type="email" name="email" placeholder="Email" value="' + esc(r.email || '') + '"' + (r.role === 'notary' ? ' list="esNotaries"' : '') + '><select name="role">' + esOpts(roleOpts, r.role) + '</select><input type="number" name="order" min="1" max="25" value="' + esc(r.order || i + 1) + '" title="Order">' + (r.role === 'signer' || r.role === 'notary' ? '<select name="slot" title="Which signer’s fields this person fills">' + slotChoices(r.slot) + '</select>' : '<select name="slot" disabled><option value="">—</option></select>') + '<button type="button" class="btn sm ghost" data-rm="' + i + '" aria-label="Remove">✕</button></div>' +
+        (r.party ? '<div class="xs faint" style="margin:4px 2px 0">Signs for <b>' + esc(r.party) + '</b>' + (r.email ? '' : ' — add their email') + '</div>' : '') +
         '<details' + (more ? ' open' : '') + '><summary>More options for this person</summary><div class="r2">' +
         '<label class="xs faint">Access code<input type="text" name="accessCode" value="' + esc(r.accessCode || '') + '" placeholder="Shared by phone"></label>' +
         '<label class="xs faint">Mobile number<input type="tel" name="phone" value="' + esc(r.phone || '') + '" placeholder="+1 555 123 4567"></label>' +
@@ -1903,7 +2072,7 @@ function sendModal(d) {
     modal('<h2>Send for signature</h2>' + hdr + '<div class="estabs" id="smTabs"><button type="button" data-tab="one" class="on">One envelope</button><button type="button" data-tab="bulk">Bulk send</button><button type="button" data-tab="form">Signing link</button></div><div id="smBody"></div><datalist id="esNotaries">' + (c.notaries || []).map(function (n) { return '<option value="' + esc(n.email) + '">' + esc(n.name) + '</option>'; }).join('') + '</datalist>', function (m, close) {
       if ($('#smSub', m)) $('#smSub', m).onclick = function () { close(); location.hash = '#doc/' + d.id + '/approval'; };
       var body = $('#smBody', m);
-      var collect = function () { if (!$('#rcs', m)) return; rows = $$('.rc2[data-i]', m).map(function (el) { var o = {}; $$('[name]', el).forEach(function (x) { o[x.name] = x.type === 'checkbox' ? x.checked : x.value; }); return o; }); };
+      var collect = function () { if (!$('#rcs', m)) return; rows = $$('.rc2[data-i]', m).map(function (el) { var prev = rows[Number(el.dataset.i)] || {}, o = { party: prev.party || '' }; $$('[name]', el).forEach(function (x) { o[x.name] = x.type === 'checkbox' ? x.checked : x.value; }); return o; }); };
       var drawRows = function () {
         $('#rcs', m).innerHTML = rows.map(rowHtml).join('');
         $$('[data-rm]', m).forEach(function (b) { b.onclick = function () { collect(); rows.splice(Number(b.dataset.rm), 1); drawRows(); }; });
