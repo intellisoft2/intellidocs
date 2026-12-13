@@ -9,6 +9,11 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="manifest" href="/app/manifest.webmanifest">
+<meta name="theme-color" content="#5635df">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("/app/sw.js", { scope: "/app/" }).catch(function () {}); });</script>
 <style>/* IntelliDocs™ console — matches the product page: soft violet, DM Sans + Manrope, paper documents */
 :root{--bg:#f7f5fc;--panel:#fff;--panel-2:#f8f6fd;--panel-3:#f1edfb;--line:#e7e3f2;--line-2:#d9d2ee;--text:#211b3b;--dim:#615d76;--faint:#8b87a0;
 --brand:#5635df;--brand-2:#7048ed;--brand-d:#4523c4;--brand-dim:#eee8ff;--brand-line:#cbbcf7;--teal:#087c60;--teal-dim:#e2f8ed;--amber:#9b6a00;--amber-dim:#fff4df;--red:#b3263e;--red-dim:#fde9ee;--blue:#2759b6;--blue-dim:#e4efff;--pink:#a12b86;--pink-dim:#fce6f5;
@@ -150,11 +155,148 @@ pre.sql,pre.box{background:var(--panel-2);border:1px solid var(--line);border-ra
 <script>// Copyright (c) 2009 Kazuhiko Arase
 // Licensed under the MIT license:
 var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+var FieldCore = (function () {
+  var TYPES = ['signature', 'initials', 'date', 'name', 'email', 'title', 'company', 'text', 'checkbox', 'dropdown', 'radio', 'number', 'currency', 'dateinput', 'attachment', 'calc'];
+  var LABELS = { signature: 'Signature', initials: 'Initials', date: 'Date signed', name: 'Full name', email: 'Email', title: 'Title', company: 'Company', text: 'Text', checkbox: 'Checkbox', dropdown: 'Dropdown', radio: 'Choice', number: 'Number', currency: 'Amount', dateinput: 'Date', attachment: 'Attachment', calc: 'Calculated' };
+  /* Fields the signer fills in (the others come from the signature or the envelope). */
+  var INPUT = { text: 1, title: 1, company: 1, checkbox: 1, dropdown: 1, radio: 1, number: 1, currency: 1, dateinput: 1, attachment: 1 };
+  var PATTERNS = { email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, phone: /^\+?[0-9 ().\-]{7,20}$/, zip: /^\d{5}(-\d{4})?$/, postcode: /^[A-Za-z0-9 \-]{3,10}$/, digits: /^\d+$/, letters: /^[A-Za-z \-'.]+$/, last4: /^\d{4}$/, url: /^https?:\/\/[^\s]+$/ };
+  var PATTERN_HELP = { email: 'an email address', phone: 'a phone number', zip: 'a 5-digit ZIP code', postcode: 'a postal code', digits: 'digits only', letters: 'letters only', last4: 'exactly 4 digits', url: 'a web address starting with https://' };
+  var CUR = { USD: '$', EUR: '€', GBP: '£', INR: '₹', JPY: '¥', CAD: 'CA$', AUD: 'A$', NZD: 'NZ$', CHF: 'CHF ', SGD: 'S$', AED: 'AED ', ZAR: 'R', BRL: 'R$', MXN: 'MX$', SEK: 'SEK ', NOK: 'NOK ', DKK: 'DKK ', PLN: 'zł ', HKD: 'HK$', CNY: 'CN¥', KES: 'KSh ', NGN: '₦', PHP: '₱' };
+  var ZERO_DEC = { JPY: 1 };
+
+  function slugName(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40); }
+  function num(v) { if (typeof v === 'number') return isFinite(v) ? v : NaN; var s = String(v == null ? '' : v).replace(/[^0-9.\-]/g, ''); return s === '' || s === '-' || s === '.' ? NaN : Number(s); }
+  function round(n, d) { var p = Math.pow(10, d || 0); return Math.round((n + (n >= 0 ? 1e-9 : -1e-9)) * p) / p; }
+  function fmtMoney(n, cur) {
+    cur = String(cur || 'USD').toUpperCase(); n = Number(n) || 0;
+    var d = ZERO_DEC[cur] ? 0 : 2, neg = n < 0, s = Math.abs(round(n, d)).toFixed(d), parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + (CUR[cur] || cur + ' ') + parts.join('.');
+  }
+  function fmtNum(n, d) { if (!isFinite(n)) return ''; var s = d != null ? round(n, d).toFixed(d) : String(round(n, 6)), p = s.split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return p.join('.'); }
+
+  /** Parses "Label|options=a,b|required|min=1" into a field spec. */
+  function parseSpec(raw) {
+    var parts = String(raw || '').split('|'), o = { label: parts.shift().trim() };
+    parts.forEach(function (p) {
+      p = p.trim(); if (!p) return;
+      var i = p.indexOf('='), k = (i < 0 ? p : p.slice(0, i)).trim().toLowerCase(), v = i < 0 ? '' : p.slice(i + 1).trim();
+      if (k === 'required' || k === 'req') o.required = true;
+      else if (k === 'optional' || k === 'opt') o.required = false;
+      else if (k === 'options' || k === 'opts') o.options = v.split(',').map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 40);
+      else if (k === 'name') o.name = slugName(v);
+      else if (k === 'if' || k === 'show') o.cond = v.slice(0, 160);
+      else if (k === 'formula' || k === 'calc') o.formula = v.slice(0, 200);
+      else if (k === 'min' || k === 'max' || k === 'minlen' || k === 'maxlen' || k === 'decimals') o[k] = v.slice(0, 20);
+      else if (k === 'pattern' || k === 'format') o.pattern = PATTERNS[v.toLowerCase()] ? v.toLowerCase() : '';
+      else if (k === 'currency' || k === 'cur') o.currency = /^[A-Za-z]{3}$/.test(v) ? v.toUpperCase() : '';
+      else if (k === 'placeholder' || k === 'hint') o.placeholder = v.slice(0, 80);
+      else if (k === 'default' || k === 'value') o.dflt = v.slice(0, 200);
+      else if (k === 'readonly') o.readonly = true;
+    });
+    return o;
+  }
+  /** Fills defaults so every field has the same shape, whether it came from a document anchor or a PDF layout. */
+  function normalize(f) {
+    var t = TYPES.indexOf(String(f.type || '').toLowerCase()) >= 0 ? String(f.type).toLowerCase() : 'text', o = {};
+    for (var k in f) if (Object.prototype.hasOwnProperty.call(f, k)) o[k] = f[k];
+    o.type = t; o.slot = Math.max(1, Math.min(25, Number(f.slot) || 1)); o.label = String(f.label || '').slice(0, 120);
+    var legacyReq = t === 'checkbox' ? /\*\s*$/.test(o.label) : ['text', 'title', 'company'].indexOf(t) >= 0 ? !/^optional/i.test(o.label) : t === 'signature' || t === 'initials';
+    if (o.required == null) o.required = INPUT[t] || t === 'signature' || t === 'initials' ? (['dropdown', 'radio', 'number', 'currency', 'dateinput', 'attachment'].indexOf(t) >= 0 ? true : legacyReq) : false;
+    if (t === 'calc') o.required = false;
+    o.name = o.name || slugName(o.label.replace(/\*\s*$/, '')) || (t + '_' + o.slot + '_' + String(o.id || '').replace(/\W/g, ''));
+    if ((t === 'dropdown' || t === 'radio') && !(o.options && o.options.length)) o.options = ['Yes', 'No'];
+    if (t === 'currency' && !o.currency) o.currency = 'USD';
+    return o;
+  }
+  function fromAnchor(id, type, slot, rawLabel) { var s = parseSpec(rawLabel); s.id = id; s.type = String(type).toLowerCase(); s.slot = Number(slot); return normalize(s); }
+  function displayLabel(f) { return (f.label || LABELS[f.type] || f.type).replace(/\*\s*$/, ''); }
+
+  /* ---- formulas: numbers, field names, + - * / ( ), round(x,d) min() max() abs() sum() ---- */
+  function evalFormula(src, vars) {
+    var s = String(src || ''), i = 0;
+    function ws() { while (i < s.length && /\s/.test(s[i])) i++; }
+    function err() { throw new Error('formula'); }
+    function primary() {
+      ws(); var c = s[i];
+      if (c === '(') { i++; var v = expr(); ws(); if (s[i] !== ')') err(); i++; return v; }
+      if (c === '-') { i++; return -primary(); }
+      if (c === '+') { i++; return primary(); }
+      var m = /^\d+(\.\d+)?|^\.\d+/.exec(s.slice(i)); if (m) { i += m[0].length; return Number(m[0]); }
+      m = /^[A-Za-z_][A-Za-z0-9_]*/.exec(s.slice(i)); if (!m) err(); i += m[0].length; var name = m[0].toLowerCase(); ws();
+      if (s[i] === '(') {
+        i++; var args = []; ws(); if (s[i] !== ')') { args.push(expr()); ws(); while (s[i] === ',') { i++; args.push(expr()); ws(); } } if (s[i] !== ')') err(); i++;
+        if (name === 'round') return round(args[0] || 0, args[1] || 0);
+        if (name === 'min') return Math.min.apply(null, args); if (name === 'max') return Math.max.apply(null, args);
+        if (name === 'abs') return Math.abs(args[0] || 0); if (name === 'sum') return args.reduce(function (a, b) { return a + b; }, 0);
+        if (name === 'if') return args[0] ? (args[1] || 0) : (args[2] || 0);
+        err();
+      }
+      var x = vars[name]; if (x === true) return 1; if (x === false || x == null || x === '') return 0; var n = num(x); return isNaN(n) ? 0 : n;
+    }
+    function term() { var v = primary(); ws(); while (s[i] === '*' || s[i] === '/') { var op = s[i++]; var r = primary(); v = op === '*' ? v * r : (r === 0 ? 0 : v / r); ws(); } return v; }
+    function expr() { var v = term(); ws(); while (s[i] === '+' || s[i] === '-') { var op = s[i++]; var r = term(); v = op === '+' ? v + r : v - r; ws(); } return v; }
+    try { var out = expr(); ws(); if (i < s.length) err(); return isFinite(out) ? out : 0; } catch (e) { return 0; }
+  }
+  /* ---- conditions: name=value  name!=value  name>5  name<=5  name (is filled / ticked); join with & ---- */
+  function visible(f, vars) {
+    if (!f.cond) return true;
+    return String(f.cond).split('&').every(function (c) {
+      var m = /^\s*([A-Za-z_][A-Za-z0-9_]*)\s*(!=|>=|<=|=|>|<)?\s*(.*?)\s*$/.exec(c); if (!m) return true;
+      var v = vars[m[1].toLowerCase()], op = m[2], want = m[3];
+      if (!op) return v === true || (v != null && v !== '' && v !== false && v !== 0);
+      if (op === '=' || op === '!=') { var eq = String(v == null ? '' : v === true ? 'yes' : v === false ? 'no' : v).toLowerCase() === want.toLowerCase(); return op === '=' ? eq : !eq; }
+      var a = num(v), b = num(want); if (isNaN(a) || isNaN(b)) return false;
+      return op === '>' ? a > b : op === '<' ? a < b : op === '>=' ? a >= b : a <= b;
+    });
+  }
+  /** Values keyed by field name, with calculated fields evaluated in order (a calc may use an earlier calc). */
+  function vars(fields, values) {
+    var out = {};
+    fields.forEach(function (f) { if (f.type !== 'calc') { var v = values[f.id]; if (f.type === 'number' || f.type === 'currency') v = num(v); out[f.name] = v === undefined || (typeof v === 'number' && isNaN(v)) ? '' : v; } });
+    for (var pass = 0; pass < 3; pass++) fields.forEach(function (f) { if (f.type === 'calc') out[f.name] = evalFormula(f.formula, out); });
+    return out;
+  }
+  function calcValue(f, v) { var d = f.decimals !== undefined && f.decimals !== '' ? Number(f.decimals) : (f.currency ? 2 : 2); return round(evalFormula(f.formula, v), d); }
+  function dateOk(s) { if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false; var d = new Date(s + 'T00:00:00Z'); return !isNaN(d) && d.toISOString().slice(0, 10) === s; }
+  function bound(x, today) { return x === 'today' ? today : x; }
+  /** Checks one value; returns { value } or { error } (a message the signer reads). */
+  function validate(f, raw, today) {
+    var L = '“' + displayLabel(f) + '”', t = f.type, s;
+    if (t === 'checkbox') { var b = raw === true || raw === 'true' || raw === 1 || raw === 'on'; if (f.required && !b) return { error: 'Tick ' + L + ' to continue.' }; return { value: b }; }
+    if (t === 'attachment') { if (!raw || !raw.id) return f.required ? { error: 'Attach a file for ' + L + '.' } : { value: null }; return { value: { id: String(raw.id), name: String(raw.name || '').slice(0, 120), size: Number(raw.size) || 0, mime: String(raw.mime || '') } }; }
+    s = raw == null ? '' : String(raw).trim();
+    if (!s) return f.required ? { error: (t === 'dropdown' || t === 'radio' ? 'Choose an option for ' : 'Fill in ') + L + '.' } : { value: t === 'number' || t === 'currency' ? '' : '' };
+    if (t === 'dropdown' || t === 'radio') { var opt = (f.options || []).filter(function (o) { return o.toLowerCase() === s.toLowerCase(); })[0]; return opt ? { value: opt } : { error: 'Choose one of the options for ' + L + '.' }; }
+    if (t === 'number' || t === 'currency') {
+      var n = num(s); if (isNaN(n)) return { error: L + ' must be a number.' };
+      var dec = f.decimals !== undefined && f.decimals !== '' ? Number(f.decimals) : t === 'currency' ? (ZERO_DEC[f.currency] ? 0 : 2) : null;
+      if (dec != null) n = round(n, dec);
+      if (f.min !== undefined && f.min !== '' && n < num(f.min)) return { error: L + ' must be at least ' + f.min + '.' };
+      if (f.max !== undefined && f.max !== '' && n > num(f.max)) return { error: L + ' must be at most ' + f.max + '.' };
+      return { value: n };
+    }
+    if (t === 'dateinput') {
+      if (!dateOk(s)) return { error: 'Enter a valid date for ' + L + '.' };
+      var mn = bound(f.min, today), mx = bound(f.max, today);
+      if (mn && dateOk(mn) && s < mn) return { error: L + ' cannot be before ' + mn + '.' };
+      if (mx && dateOk(mx) && s > mx) return { error: L + ' cannot be after ' + mx + '.' };
+      return { value: s };
+    }
+    var maxl = Math.min(Number(f.maxlen) || 500, 2000), minl = Number(f.minlen) || 0;
+    if (s.length > maxl) return { error: L + ' can be at most ' + maxl + ' characters.' };
+    if (s.length < minl) return { error: L + ' needs at least ' + minl + ' characters.' };
+    if (f.pattern && PATTERNS[f.pattern] && !PATTERNS[f.pattern].test(s)) return { error: L + ' must be ' + PATTERN_HELP[f.pattern] + '.' };
+    return { value: s };
+  }
+  return { TYPES: TYPES, LABELS: LABELS, INPUT: INPUT, CUR: CUR, PATTERNS: PATTERNS, parseSpec: parseSpec, normalize: normalize, fromAnchor: fromAnchor, displayLabel: displayLabel, evalFormula: evalFormula, visible: visible, vars: vars, calcValue: calcValue, validate: validate, fmtMoney: fmtMoney, fmtNum: fmtNum, num: num, round: round, slugName: slugName };
+})();
 /* IntelliDocs™ console. Runs inside Apps Script (google.script.run) or on GitHub Pages (fetch → Apps Script web app). */
 (function () {
 'use strict';
 var API_URL = 'https://script.google.com/macros/s/AKfycbwOKXG-Hucgd1ORGfHhps-ystEZ6H_tBmFRYt70b75qHsLUAFX8eFInp4t01zKTOl2DzQ/exec';
-var VERSION = '1.1.0';
+var VERSION = '1.2.0';
 var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAABmJLR0QA/wD/AP+gvaeTAAANAElEQVR4nO2de3Bc1X3HP+fu3dVrVyvJT4ii4NomNgrmYbeFGJu4kyHYJHTIwNgwLU0zDK+QvtOM47SjMmkpLc2jKQmUDA9PQyHOJA0GQyABYdnEuDGBOi4uyIRYBltGtrTSWlrt7j2//rFaad8P6Z7VKux35s6cva/fOZ/fub9z9pxzdxUz0JeulkWOL7pBiVorsFJElqGkGaFFBAUyea5I7nThY8LUx/R04tzc6eLHpmVPRBgCQoj0iqjDgt6Dx+7+zk8X9ZdGLFuq3As+v1Hq/I2xLRo+A6wHsZh2gecM/ELHtGi6seSR0PzQYzt2dEZzgsujkh1w883ibR2M3a5EfUFEPpCdufcl/Ex7xwT5pw7V/u2ubhWnBJXkgK2fjq0Vi/tBOsuD8b6CP5lWcFCjbnnwxfafUUQFHdDVJVbkUHwrQheIXYNfVtnjIH/z4O6Ou0GlA0hRXgd0XSe+cYk9Iqgt08xAjgK/b+BPpUX9wB8Yv+GbTy8fJ4dyOqDrOvFFJP4j4MoafFfKvit8OnzNjkPZDbSVuaOrS6yIjm2vwXe17JuaWpse6proMaYqa0fkUHwrSm2uwXe97De8ddnbXyBDaSFoorfTXWtwTZVdxRWy7uG9S/Yl908+AV0fE1ssvlWDb7LsYmuRB25e/XNv8tikA8YWxD4HsqoG31zZJ9IfGfO13Zzcp5gYXmhqih+pfcM1V/aMfB0bC0WW7jjUGbUA/I2xLTX45sqeI1/t9cGGzSRD0MTAWg1+ZeBPJPWNAOpLV8sixxt7tzaqWUH4ibR2Ys4iy/FFN9TgVxw+gGX7rA2WErXWRAZq8IvnS4u6zErMZLmbgRr80vKFyApbRJZWAv45Kyw+9GEb204pMBmSQsck/bSc9rJuxjtHHA7uj1Qd/Al7y2yQVrcykMto2yKLP/yrBpas9OSiZFyH90Nw3gg9u8KT+aI64AO02oDfFHx/i+KOuxppXWDlqaUVkIIVFwQA6Nk1kshddcBHhIAlgsdU2Nl4Qx2tC7IGXCsu0QknrNsUqCb4ALZtCr5lCRev8+YI5hVWsr2bcAICu3cNVwN8QLBnkoFCRv0tiromVS38E2kNKy4MoAV6doWm9s8SfCDhABNdTY+tZr/255BoOO+iAJZHeHHn8KzCFwHLdD+/GiUaVqxq5vJPNk/tmwX4eUOQO0ZnP/wUUqJNSDjghSeG0o9VCD65QpBrRnVVPwSQ5gThhScSbUIl4WeFIHeNVjn9CSWcEGTD1cGKw08LQe4aTYSgqvBBCYsvRcPKC4JoR+h+MlQx+KTOCbtd86VKtoam4g4A0Bo6L27h8quCFYM/6QBzo5qzr8UfAq+vtHO1hs7VLWy4urUi8EWkUDfUhSHl2a7+ArYXll8E/pbSnCAaOi8KsuFTyQvMwSfZCzICv4q6oXWNCSfEY6Cd0q5ZvCTACzsHjcIndzfUncmUyVpYRbLt1CpX5FwvxuFnhSC34M+lbmhxmYNPen1wG76qmoZ4OkqWwyR8prqhtZqfS6bhg2CZgj+Xa3+6zMEXAdsM/MyM5pZ2hOO/jjI2qotzmKF8dRZnn+PD9pb2YmjeL5guwmeqDTCzdKSYhk45DA+W2C+coWLjDqf74yxs95ZwNhWBT2IsyOC6nSK+8PnKfk98RvL6yhifEvPws0JQ8RuXZ7RYWZuCHtqX1jF2RhttMxRQ12DR3OYpmX8iKJqFT2oIKn7j6RgtLn/Qgz84O2uGSpFJ+CQcYAp+8RBU1RLz8EnOB5iAX0ITUNWSjJQJ+CltgPvwSx0LGh/TRCrQDc2l+kaLuoZCC8fMwidfCHLLaDGNhjV9vZGi55lUx/J6GpryO8Ek/IlvwmbglxJ+xmep5qeq0NNnGr4kJuUzb+yeUZHCW6DVQ33BEGBW9Y0WgRZP3vyZhk9qCMo0NHOjxZ8Bj63oOLe+6HmzKZPwSV+Yhfvw53g3yDR8pmbEcB3+XO6GRtDJUkzuMwE/qw1wE/7kxzm47Rw/SSjlJ99MwSc5GGcE/hyt/2OieSU+gvImOgcm4ZMrBE3PaDZ8PcshSATUNAZb9zshxtG86h0GWyCWvJ/78CXzm3CmoenCTwtBFdYre0b5yY+G6f1lhKZmD+evaeDam1ppbi1twG9fLLFSelQ52JcoYj1iDH5aCMJt+BWmrzVs//oAPc+EJ/cNDzrsfS7MwZ+Pse0bZzF/ceE1KW86o/TL1M+6+TZBdLc5+Li3NjT/sXK3yKjmf38R4bWXxxg85ZR0jdbw8FfT4XtSKvzwoMM3vtxPdFwK3uelePp7AvZHFJ5zzMGn+CtKM4NfjiJjmh88NMRLz4aJjCWGBywL1qxv4o/+bF7BQbPnfjjM3men4K/9hJ8tt7TR91aUr29LgH/3aIwXnhzhik83p12rgcNOmD3OIG/q0ax7+++2iD4vjP8XOCfEVfgigm0OfukeOParKPfeeZL33k3/tV+tYX/3GY4fi7H1q2fhq8tuVY8eifLDhwYnP19+VYA/+Pw8lIJzz6/n2pvaePTeUwA883ho0gHDxDkQH2avM8iQ5P+VYdWkqPuUou4qiP+PJvK0EHtJI06pjAr3MnOGILfglxI+jvZGueeL/WnwO5b56FzdgJrIXV9vlB0PnM66djwiPHDXe8SiCXtLPlzH9be1pdlev9FP+5LE8ujgfA8xLXw/1s9XIm/xVPy9gvDTZIF9oYV/q4fgd2y855XHIV9bO821ocWNlvIAnOqP87Vt/YRDiZURjX6LG/90HqvXJRb19/w4zPavDQDQ/eQIa9Y3ce759ZO2vvvNUxzvS/QT6xssbvri/MTbmSny2Iq/vHsxbxyMcO759dhK8fuehSy3GtnnDNGrR0t+VuWMEN0tRJ5wiL891dWbLvysEORmzU85lFPRqHDvnScZGUrAbwpY/MU/LKZjmW/yunVX+Pnlf4/yyp5RROChfxngr+85i0CzxeP3n+aln0zF/etvb2PhWblfDPcHLC7+aONknmwUq1SAVXaA9yTKfh1ivw4xKrmXyDi9QuRpTfR5jYzPPOykpstcG1qe0UI168ffD9F3JNHl83oVd/zdIj64zJd1zZbb5nH41QijYc3AiThdt76Dz6cYOj0Fa/3GAJd+3D+tju985WOTZwEf98zj/lgffZI+QRT+R4fo7uScgbvwKW9taJlGpciWoi23tbF0RV3O81paPdyydQHeiRVto2GdBv93NzRxw+fmFbdXZPOJxVqrNS1f+rgQ3WMOPsn5ANfh5zCUqSuvDdLc4iHY6uGCSxoLnrvyogb+/K7FPHbfKY72Jp6aeYtsNm0Osu7KQMFry9EqK8CTzknCJBwceUomFgiZgT/RBhS78fSNFnKBx6tYtzFQ9Lyklp5Xx7Z/PZvhkEPkjGbh2d6Sry1VHhRrPEG6ndPYohh/zjEKn3whCBfgT57u8tbc7JlqbA1sl6gWLGBl1I+MmIU/4QAz8MtdIVctasXLctXEhZGAcfhZIQi34c9NH/BJayFWLPnJHHxyrw11z+gc5c8CfAwQNQ6fZAjCAPzfBJmGz8SqiLjIdF/UyG80FtNz9xEAnGgy8+bgixC3RTgDBN1+3MIhh9EzuuCyv2rW8b5x0/ABRixg0ESs0xp+seeMse6i6W3fTwdNwwdk0AKOmIp1zzw+xOBAicO9VaTXXh7mQM+QafgI9FqieT25I9PQTI2GQw7/9uXjHHk9gkxjerLSm3Zg91OnuO8rb6O1YfiJ9GF108fe2awUj7kNPzPdsdzHOcvr8bd4EhMtmU9d2g2zEin3zL0/V75yFz5bsZhmcCDG66+MMHAiar7mT6RFcZ269YoTC52Yc1wks0vqHvx8Gcj/1BU6NhN708mLGfggjgfvYuu+ZxefFE13DX5F4QM8v/ONNQOJPqIlj7hltAa/NHtaq+0kR0Ot4RP/KcLRGvzKwBehL1AX+B5JB/z7gTUxQe6ZidEa/DLsCXcl/1l18mtqh2r/NvBaDX4xezOFLwfH2iMPJI+kreH47OXHLkX0bshcLVGD71LZYwq1btebl76cPJo2UPPgi+0/UyJ/W4Ofy97Myy6wLRU+uf5P+IM9HXcj6tFiRmvwy7OnlPqPZ9689B4ylP2P2igdHhz5Y2BXDb47ZVfwVH/A+1lQ6TfO5QCAHYc6o+HT4WuAR93IwFR6pjDmHnyQ7/Y3+645cGBNjBwq8hKPqBsve/tPlPDPgLcGvyx7caXk73/njY/e2YXK+zp+SW9RfWbtry7RyP0Iq6ZX4ELHfiPhv6pQt2Y2uLlU0nTVw3uX7Dvq/fVqEe4A6avBz2vvKMLtYx8Y/+1S4FPqE5Cq6zoP+eqDDZsRfaMIv5c9sf++g+8Az2uttgfqAt9LfsMtVTP61bzrV//ffNtnbdCiLhORlZbIb4miTYRgYcfMSfgaCAGnBTkCHBboscXu3vnGmoESkWXp/wFCAg+4Svj0HwAAAABJRU5ErkJggg==';
 var SITE = 'https://docs.intellisoft-tech.com';
 var S = { token: null, session: null, route: 'overview', dirty: false, users: null };
@@ -365,7 +507,8 @@ function renderAuth(tab) {
   $$('.tab').forEach(function (b) { b.classList.toggle('active', b.dataset.t === tab); b.onclick = function () { renderAuth(b.dataset.t); }; });
   var body = $('#authBody');
   if (tab === 'signin') {
-    body.innerHTML = '<h2 style="font-size:24px;margin-bottom:16px">Sign in to your workspace</h2><form id="f"><div class="field"><label class="f">Work email</label><input type="email" name="email" autocomplete="username" required></div><div class="field"><label class="f">Password</label><input type="password" name="password" autocomplete="current-password" required></div><div id="orgPick"></div><button class="btn primary wide">Sign in →</button></form><p class="muted small" style="margin-top:14px">No account yet? <a href="#" data-go="trial">Start a free 14-day trial</a> or <a href="#" data-go="demo">explore the demo</a>.</p>';
+    body.innerHTML = '<h2 style="font-size:24px;margin-bottom:16px">Sign in to your workspace</h2><form id="f"><div class="field"><label class="f">Work email</label><input type="email" name="email" autocomplete="username" required></div><div class="field"><label class="f">Password</label><input type="password" name="password" autocomplete="current-password" required></div><div id="orgPick"></div><button class="btn primary wide">Sign in →</button></form><div id="ssoBtns"></div><p class="muted small" style="margin-top:14px">No account yet? <a href="#" data-go="trial">Start a free 14-day trial</a> or <a href="#" data-go="demo">explore the demo</a>.</p>';
+    esSsoButtons($('#ssoBtns'));
     $('#f').onsubmit = function (e) {
       e.preventDefault(); var p = formData(this), btn = $('button.primary', this);
       var dtk = deviceTokens()[String(p.email || '').trim().toLowerCase()]; if (dtk) p.deviceToken = dtk;
@@ -385,15 +528,15 @@ function renderAuth(tab) {
 
 /* ---------------- shell & routing ---------------- */
 var NAV = [
-  ['Work', [['overview', 'Overview', '◎'], ['documents', 'Documents', '▤'], ['approvals', 'Approvals', '✓', 'approve', true], ['agreements', 'Signatures', '✍'], ['obligations', 'Obligations', '⏱']]],
-  ['Library', [['library', 'Templates & clauses', '§'], ['playbook', 'Playbook & approvals', '⚖']]],
+  ['Work', [['overview', 'Overview', '◎'], ['documents', 'Documents', '▤'], ['approvals', 'Approvals', '✓', 'approve', true], ['agreements', 'Signatures', '✍'], ['forms', 'Signing links', '⇲', 'docs.send'], ['rooms', 'Deal rooms', '⌂', 'docs.send'], ['obligations', 'Obligations', '⏱']]],
+  ['Library', [['library', 'Templates & clauses', '§'], ['playbook', 'Playbook & approvals', '⚖'], ['products', 'Product catalog', '▦']]],
   ['Govern', [['trust', 'TrustChain', '⛓', 'trust'], ['records', 'Records & holds', '▣', 'recordsview'], ['audit', 'Audit trail', '☰', 'audit'], ['compliance', 'Trust & compliance', '◈', 'compliance'], ['users', 'People', '☺', 'users']]],
-  ['Organization', [['settings', 'Organization settings', '⚙', 'config'], ['billing', 'Plan & billing', '$', 'config']]],
+  ['Organization', [['settings', 'Organization settings', '⚙', 'config'], ['integrations', 'Connected apps', '⇄', 'config'], ['notaries', 'Notaries', '⚜', 'notaries'], ['billing', 'Plan & billing', '$', 'config']]],
   ['Platform', [['platform', 'Tenants', '⌘', 'platform'], ['platformsettings', 'Platform settings', '◆', 'platform']]],
   ['Account', [['profile', 'My profile', '●']]]
 ];
 function kind() { return (S.session.org || {}).kind || 'organization'; }
-function allowed(k) { var s = S.session; if (!k) return true; if (k === 'platform') return s.platform; if (k === 'users' && kind() === 'individual') return false; if (k === 'compliance') return s.perms.audit || s.perms.config; if (k === 'recordsview') return s.perms.records || s.perms.audit; return s.perms[k]; }
+function allowed(k) { var s = S.session; if (!k) return true; if (k === 'platform') return s.platform; if (k === 'users' && kind() === 'individual') return false; if (k === 'compliance') return s.perms.audit || s.perms.config; if (k === 'recordsview') return s.perms.records || s.perms.audit; if (k === 'notaries') return s.perms.config || s.perms.records || s.perms.audit; return s.perms[k]; }
 function renderShell() {
   var s = S.session, o = s.org;
   document.body.innerHTML = '<div class="shell"><aside class="side" id="side"><a class="brand" href="#overview"><img class="bmark" src="' + LOGO + '" alt="" width="28" height="28"><b>Intelli<span>Docs</span></b><sup>™</sup></a><div class="org"><b>' + esc(o.name) + '</b><br><span class="plan">' + esc(o.demo ? 'Demo workspace' : o.kind === 'platform' ? 'Platform organization · vault operator' : o.kind === 'individual' ? 'Personal · ' + o.planLabel : o.planLabel) + '</span></div><nav class="nav">' +
@@ -430,7 +573,7 @@ function route() {
   $$('.nav a').forEach(function (a) { a.classList.toggle('active', a.dataset.r === S.route || (S.route === 'doc' && a.dataset.r === 'documents')); });
   if ($('#side')) $('#side').classList.remove('open');
   var v = $('#view'); v.innerHTML = '<div class="loading"><span class="spin"></span> Loading…</div>';
-  var views = { overview: vOverview, documents: vDocuments, doc: vDoc, approvals: vApprovals, agreements: vAgreements, obligations: vObligations, library: vLibrary, playbook: vPlaybook, trust: vTrust, records: vRecords, audit: vAudit, compliance: vCompliance, users: vUsers, settings: vSettings, billing: vBilling, platform: vPlatform, platformsettings: vPlatformSettings, profile: vProfile };
+  var views = { overview: vOverview, documents: vDocuments, doc: vDoc, approvals: vApprovals, agreements: vAgreements, obligations: vObligations, library: vLibrary, playbook: vPlaybook, trust: vTrust, records: vRecords, audit: vAudit, compliance: vCompliance, users: vUsers, settings: vSettings, billing: vBilling, platform: vPlatform, platformsettings: vPlatformSettings, profile: vProfile, forms: vForms, rooms: vRooms, products: vProducts, integrations: vIntegrations, notaries: vNotaries };
   (views[S.route] || vOverview)(v, parts[1], parts[2]);
   refreshCounts();
   window.scrollTo(0, 0);
@@ -506,7 +649,7 @@ function vDocuments(v) {
 function newDocModal(mode) {
   mode = mode || 'template';
   call('templates.list').then(function (tpls) {
-    modal('<h2>New document</h2><div class="choose"><button data-m="template"><b>From a template</b><span>Fill in the fields; the playbook checks the result.</span></button><button data-m="import"><b>Import a file</b><span>Word, PDF (OCR), RTF, ODT, Markdown, text or HTML.</span></button><button data-m="blank"><b>Blank document</b><span>Write it in the studio, insert approved clauses.</span></button></div><form id="nf"></form>', function (m, close) {
+    modal('<h2>New document</h2><div class="choose"><button data-m="pdf"><b>PDF to sign</b><span>Keep the original PDF and place signing fields on it.</span></button><button data-m="template"><b>From a template</b><span>Fill in the fields; the playbook checks the result.</span></button><button data-m="import"><b>Import a file</b><span>Word, PDF (OCR), RTF, ODT, Markdown, text or HTML.</span></button><button data-m="blank"><b>Blank document</b><span>Write it in the studio, insert approved clauses.</span></button></div><form id="nf"></form>', function (m, close) {
       var draw = function (md) {
         $$('[data-m]', m).forEach(function (b) { b.classList.toggle('on', b.dataset.m === md); b.type = 'button'; b.onclick = function () { draw(b.dataset.m); }; });
         var f = $('#nf', m), common = '<div class="grid2"><div class="field"><label class="f">Title</label><input type="text" name="title"' + (md === 'import' ? ' placeholder="(file name)"' : ' required') + '></div><div class="field"><label class="f">Type</label><select name="docType">' + docTypeOpts(md === 'template' && tpls[0] ? tpls[0].docType : 'Other') + '</select></div></div><div class="grid2"><div class="field"><label class="f">Folder</label><input type="text" name="folder" placeholder="e.g. Customers/Acme"></div><div class="field"><label class="f">Counterparty</label><input type="text" name="counterparty"></div></div>';
@@ -516,10 +659,12 @@ function newDocModal(mode) {
             $('#tfields', m).innerHTML = t.fields.length ? '<label class="f">Template fields</label><div class="grid2">' + t.fields.map(function (x) { return '<div class="field"><input type="text" name="v_' + esc(x.key) + '" placeholder="' + esc(x.label) + '"></div>'; }).join('') + '</div><p class="help">Leave a field empty to fill it in later — the playbook flags unfilled fields before sending.</p>' : ''; };
           if (tpls.length) { $('#tsel', m).onchange = showF; showF(); } else f.innerHTML = '<div class="empty">No templates yet. Create one under Templates & clauses.</div>';
         } else if (md === 'import') f.innerHTML = '<div class="field"><label class="f">File (up to 15 MB)</label><input type="file" name="file" accept=".docx,.doc,.odt,.rtf,.pdf,.txt,.md,.html,.htm,.png,.jpg,.jpeg"></div>' + common + '<p class="help">Word, PDF and image files are converted by Google Drive (with OCR for scans) and then cleaned to a safe subset of formatting. The playbook review runs automatically.</p><div class="row" style="justify-content:flex-end"><button class="btn primary">Import</button></div>';
+        else if (md === 'pdf') f.innerHTML = '<div class="field"><label class="f">PDF file (up to 15 MB)</label><input type="file" name="file" accept=".pdf,application/pdf"></div>' + common + '<p class="help">Recipients sign on the original pages. Form fields in the PDF and lines such as “Signature:” or “Date:” are found and placed for you; adjust them before sending.</p><div class="row" style="justify-content:flex-end"><button class="btn primary">Upload PDF</button></div>';
         else f.innerHTML = common + '<div class="row" style="justify-content:flex-end"><button class="btn primary">Create blank document</button></div>';
         f.onsubmit = function (e) {
           e.preventDefault(); var p = formData(f), btn = $('button.primary', f), meta = { counterparty: p.counterparty };
           var go = function (d) { close(); toast('Document created'); location.hash = '#doc/' + d.id; };
+          if (md === 'pdf') { var pf = $('[name=file]', f).files[0]; if (!pf) return toast('Choose a PDF.', true); if (pf.size > 15 * 1024 * 1024) return toast('PDFs up to 15 MB can be uploaded.', true); busy(btn, true); esUploadPdf(pf, { title: p.title || '', docType: p.docType, folder: p.folder, meta: meta }).then(go).catch(function (er) { busy(btn, false); toast(er.message, true); }); return; }
           if (md === 'import') { var file = $('[name=file]', f).files[0]; if (!file) return toast('Choose a file.', true); if (file.size > 15 * 1024 * 1024) return toast('Files up to 15 MB can be imported.', true); busy(btn, true); fileB64(file).then(function (b64) { return call('docs.import', { name: file.name, mime: file.type, base64: b64, title: p.title || '', docType: p.docType, folder: p.folder, meta: meta }); }).then(go).catch(function (er) { busy(btn, false); toast(er.message, true); }); return; }
           var payload = { title: p.title, docType: p.docType, folder: p.folder, meta: meta };
           if (md === 'template') { payload.templateId = p.templateId; payload.values = {}; Object.keys(p).forEach(function (k) { if (k.indexOf('v_') === 0 && p[k]) payload.values[k.slice(2)] = p[k]; }); }
@@ -533,11 +678,12 @@ function newDocModal(mode) {
 }
 
 /* ---------------- Document workspace ---------------- */
-var FIELD_RE = /\{\{\s*(signature|initials|date|name|email|title|company|text|checkbox)\s*:\s*(\d{1,2})(?:\s*:\s*([^{}<>]{1,60}?))?\s*\}\}/gi;
+var FIELD_RE = /\{\{\s*(signature|initials|date|name|email|title|company|text|checkbox|dropdown|radio|number|currency|dateinput|attachment|calc)\s*:\s*(\d{1,2})(?:\s*:\s*([^{}<>]{1,400}?))?\s*\}\}/gi;
 var MERGE_RE = /\{\{\s*([a-zA-Z][a-zA-Z0-9_.]{0,40})\s*\}\}/g;
-var FLABEL = { signature: 'Signature', initials: 'Initials', date: 'Date signed', name: 'Full name', email: 'Email', title: 'Title', company: 'Company', text: 'Text', checkbox: 'Checkbox' };
+var FLABEL = { signature: 'Signature', initials: 'Initials', date: 'Date signed', name: 'Full name', email: 'Email', title: 'Title', company: 'Company', text: 'Text', checkbox: 'Checkbox', dropdown: 'Dropdown', radio: 'Choice', number: 'Number', currency: 'Amount', dateinput: 'Date', attachment: 'Attachment', calc: 'Calculated' };
+function unent(x) { return String(x).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&'); }
 function toEditor(html) {
-  return String(html || '').replace(FIELD_RE, function (all, t, s, l) { t = t.toLowerCase(); return '<span class="anchor' + (t === 'signature' || t === 'initials' ? ' sig' : '') + '" contenteditable="false" data-anchor="' + esc(all) + '">' + (t === 'signature' ? '✍ ' : '') + esc(l || FLABEL[t]) + ' · Signer ' + s + '</span>'; })
+  return String(html || '').replace(FIELD_RE, function (all, t, s, l) { t = t.toLowerCase(); all = unent(all); l = unent(l || ''); return '<span class="anchor' + (t === 'signature' || t === 'initials' ? ' sig' : '') + '" contenteditable="false" data-anchor="' + esc(all) + '">' + (t === 'signature' ? '✍ ' : '') + esc(String(l || '').split('|')[0].trim() || FLABEL[t]) + (String(l || '').indexOf('|') >= 0 ? ' ⚙' : '') + ' · Signer ' + s + '</span>'; })
     .replace(MERGE_RE, function (all, k) { return '<span class="anchor merge" contenteditable="false" data-anchor="' + esc(all) + '" title="Template field — replace it with the real value">' + esc(k.replace(/_/g, ' ')) + '</span>'; });
 }
 function fromEditor(el) {
@@ -582,7 +728,7 @@ function diffHtml(oldHtml, newHtml) {
   return { html: out.join(''), changes: adds + dels };
 }
 
-var PTABS = [['details', 'Details'], ['review', 'Review'], ['copilot', 'Copilot'], ['privacy', 'Privacy'], ['comments', 'Comments'], ['approval', 'Approval'], ['signing', 'Signing'], ['obligations', 'Obligations'], ['versions', 'Versions'], ['evidence', 'Evidence'], ['activity', 'Activity']];
+var PTABS = [['details', 'Details'], ['review', 'Review'], ['copilot', 'Copilot'], ['privacy', 'Privacy'], ['comments', 'Comments'], ['approval', 'Approval'], ['quote', 'Pricing'], ['signing', 'Signing'], ['obligations', 'Obligations'], ['versions', 'Versions'], ['evidence', 'Evidence'], ['activity', 'Activity']];
 function vDoc(v, id, tab) {
   title('Document');
   call('docs.get', { id: id }).then(function (d) {
@@ -605,6 +751,7 @@ function vDoc(v, id, tab) {
     wireBanner();
     var paper = $('#paper');
     if (editable) wireEditor(paper, d);
+    if (d.format === 'pdf') esPdfEditor($('.paper-wrap', v), d, function () { vDoc(v, d.id, tab); });
     $('#dTitle').onchange = function () { var t = this.value.trim(); if (t.length < 2) return; call('docs.updateMeta', { id: d.id, title: t }).then(function () { toast('Title saved'); title(t); }).catch(function (e) { toast(e.message, true); }); };
     $$('[data-go]', v).forEach(function (b) { b.onclick = function () { showTab(b.dataset.go); }; });
     if ($('#sendBtn')) $('#sendBtn').onclick = function () { if (S.dirty) return toast('Save your changes first.', true); sendModal(d); };
@@ -625,7 +772,7 @@ function vDoc(v, id, tab) {
       tab = t; $$('.ptab', v).forEach(function (b) { b.classList.toggle('on', b.dataset.t === t); });
       history.replaceState(null, '', '#doc/' + d.id + '/' + t); lastHash = location.hash;
       var pp = $('#pp'); pp.innerHTML = '<div class="loading"><span class="spin"></span></div>';
-      ({ details: pDetails, review: pReview, copilot: pCopilot, privacy: pPrivacy, comments: pComments, approval: pApproval, signing: pSigning, obligations: pObligations, versions: pVersions, evidence: pEvidence, activity: pActivity })[t](pp, d, function () { vDoc(v, d.id, tab); });
+      ({ details: pDetails, review: pReview, copilot: pCopilot, privacy: pPrivacy, comments: pComments, approval: pApproval, quote: pQuote, signing: pSigning, obligations: pObligations, versions: pVersions, evidence: pEvidence, activity: pActivity })[t](pp, d, function () { vDoc(v, d.id, tab); });
     }
     $$('.ptab', v).forEach(function (b) { b.onclick = function () { showTab(b.dataset.t); }; });
     showTab(tab);
@@ -638,7 +785,7 @@ function toolbarHtml() {
     '<button data-c="bold" title="Bold"><b>B</b></button><button data-c="italic" title="Italic"><i>I</i></button><button data-c="underline" title="Underline"><u>U</u></button><button data-c="strikeThrough" title="Strikethrough"><s>S</s></button><button data-c="hiliteColor" title="Highlight">🖍</button><span class="sep"></span>' +
     '<button data-c="insertUnorderedList" title="Bulleted list">• ≡</button><button data-c="insertOrderedList" title="Numbered list">1. ≡</button><button data-c="justifyLeft" title="Align left">⇤</button><button data-c="justifyCenter" title="Center">↔</button><button data-c="justifyRight" title="Align right">⇥</button><span class="sep"></span>' +
     '<button data-c="link" title="Link">🔗</button><button data-c="table" title="Insert table">▦</button><button data-c="hr" title="Divider">―</button><span class="sep"></span>' +
-    '<span class="dropdown"><button data-c="field" title="Insert a signing field">✍ Field ▾</button></span><button data-c="clause" title="Insert an approved clause">§ Clause</button><button data-c="merge" title="Insert a template field">{ } Field</button></div>';
+    '<span class="dropdown"><button data-c="field" title="Insert a signing field">✍ Field ▾</button></span><button data-c="clause" title="Insert an approved clause">§ Clause</button><button data-c="merge" title="Insert a template field">{ } Field</button><button data-c="lock" title="Lock or unlock the paragraph: reviewers cannot change locked sections">🔒 Lock</button><button data-c="pricing" title="Insert the pricing table here">$ Pricing</button></div>';
 }
 function wireEditor(paper, d) {
   var saved = null, saveBtn = $('#saveBtn');
@@ -659,11 +806,9 @@ function wireEditor(paper, d) {
       if (c === 'hiliteColor') { restore(); document.execCommand('hiliteColor', false, '#fff3a3'); mark(); return; }
       if (c === 'merge') { keep(); var k = prompt('Template field name (letters, digits, underscore) — e.g. customer_name'); if (k && /^[a-zA-Z][a-zA-Z0-9_]{0,40}$/.test(k)) ins(toEditor('{{' + k + '}}') + '&nbsp;'); return; }
       if (c === 'clause') { keep(); return clausePicker(function (cl) { ins('<h3>' + esc(cl.title) + '</h3>' + cl.body); toast('Clause inserted — run the review to re-check'); }); }
-      if (c === 'field') { keep(); return dropdown(b, ['signature', 'initials', 'date', 'name', 'title', 'company', 'text', 'checkbox', 'email'].map(function (t) { return [FLABEL[t], function () {
-        var n = prompt('For which signer? (1 = first signer, 2 = second…)', '1'); if (!n || !/^\d{1,2}$/.test(n)) return;
-        var lbl = ''; if (t === 'text' || t === 'checkbox') { lbl = prompt(t === 'text' ? 'Label (e.g. PO number; start with "Optional" if not required)' : 'Checkbox label (end with * if it must be ticked)', t === 'text' ? 'Reference' : 'I agree *') || ''; lbl = lbl.replace(/[{}<>]/g, '').slice(0, 60); }
-        ins(toEditor('{{' + t + ':' + n + (lbl ? ':' + lbl : '') + '}}') + '&nbsp;');
-      }]; })); }
+      if (c === 'field') { keep(); return esFieldDialog(function (anchor) { ins(toEditor(anchor) + '&nbsp;'); }); }
+      if (c === 'lock') { restore(); var sel = window.getSelection(), node = sel.anchorNode, blk = null; while (node && node !== paper) { if (node.nodeType === 1 && /^(P|H1|H2|H3|H4|DIV|TABLE|UL|OL|BLOCKQUOTE)$/.test(node.tagName)) blk = node; node = node.parentNode; } if (!blk) return toast('Put the cursor in the paragraph to lock.', true); if (blk.getAttribute('data-lock') === '1') { blk.removeAttribute('data-lock'); toast('Section unlocked'); } else { blk.setAttribute('data-lock', '1'); toast('Section locked: reviewers cannot change it'); } mark(); return; }
+      if (c === 'pricing') { if (paper.textContent.indexOf('{{pricing-table}}') >= 0) return toast('The pricing table is already placed.', true); ins('<p>{{pricing-table}}</p>'); toast('The pricing table from the Pricing tab appears here'); return; }
       restore(); document.execCommand(c, false, null); mark();
     };
   });
@@ -821,34 +966,9 @@ function pSigning(pp, d, reload) {
   $('#sgCert', pp).onclick = function () { act(this, call('envelopes.certificate', { id: e.id })).then(function (x) { modal('<h2>Certificate of completion</h2><iframe style="width:100%;height:62vh;border:1px solid var(--line);border-radius:10px" sandbox srcdoc="' + esc(x.html) + '"></iframe>', null, true); }).catch(function () {}); };
   if ($('#sgPdf', pp)) $('#sgPdf', pp).onclick = function () { act(this, call('docs.export', { id: d.id, format: 'executed' })).then(function (x) { downloadB64(x.name, x.mime, x.base64); }).catch(function () {}); };
   if ($('#sgSend', pp)) $('#sgSend', pp).onclick = function () { sendModal(d); };
+  esSigningExtras(pp, d, e, reload);
 }
-function sendModal(d) {
-  call('envelopes.check', { docId: d.id }).then(function (c) {
-    var me = S.session.user, slots = c.slots.length ? c.slots : [1], cp = d.meta || {};
-    var rows = slots.map(function (sl, i) { return { name: i === 0 && slots.length > 1 ? me.name : (i === slots.length - 1 && cp.counterpartyEmail ? cp.counterparty || '' : ''), email: i === 0 && slots.length > 1 ? me.email : (i === slots.length - 1 ? cp.counterpartyEmail || '' : ''), role: 'signer', order: i + 1, slot: sl, accessCode: '' }; });
-    var rowHtml = function (r, i) { return '<div class="rcpt" data-i="' + i + '"><input type="text" name="name" placeholder="Name" value="' + esc(r.name) + '"><input type="email" name="email" placeholder="Email" value="' + esc(r.email) + '"><select name="role"><option value="signer"' + (r.role === 'signer' ? ' selected' : '') + '>Signer</option><option value="cc"' + (r.role === 'cc' ? ' selected' : '') + '>Receives copy</option><option value="viewer"' + (r.role === 'viewer' ? ' selected' : '') + '>Viewer</option></select><input type="number" name="order" min="1" max="25" value="' + r.order + '" title="Signing order"><input type="number" name="slot" min="1" max="25" value="' + (r.slot || '') + '" title="Signer number — matches the fields in the document"><input type="text" name="accessCode" placeholder="Access code" value="' + esc(r.accessCode) + '"><button type="button" class="btn sm ghost" data-rm="' + i + '">×</button></div>'; };
-    modal('<h2>Send for signature</h2>' +
-      (c.blockedByRisk ? '<div class="banner" style="background:#fff6f8;border-color:#f2b8c4"><span><b>Blocked by the playbook:</b> ' + esc(c.high.join(', ')) + '. Revise the document or ask legal to waive these findings.</span></div>' : '') +
-      (c.needApproval ? '<div class="banner"><span><b>Approval required first:</b> ' + esc(c.steps.join(' → ')) + '.</span><button class="btn sm amber" id="smSub">Submit for approval</button></div>' : '') +
-      '<p class="small muted">Signer numbers match the fields placed in the document (' + (c.slots.length ? 'this document has fields for signer ' + c.slots.join(', ') : 'no fields placed — a signature block is added for each signer') + '). In sequential routing, lower order numbers sign first.</p>' +
-      '<div class="rcpt xs faint" style="margin-bottom:2px"><span>Name</span><span>Email</span><span>Role</span><span>Order</span><span>Signer #</span><span>Access code</span><span></span></div><div id="rcs"></div><button type="button" class="btn sm" id="addR">＋ Add recipient</button>' +
-      '<div class="grid2" style="margin-top:14px"><div class="field"><label class="f">Routing</label><select id="smRt"><option value="sequential">Sequential (in order)</option><option value="parallel">Parallel (all at once)</option></select></div><div class="field"><label class="f">Email subject</label><input type="text" id="smSubj" value="' + esc(d.title) + '"></div></div>' +
-      '<div class="field"><label class="f">Message to recipients</label><textarea id="smMsg" style="min-height:60px" placeholder="Optional"></textarea></div><div class="grid3"><div class="field"><label class="f">Expires after (days)</label><input type="number" id="smExp" value="' + c.expiryDays + '" min="1" max="365"></div><div class="field"><label class="f">Remind every (days, 0 = off)</label><input type="number" id="smRem" value="' + c.reminderDays + '" min="0" max="30"></div><div class="field"><label class="f">Envelopes used</label><div class="small" style="padding-top:8px">' + c.quota.used + (c.quota.limit ? ' of ' + c.quota.limit : '') + (c.quota.next === 'overage' ? '<div class="xs" style="color:#a46a00">This one is an extra envelope: ' + money(c.quota.rate.toFixed(2)) + '</div>' : c.quota.next === 'metered' ? '<div class="xs faint">' + money(c.quota.rate.toFixed(2)) + ' per envelope</div>' : c.quota.next === 'blocked' ? '<div class="xs" style="color:#c0392b">Limit reached</div>' : '') + '</div></div></div>' +
-      '<div class="row" style="justify-content:flex-end"><button class="btn" id="smCancel">Cancel</button><button class="btn primary" id="smGo"' + (c.blockedByRisk || c.needApproval ? ' disabled' : '') + '>Send</button></div>', function (m, close) {
-      var collect = function () { rows = $$('.rcpt[data-i]', m).map(function (el) { var o = {}; $$('[name]', el).forEach(function (x) { o[x.name] = x.value; }); return o; }); };
-      var draw = function () { $('#rcs', m).innerHTML = rows.map(rowHtml).join(''); $$('[data-rm]', m).forEach(function (b) { b.onclick = function () { collect(); rows.splice(Number(b.dataset.rm), 1); draw(); }; }); };
-      draw();
-      $('#addR', m).onclick = function () { collect(); var maxSlot = rows.reduce(function (s, r) { return Math.max(s, Number(r.slot) || 0); }, 0); rows.push({ name: '', email: '', role: 'signer', order: rows.length + 1, slot: maxSlot + 1, accessCode: '' }); draw(); };
-      $('#smCancel', m).onclick = close;
-      if ($('#smSub', m)) $('#smSub', m).onclick = function () { close(); location.hash = '#doc/' + d.id + '/approval'; };
-      $('#smGo', m).onclick = function () {
-        collect();
-        var p = { docId: d.id, routing: $('#smRt', m).value, subject: $('#smSubj', m).value, message: $('#smMsg', m).value, expiresDays: Number($('#smExp', m).value), remindDays: Number($('#smRem', m).value), recipients: rows.filter(function (r) { return r.email || r.name; }).map(function (r) { return { name: r.name, email: r.email, role: r.role, order: Number(r.order) || 1, slot: r.role === 'signer' ? Number(r.slot) || 0 : 0, accessCode: r.accessCode }; }) };
-        act(this, call('envelopes.send', p)).then(function (env) { close(); toast(env.demoNote ? 'Sent (demo — no emails)' : 'Sent for signature'); var codes = p.recipients.filter(function (r) { return r.accessCode; }); if (codes.length) modal('<h2>Share the access codes</h2><p class="small">Give each signer their code by phone or another channel — not by the same email.</p><ul>' + codes.map(function (r) { return '<li>' + esc(r.name) + ': <b class="mono">' + esc(r.accessCode) + '</b></li>'; }).join('') + '</ul>'); location.hash = '#doc/' + d.id + '/signing'; }).catch(function () {});
-      };
-    }, true);
-  }).catch(function (e) { toast(e.message, true); });
-}
+/* sendModal (v1.2.0) is in esign.js. */
 function pObligations(pp, d) {
   var draw = function () { call('obligations.list', { docId: d.id }).then(function (list) {
     pp.innerHTML = '<div class="row" style="margin-bottom:10px">' + (perm('docs.edit') ? '<button class="btn sm" id="obX">Extract from text</button><button class="btn sm" id="obA">＋ Add</button>' : '') + '</div><div class="cal">' + (list.length ? list.map(obRow).join('') : '<div class="empty small">No obligations yet. They are extracted automatically when an agreement is completed.</div>') + '</div>';
@@ -1081,6 +1201,7 @@ function vSettings(v) {
     $$('[data-pr]', v).forEach(function (b) { b.onclick = function () { act(b, call('settings.saveProvider', { provider: b.dataset.pr, remove: true }), 'Removed').then(function () { vSettings(v); }).catch(function () {}); }; });
     if ($('#nk')) $('#nk').onclick = function () { ask('New API key', 'Name', { ok: 'Create' }).then(function (n) { if (n) call('apikeys.create', { name: n }).then(function (x) { modal('<h2>API key created</h2><p class="muted small">Copy it now — it is shown once.</p><pre class="sql">' + esc(x.key) + '</pre>'); vSettings(v); }).catch(function (e) { toast(e.message, true); }); }); };
     $$('[data-rk]', v).forEach(function (b) { b.onclick = function () { act(b, call('apikeys.revoke', { id: b.dataset.rk }), 'Revoked').then(function () { vSettings(v); }).catch(function () {}); }; });
+    esSettingsExtras(v, r);
   }).catch(fail(v));
 }
 
@@ -1112,6 +1233,7 @@ function vProfile(v) {
     v.innerHTML = h; wireBanner();
     if ($('#identitySessions')) drawIdentitySessions();
     drawPersonalProfile();
+    esDelegatesCard(v);
 
     if ($('#pw')) $('#pw').onsubmit = function (e) { e.preventDefault(); var f = this; act($('button', f), call('auth.changePassword', formData(f)), 'Password changed — other sessions were signed out').then(function () { f.reset(); }); };
     if ($('#mfaBody')) drawMfaCard(v);
@@ -1308,12 +1430,901 @@ function vPlatformSettings(v) {
   }).catch(fail(v));
 }
 
+/* ================= v1.2.0 e-signature screens (tools/build.js inserts this file into app.js) =================
+   Field dialog, PDF field placement and detection, sending (one envelope, bulk, signing links, scheduling, in-person,
+   payments, notarization), recipient details and analytics, pricing tables and the product catalog, deal rooms,
+   notaries, connected apps, branding, text messages, payments, single sign-on and sending on behalf. */
+
+var ES_SIGN_TYPES = { signature: 1, initials: 1 }, ES_AUTO = { date: 1, name: 1, email: 1, calc: 1 };
+function esCss() {
+  if (document.getElementById('esCss')) return;
+  var s = document.createElement('style'); s.id = 'esCss';
+  s.textContent = '.estabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.estabs button{border:1px solid var(--line-2);background:#fff;border-radius:20px;padding:6px 14px;cursor:pointer;font:inherit;font-size:13px}.estabs button.on{background:#5635df;color:#fff;border-color:#5635df}' +
+    '.rc2{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;background:#fff}.rc2 .r1{display:grid;grid-template-columns:1.2fr 1.5fr 1fr .55fr .55fr auto;gap:6px;align-items:center}.rc2 details{margin-top:6px}.rc2 summary{cursor:pointer;font-size:12px;color:var(--dim)}.rc2 .r2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}' +
+    '@media(max-width:760px){.rc2 .r1,.rc2 .r2{grid-template-columns:1fr 1fr}}' +
+    '.pdfbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:10px;position:sticky;top:0;z-index:5}.pdfbar .tb{border:1px solid var(--line-2);background:#fff;border-radius:8px;padding:4px 9px;font:inherit;font-size:12.5px;cursor:grab}.pdfbar .tb.on{background:#5635df;color:#fff;border-color:#5635df}' +
+    '.pdfpages{background:#eceaf3;padding:12px;border-radius:10px;max-height:80vh;overflow:auto}.pdfpg{position:relative;margin:0 auto 14px;box-shadow:0 2px 10px #0002;background:#fff;max-width:900px}.pdfpg canvas{display:block;width:100%;height:auto}.pdfpg .ov{position:absolute;left:0;top:0;right:0;bottom:0}.pdfpg .pn{position:absolute;right:6px;bottom:4px;font-size:11px;color:#888}.placing .ov{cursor:crosshair}' +
+    '.pbox{position:absolute;border:1.5px solid #5635df;background:#5635df22;border-radius:4px;font-size:11px;line-height:1.25;color:#3a2a9a;overflow:hidden;cursor:move;touch-action:none;padding:1px 4px;white-space:nowrap;box-sizing:border-box;user-select:none}.pbox.s2{border-color:#0e9f8a;background:#0e9f8a22;color:#0b6e60}.pbox.s3{border-color:#c77d00;background:#c77d0022;color:#8a5600}.pbox.s4{border-color:#c2185b;background:#c2185b22;color:#8e1243}.pbox.s5{border-color:#1e6fd9;background:#1e6fd922;color:#13509f}.pbox.sel{outline:2px solid #211b3b;z-index:2}.pbox.ro{cursor:default}.pbox .rz{position:absolute;right:0;bottom:0;width:11px;height:11px;background:currentColor;cursor:nwse-resize;opacity:.7}' +
+    '.esbar{height:9px;background:#eeeaf8;border-radius:5px;overflow:hidden;min-width:60px}.esbar i{display:block;height:100%;background:#5635df}.qline{border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px;background:#fff}.qline .g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.qline input,.qline select{width:100%}.qtot{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}.qtot div{display:flex;justify-content:space-between}' +
+    '.chat{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff}.chat .m{margin:6px 0}.chat .m.external b{color:#0b6e60}.intg{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}.intg .card{margin:0}.brandprev{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fff}';
+  document.head.appendChild(s);
+}
+function esBytes(b64) { var bin = atob(b64), a = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return a; }
+function esTxt(s, n) { return String(s == null ? '' : s).replace(/[{}|<>]/g, '').trim().slice(0, n || 120); }
+function esLangOpts(sel, list) { list = list || [['en', 'English'], ['es', 'Español'], ['fr', 'Français'], ['de', 'Deutsch'], ['pt', 'Português']]; return list.map(function (l) { var k = l.code || l.id || l[0], n = l.name || l[1]; return '<option value="' + esc(k) + '"' + (k === sel ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join(''); }
+function esCurOpts(sel) { return Object.keys(FieldCore.CUR).map(function (c) { return '<option' + (c === sel ? ' selected' : '') + '>' + c + '</option>'; }).join(''); }
+function esOpts(list, sel) { return list.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(sel) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join(''); }
+function esSlotCls(slot) { return 's' + (((Number(slot) || 1) - 1) % 5 + 1); }
+function esQuota(q) {
+  if (!q) return '';
+  return esc(q.used + (q.limit ? ' of ' + q.limit : '')) + (q.next === 'overage' ? '<div class="xs" style="color:#a46a00">This one is an extra envelope: ' + money(Number(q.rate || 0).toFixed(2)) + '</div>' : q.next === 'metered' ? '<div class="xs faint">' + money(Number(q.rate || 0).toFixed(2)) + ' per envelope</div>' : q.next === 'blocked' ? '<div class="xs" style="color:#c0392b">Limit reached</div>' : '');
+}
+function esDefCur() { return ((S.session && S.session.org && S.session.org.settings) || {}).defaultCurrency || 'USD'; }
+
+/* ---------- signing-field form (used for document anchors and PDF fields) ---------- */
+function esFieldForm(f) {
+  f = f || { type: 'text', slot: 1 };
+  var v = function (k) { return esc(f[k] == null ? '' : f[k]); };
+  var num = function (k, l) { return '<div class="field"><label class="f">' + l + '</label><input type="text" inputmode="decimal" name="' + k + '" value="' + v(k) + '"></div>'; };
+  return '<div class="grid3"><div class="field"><label class="f">Field type</label><select name="type">' + FieldCore.TYPES.map(function (t) { return '<option value="' + t + '"' + (t === f.type ? ' selected' : '') + '>' + esc(FieldCore.LABELS[t]) + '</option>'; }).join('') + '</select></div>' +
+    '<div class="field"><label class="f">Signer #</label><input type="number" name="slot" min="1" max="25" value="' + (Number(f.slot) || 1) + '"></div>' +
+    '<div class="field"><label class="f">Label</label><input type="text" name="label" maxlength="120" value="' + v('label') + '" placeholder="Shown to the signer"></div></div>' +
+    '<div data-for="text title company checkbox dropdown radio number currency dateinput attachment signature initials"><label class="check"><input type="checkbox" name="required"' + (f.required !== false ? ' checked' : '') + '> <span>Required</span></label></div>' +
+    '<div data-for="dropdown radio" class="field"><label class="f">Choices (separate with commas)</label><input type="text" name="options" value="' + esc((f.options || []).join(', ')) + '" placeholder="Basic, Pro, Enterprise"></div>' +
+    '<div data-for="number currency calc" class="grid3">' + num('min', 'Minimum') + num('max', 'Maximum') + num('decimals', 'Decimal places') + '</div>' +
+    '<div data-for="currency calc" class="field"><label class="f">Currency' + ' <span class="xs faint">(calculated fields without one show a plain number)</span></label><select name="currency"><option value="">' + (f.type === 'calc' ? 'Plain number' : 'Default') + '</option>' + esCurOpts(f.currency) + '</select></div>' +
+    '<div data-for="text title company" class="grid3">' + num('minlen', 'Shortest answer (characters)') + num('maxlen', 'Longest answer (characters)') + '<div class="field"><label class="f">Format</label><select name="pattern">' + esOpts([['', 'Any text'], ['email', 'Email address'], ['phone', 'Phone number'], ['zip', 'US ZIP code'], ['postcode', 'Postal code'], ['digits', 'Digits only'], ['letters', 'Letters only'], ['last4', 'Last 4 digits'], ['url', 'Web address']], f.pattern || '') + '</select></div></div>' +
+    '<div data-for="calc" class="field"><label class="f">Formula</label><input type="text" name="formula" value="' + v('formula') + '" placeholder="seats * 49 + setup_fee"><p class="help">Use other fields’ names with + − × ÷ and brackets, for example <span class="mono">seats * 49</span>. Functions: round, min, max, abs, if.</p></div>' +
+    '<div class="grid3"><div class="field"><label class="f">Name (for formulas and conditions)</label><input type="text" name="name" value="' + v('name') + '" placeholder="seats"></div>' +
+    '<div class="field" data-for="text title company number currency dateinput dropdown"><label class="f">Hint inside the box</label><input type="text" name="placeholder" value="' + v('placeholder') + '"></div>' +
+    '<div class="field" data-for="text title company number currency dateinput dropdown radio checkbox"><label class="f">Pre-filled value</label><input type="text" name="dflt" value="' + v('dflt') + '"></div></div>' +
+    '<div data-for="text title company number currency"><label class="check"><input type="checkbox" name="readonly"' + (f.readonly ? ' checked' : '') + '> <span>Signer can’t change the pre-filled value</span></label></div>' +
+    '<div class="field"><label class="f">Show only when (optional)</label><input type="text" name="cond" value="' + v('cond') + '" placeholder="plan=Pro   or   seats>10   or   agree"><p class="help">Hides the field until another field matches. Combine conditions with &amp;.</p></div>';
+}
+function esFieldWire(m) {
+  var sel = $('[name=type]', m), upd = function () { var t = sel.value; $$('[data-for]', m).forEach(function (x) { x.style.display = x.dataset.for.split(' ').indexOf(t) >= 0 ? '' : 'none'; }); };
+  sel.onchange = upd; upd();
+}
+/** Reads the form into a field spec; throws a readable error when something is missing. */
+function esFieldRead(m) {
+  var p = formData(m), t = p.type, o = { type: t, slot: Math.max(1, Math.min(25, Number(p.slot) || 1)), label: esTxt(p.label, 120) };
+  var vis = function (k) { var el = $('[name=' + k + ']', m); var box = el && el.closest('[data-for]'); return !box || box.style.display !== 'none'; };
+  if (vis('required') && !ES_AUTO[t]) o.required = !!p.required;
+  if (t === 'dropdown' || t === 'radio') { o.options = String(p.options || '').split(',').map(function (x) { return esTxt(x, 80).replace(/,/g, ''); }).filter(Boolean).slice(0, 40); if (o.options.length < 2) throw new Error('Enter at least two choices.'); }
+  ['min', 'max', 'decimals'].forEach(function (k) { if (vis(k) && String(p[k]).trim() !== '') { if (isNaN(FieldCore.num(p[k]))) throw new Error('Minimum, maximum and decimal places must be numbers.'); o[k] = String(FieldCore.num(p[k])); } });
+  ['minlen', 'maxlen'].forEach(function (k) { if (vis(k) && String(p[k]).trim() !== '') o[k] = String(Math.max(0, Math.floor(FieldCore.num(p[k]) || 0))); });
+  if (vis('pattern') && p.pattern) o.pattern = p.pattern;
+  if (vis('currency') && p.currency) o.currency = p.currency;
+  if (t === 'calc') { o.formula = String(p.formula || '').replace(/[{}|]/g, '').trim().slice(0, 200); if (!o.formula) throw new Error('Enter the formula for the calculated field.'); }
+  if (p.name) o.name = FieldCore.slugName(p.name);
+  if (vis('placeholder') && p.placeholder) o.placeholder = esTxt(p.placeholder, 80);
+  if (vis('dflt') && p.dflt) o.dflt = esTxt(p.dflt, 200);
+  if (vis('readonly') && p.readonly) o.readonly = true;
+  if (p.cond) o.cond = String(p.cond).replace(/[{}|]/g, '').trim().slice(0, 160);
+  return o;
+}
+function esAnchor(o) {
+  var parts = [o.label || ''];
+  if (o.options) parts.push('options=' + o.options.join(','));
+  if (o.required === true) parts.push('required'); else if (o.required === false) parts.push('optional');
+  ['name', 'min', 'max', 'decimals', 'minlen', 'maxlen', 'pattern', 'currency', 'formula', 'placeholder'].forEach(function (k) { if (o[k] != null && o[k] !== '') parts.push(k + '=' + o[k]); });
+  if (o.dflt) parts.push('default=' + o.dflt);
+  if (o.readonly) parts.push('readonly');
+  if (o.cond) parts.push('if=' + o.cond);
+  var spec = parts.join('|');
+  return '{{' + o.type + ':' + o.slot + (spec ? ':' + spec : '') + '}}';
+}
+/** Toolbar "Field" button in the document editor: cb receives the anchor as HTML text. */
+function esFieldDialog(cb, init) {
+  esCss();
+  modal('<h2>Insert a signing field</h2><p class="muted small">The signer sees this field where you insert it. Signer #1 is the first signer in the envelope, #2 the second, and so on.</p><div id="esff">' + esFieldForm(init) + '</div><div class="row" style="justify-content:flex-end"><button class="btn" id="esfc">Cancel</button><button class="btn primary" id="esfo">Insert field</button></div>', function (m, close) {
+    var box = $('#esff', m); esFieldWire(box);
+    $('#esfc', m).onclick = close;
+    $('#esfo', m).onclick = function () { var o; try { o = esFieldRead(box); } catch (e) { return toast(e.message, true); } close(); cb(esc(esAnchor(o))); };
+  }, true);
+}
+
+/* ---------- PDF viewer (pdf.js, served from our own domain) ---------- */
+var ES_PDFJS = null;
+function esPdfJs() {
+  if (window.pdfjsLib && window.pdfjsLib.getDocument) return Promise.resolve(window.pdfjsLib);
+  if (ES_PDFJS) return ES_PDFJS;
+  var base = siteBase() + '/vendor/pdfjs/';
+  ES_PDFJS = new Promise(function (res, rej) {
+    var s = document.createElement('script'); s.src = base + 'pdf.min.js'; s.async = true;
+    s.onload = function () {
+      var lib = window.pdfjsLib; if (!lib) { ES_PDFJS = null; return rej(new Error('The PDF viewer could not load. Check your connection and try again.')); }
+      var same = base.indexOf(location.origin + '/') === 0;
+      (same ? Promise.resolve(base + 'pdf.worker.min.js') : fetch(base + 'pdf.worker.min.js').then(function (r) { if (!r.ok) throw new Error('worker'); return r.text(); }).then(function (t) { return URL.createObjectURL(new Blob([t], { type: 'text/javascript' })); }))
+        .then(function (w) { lib.GlobalWorkerOptions.workerSrc = w; res(lib); }, function () { lib.GlobalWorkerOptions.workerSrc = base + 'pdf.worker.min.js'; res(lib); });
+    };
+    s.onerror = function () { ES_PDFJS = null; rej(new Error('The PDF viewer could not load. Check your connection and try again.')); };
+    document.head.appendChild(s);
+  });
+  return ES_PDFJS;
+}
+function esOpenPdf(lib, b64) { return lib.getDocument({ data: esBytes(b64), isEvalSupported: false }).promise.catch(function (e) { throw new Error(/password/i.test(String(e && (e.name || e.message))) ? 'This PDF is password-protected. Remove the password and upload it again.' : 'This PDF could not be opened.'); }); }
+
+/* Default box sizes (fractions of the page). */
+var ES_SIZE = { signature: [0.26, 0.05], initials: [0.09, 0.045], checkbox: [0.026, 0.02], radio: [0.2, 0.05], date: [0.16, 0.028], name: [0.24, 0.028], email: [0.26, 0.028], title: [0.22, 0.028], company: [0.24, 0.028], text: [0.3, 0.028], dropdown: [0.2, 0.03], number: [0.12, 0.028], currency: [0.14, 0.028], dateinput: [0.16, 0.028], attachment: [0.24, 0.034], calc: [0.14, 0.028] };
+
+/** Finds likely signing fields: the PDF's own form fields, then labels such as "Signature:" or "Date ____". */
+function esDetect(doc) {
+  var out = [], n = Math.min(doc.numPages, 80), i = 0;
+  var next = function () {
+    if (++i > n) return Promise.resolve(out.slice(0, 250));
+    return doc.getPage(i).then(function (pg) {
+      var vp = pg.getViewport({ scale: 1 });
+      return Promise.all([pg.getAnnotations().catch(function () { return []; }), pg.getTextContent().catch(function () { return { items: [] }; })]).then(function (r) { esDetectPage(i, vp, r[0], r[1].items || [], out); return next(); });
+    });
+  };
+  return next();
+}
+function esGuessType(s) {
+  s = String(s || '').toLowerCase();
+  if (/sign(ature|ed)?\b|sign here|signature/.test(s) && !/date/.test(s)) return 'signature';
+  if (/initial/.test(s)) return 'initials';
+  if (/date/.test(s)) return /birth|dob|start|end|effective|due/.test(s) ? 'dateinput' : 'date';
+  if (/e-?mail/.test(s)) return 'email';
+  if (/company|organi[sz]ation|employer|business/.test(s)) return 'company';
+  if (/\btitle\b|position|job/.test(s)) return 'title';
+  if (/\bname\b/.test(s)) return /company|business|first|last/.test(s) ? 'text' : 'name';
+  if (/amount|price|total|fee|cost|salary|\$/.test(s)) return 'currency';
+  if (/qty|quantity|number of|count|\bage\b|seats/.test(s)) return 'number';
+  return 'text';
+}
+function esDetectPage(pn, vp, anns, items, out) {
+  var W = vp.width, H = vp.height, mine = 0;
+  var add = function (f) {
+    if (!(f.w > 0.005 && f.h > 0.004) || mine >= 40) return;
+    f.x = Math.max(0, Math.min(0.98, f.x)); f.y = Math.max(0, Math.min(0.98, f.y)); f.w = Math.min(f.w, 1 - f.x); f.h = Math.min(f.h, 1 - f.y);
+    if (out.some(function (g) { return g.page === pn && Math.abs(g.x - f.x) < 0.03 && Math.abs(g.y - f.y) < 0.012; })) return;
+    f.page = pn; f.slot = f.slot || 1; f.id = 'D' + pn + '_' + out.length; mine++; out.push(f);
+  };
+  (anns || []).forEach(function (a) {
+    if (a.subtype !== 'Widget' || a.hidden || a.pushButton || a.radioButton) return;
+    var r = vp.convertToViewportRectangle(a.rect), x = Math.min(r[0], r[2]) / W, y = Math.min(r[1], r[3]) / H, w = Math.abs(r[2] - r[0]) / W, h = Math.abs(r[3] - r[1]) / H;
+    var nm = String(a.alternativeText || a.fieldName || '').replace(/[_.\[\]]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80), t;
+    if (a.fieldType === 'Sig') t = 'signature';
+    else if (a.fieldType === 'Btn') { if (!a.checkBox) return; t = 'checkbox'; }
+    else if (a.fieldType === 'Ch') t = 'dropdown';
+    else t = esGuessType(nm);
+    var f = { type: t, label: esTxt(nm.replace(/\d+$/, ''), 120), x: x, y: y, w: w, h: h };
+    if (t === 'dropdown') { f.options = (a.options || []).map(function (o) { return esTxt(o.displayValue || o.exportValue, 80).replace(/,/g, ''); }).filter(Boolean).slice(0, 40); if (f.options.length < 2) f.type = 'text', delete f.options; }
+    if (t === 'checkbox' || t === 'text') f.required = false;
+    add(f);
+  });
+  var geo = items.filter(function (it) { return it && it.str && it.str.trim(); }).map(function (it) {
+    var t = it.transform || [1, 0, 0, 1, 0, 0], p = vp.convertToViewportPoint(t[4], t[5]), fh = Math.hypot(t[2], t[3]) || 10;
+    return { s: it.str, x: p[0], base: p[1], fh: fh, w: (it.width || 0) * (vp.scale || 1) };
+  });
+  var LAB = /^(signature|sign here|signed|signed by|authori[sz]ed signature|initials?|date|date signed|name|printed name|print name|full name|title|company|email|e-mail)\s*:?\s*(_{3,}.*)?$/i;
+  geo.forEach(function (g) {
+    var s = g.s.trim(), m = LAB.exec(s); if (!m) return;
+    var t = esGuessType(m[1]), sz = ES_SIZE[t], fx, fw, us = s.indexOf('___');
+    var h = Math.max(t === 'signature' || t === 'initials' ? g.fh * 2.4 : g.fh * 1.5, H * sz[1] * 0.8);
+    if (us > 0) { fx = g.x + g.w * us / s.length; fw = Math.max(g.w * (s.length - us) / s.length, W * 0.08); }
+    else {
+      var line = geo.filter(function (o) { return o !== g && Math.abs(o.base - g.base) < g.fh * 0.6 && o.x > g.x + g.w - 2 && o.x < g.x + g.w + W * 0.5 && /^_{4,}\s*$/.test(o.s.trim()); })[0];
+      if (line) { fx = line.x; fw = line.w; }
+      else { fx = g.x + g.w + 6; fw = Math.min(W * sz[0], W * 0.96 - fx); }
+    }
+    if (fw < W * 0.08) { add({ type: t, x: g.x / W, y: (g.base + 4) / H, w: sz[0], h: h / H }); return; }
+    add({ type: t, x: fx / W, y: (g.base - h + g.fh * 0.25) / H, w: Math.min(fw, W * 0.5) / W, h: h / H });
+  });
+}
+
+/** "PDF to sign": extracts each page's text for search and review, detects fields, and uploads. */
+function esUploadPdf(file, o) {
+  return fileB64(file).then(function (b64) {
+    var info = esPdfJs().then(function (lib) {
+      return esOpenPdf(lib, b64).then(function (doc) {
+        var texts = [], i = 0, n = Math.min(doc.numPages, 500);
+        var next = function () { if (++i > n) return Promise.resolve(); return doc.getPage(i).then(function (pg) { return pg.getTextContent(); }).then(function (tc) { texts.push((tc.items || []).map(function (it) { return (it.str || '') + (it.hasEOL ? '\n' : ' '); }).join('').replace(/[ \t]+/g, ' ').trim()); return next(); }, function () { texts.push(''); return next(); }); };
+        return next().then(function () { return esDetect(doc); }).then(function (fields) { return { pages: doc.numPages, text: texts, fields: fields }; });
+      });
+    }, function () { return { pages: 0, text: [], fields: [] }; });
+    return info.then(function (x) { return call('pdf.create', { name: file.name, base64: b64, title: o.title, docType: o.docType, folder: o.folder, tags: o.tags, meta: o.meta, access: o.access, pages: x.pages, text: x.text, fields: x.fields }); });
+  });
+}
+
+/** Shows the original PDF in the document page; before sending, fields can be dragged on, moved, resized and edited. */
+function esPdfEditor(wrap, d, reload) {
+  esCss();
+  if (!wrap) return;
+  var edit = !!d.canPlaceFields, fields = [], doc = null, sel = null, tool = null, slot = 1, dirty = false, pagesEl, overlays = {};
+  var maxSlot = function () { return fields.reduce(function (s, f) { return Math.max(s, Number(f.slot) || 1); }, 1); };
+  wrap.classList.remove('ro'); wrap.style.padding = '0';
+  wrap.innerHTML = (edit ? '<div class="pdfbar" id="pdfBar"></div>' : '<p class="help" style="margin:0 0 8px">Fields are placed on the original PDF. ' + (['draft', 'changes_requested', 'approved'].indexOf(d.status) >= 0 ? 'You need edit permission to move them.' : 'They can’t be changed after sending.') + '</p>') + '<div class="pdfpages" id="pdfPages"><div class="loading"><span class="spin"></span> Opening the PDF…</div></div>';
+  pagesEl = $('#pdfPages', wrap);
+  var setDirty = function (on) { dirty = on; S.dirty = on; var b = $('#pdfSave', wrap); if (b) { b.disabled = !on; b.textContent = on ? 'Save fields' : 'Saved'; } };
+  var bar = function () {
+    if (!edit) return;
+    var ms = Math.max(maxSlot(), slot);
+    var sf = sel ? fields.filter(function (f) { return f.id === sel; })[0] : null;
+    $('#pdfBar', wrap).innerHTML = '<label class="xs faint">Signer</label><select id="pdfSlot" style="width:auto">' + Array.apply(null, Array(Math.min(ms + 1, 25))).map(function (x, i) { return '<option value="' + (i + 1) + '"' + (i + 1 === slot ? ' selected' : '') + '>#' + (i + 1) + (i + 1 > maxSlot() ? ' (new)' : '') + '</option>'; }).join('') + '</select>' +
+      FieldCore.TYPES.map(function (t) { return '<button type="button" class="tb' + (tool === t ? ' on' : '') + '" draggable="true" data-t="' + t + '" title="Click, then click on the page — or drag onto the page">' + esc(FieldCore.LABELS[t]) + '</button>'; }).join('') +
+      '<span class="grow"></span><button type="button" class="btn sm" id="pdfDet">Detect fields</button><button type="button" class="btn sm primary" id="pdfSave"' + (dirty ? '' : ' disabled') + '>' + (dirty ? 'Save fields' : 'Saved') + '</button>' +
+      (sf ? '<div style="flex-basis:100%;display:flex;gap:6px;align-items:center;border-top:1px solid var(--line);padding-top:6px;margin-top:2px"><span class="small"><b>' + esc(FieldCore.displayLabel(FieldCore.normalize(sf))) + '</b> · signer #' + sf.slot + ' · page ' + sf.page + '</span><span class="grow"></span><button type="button" class="btn sm" id="pdfEd">Edit…</button><button type="button" class="btn sm" id="pdfDup">Duplicate</button><button type="button" class="btn sm danger" id="pdfDel">Delete</button></div>' : '');
+    $('#pdfSlot', wrap).onchange = function () { slot = Number(this.value) || 1; bar(); };
+    $$('.tb', wrap).forEach(function (b) {
+      b.onclick = function () { tool = tool === b.dataset.t ? null : b.dataset.t; pagesEl.classList.toggle('placing', !!tool); bar(); };
+      b.ondragstart = function (e) { e.dataTransfer.setData('text/plain', 'idfield:' + b.dataset.t); e.dataTransfer.effectAllowed = 'copy'; };
+    });
+    $('#pdfSave', wrap).onclick = save;
+    $('#pdfDet', wrap).onclick = function () {
+      var btn = this; busy(btn, true);
+      esDetect(doc).then(function (found) {
+        busy(btn, false);
+        var added = 0; found.forEach(function (f) { if (fields.some(function (g) { return g.page === f.page && Math.abs(g.x - f.x) < 0.04 && Math.abs(g.y - f.y) < 0.02; })) return; f.id = newId(); fields.push(f); added++; });
+        if (added) { setDirty(true); drawAll(); }
+        toast(added ? added + ' field(s) found — check each one, then save' : 'No new fields found. Place them yourself.');
+      }).catch(function (e) { busy(btn, false); toast(e.message, true); });
+    };
+    if (sf) {
+      $('#pdfDel', wrap).onclick = function () { fields = fields.filter(function (f) { return f.id !== sel; }); sel = null; setDirty(true); drawAll(); };
+      $('#pdfDup', wrap).onclick = function () { var c = JSON.parse(JSON.stringify(sf)); c.id = newId(); c.y = Math.min(0.95, c.y + c.h + 0.01); fields.push(c); sel = c.id; setDirty(true); drawAll(); };
+      $('#pdfEd', wrap).onclick = function () { editField(sf); };
+    }
+  };
+  var newId = function () { return 'F' + Date.now().toString(36).slice(-5) + Math.floor(Math.random() * 1296).toString(36); };
+  var editField = function (f) {
+    modal('<h2>Field settings</h2><div id="esff">' + esFieldForm(f) + '</div><div class="row" style="justify-content:flex-end"><button class="btn" id="esfc">Cancel</button><button class="btn primary" id="esfo">Apply</button></div>', function (m, close) {
+      var box = $('#esff', m); esFieldWire(box); $('#esfc', m).onclick = close;
+      $('#esfo', m).onclick = function () {
+        var o; try { o = esFieldRead(box); } catch (e) { return toast(e.message, true); }
+        ['label', 'required', 'options', 'name', 'cond', 'formula', 'min', 'max', 'minlen', 'maxlen', 'decimals', 'pattern', 'currency', 'placeholder', 'dflt', 'readonly'].forEach(function (k) { delete f[k]; });
+        Object.keys(o).forEach(function (k) { f[k] = o[k]; });
+        close(); setDirty(true); drawAll();
+      };
+    }, true);
+  };
+  var place = function (page, t, fx, fy) {
+    var sz = ES_SIZE[t] || [0.2, 0.03], f = { id: newId(), type: t, slot: slot, page: page, x: Math.max(0, Math.min(1 - sz[0], fx - sz[0] / 2)), y: Math.max(0, Math.min(1 - sz[1], fy - sz[1] / 2)), w: sz[0], h: sz[1] };
+    if (t === 'dropdown' || t === 'radio') f.options = ['Yes', 'No'];
+    if (t === 'calc') { fields.push(f); sel = f.id; setDirty(true); drawAll(); editField(f); return; }
+    fields.push(f); sel = f.id; setDirty(true); drawAll();
+    if (t === 'dropdown' || t === 'radio') editField(f);
+  };
+  var drawBoxes = function (pn) {
+    var ov = overlays[pn]; if (!ov) return;
+    ov.innerHTML = fields.filter(function (f) { return Number(f.page) === pn; }).map(function (f) {
+      var nf = FieldCore.normalize(f);
+      return '<div class="pbox ' + esSlotCls(f.slot) + (f.id === sel ? ' sel' : '') + (edit ? '' : ' ro') + '" data-id="' + esc(f.id) + '" style="left:' + (f.x * 100) + '%;top:' + (f.y * 100) + '%;width:' + (f.w * 100) + '%;height:' + (f.h * 100) + '%" title="' + esc(FieldCore.displayLabel(nf) + ' · signer #' + f.slot + (nf.required ? ' · required' : '') + (f.cond ? ' · shown when ' + f.cond : '')) + '">' + (f.type === 'signature' ? '✍ ' : '') + esc(f.type === 'checkbox' ? '☐' : FieldCore.displayLabel(nf)) + ' <span style="opacity:.7">#' + f.slot + '</span>' + (edit ? '<span class="rz"></span>' : '') + '</div>';
+    }).join('');
+    if (!edit) return;
+    $$('.pbox', ov).forEach(function (b) {
+      var f = fields.filter(function (x) { return x.id === b.dataset.id; })[0];
+      b.ondblclick = function (e) { e.stopPropagation(); editField(f); };
+      b.onpointerdown = function (e) {
+        if (e.button) return; e.stopPropagation(); e.preventDefault();
+        var resize = e.target.classList.contains('rz'), r = ov.getBoundingClientRect(), sx = e.clientX, sy = e.clientY, o = { x: f.x, y: f.y, w: f.w, h: f.h }, moved = false;
+        if (sel !== f.id) { sel = f.id; $$('.pbox.sel', pagesEl).forEach(function (x) { x.classList.remove('sel'); }); b.classList.add('sel'); bar(); }
+        try { b.setPointerCapture(e.pointerId); } catch (er) { /* older browsers */ }
+        b.onpointermove = function (ev) {
+          var dx = (ev.clientX - sx) / r.width, dy = (ev.clientY - sy) / r.height; if (!moved && Math.abs(dx) + Math.abs(dy) < 0.003) return; moved = true;
+          if (resize) { f.w = Math.max(0.015, Math.min(1 - f.x, o.w + dx)); f.h = Math.max(0.01, Math.min(1 - f.y, o.h + dy)); b.style.width = f.w * 100 + '%'; b.style.height = f.h * 100 + '%'; }
+          else { f.x = Math.max(0, Math.min(1 - f.w, o.x + dx)); f.y = Math.max(0, Math.min(1 - f.h, o.y + dy)); b.style.left = f.x * 100 + '%'; b.style.top = f.y * 100 + '%'; }
+        };
+        b.onpointerup = function () { b.onpointermove = null; b.onpointerup = null; if (moved) { f.x = +f.x.toFixed(4); f.y = +f.y.toFixed(4); f.w = +f.w.toFixed(4); f.h = +f.h.toFixed(4); setDirty(true); } };
+      };
+    });
+  };
+  var drawAll = function () { Object.keys(overlays).forEach(function (k) { drawBoxes(Number(k)); }); bar(); };
+  var save = function () {
+    var btn = $('#pdfSave', wrap);
+    act(btn, call('pdf.saveLayout', { id: d.id, fields: fields, pages: doc ? doc.numPages : undefined })).then(function (r) {
+      fields = (r.fields || []).map(function (f) { return Object.assign({}, f); }); setDirty(false); drawAll();
+      toast(r.status !== d.status ? 'Fields saved — the document needs approval again' : 'Fields saved');
+      if (r.status !== d.status && reload) reload();
+    }).catch(function () {});
+  };
+  var renderPages = function () {
+    pagesEl.innerHTML = '';
+    var i = 0, n = doc.numPages, ratio = Math.min(2, window.devicePixelRatio || 1);
+    var next = function () {
+      if (++i > n) return Promise.resolve();
+      return doc.getPage(i).then(function (pg) {
+        var pn = i, vp = pg.getViewport({ scale: 1.35 * ratio }), box = document.createElement('div'), cv = document.createElement('canvas'), ov = document.createElement('div');
+        box.className = 'pdfpg'; cv.width = Math.floor(vp.width); cv.height = Math.floor(vp.height); ov.className = 'ov'; box.appendChild(cv); box.appendChild(ov);
+        var pnum = document.createElement('div'); pnum.className = 'pn'; pnum.textContent = pn + ' / ' + n; box.appendChild(pnum);
+        pagesEl.appendChild(box); overlays[pn] = ov;
+        if (edit) {
+          ov.onclick = function (e) { if (e.target !== ov) return; if (!tool) { if (sel) { sel = null; drawAll(); } return; } var r = ov.getBoundingClientRect(); place(pn, tool, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); if (!e.shiftKey) { tool = null; pagesEl.classList.remove('placing'); bar(); } };
+          ov.ondragover = function (e) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; };
+          ov.ondrop = function (e) { e.preventDefault(); var t = String(e.dataTransfer.getData('text/plain') || ''); if (t.indexOf('idfield:') !== 0) return; var r = ov.getBoundingClientRect(); place(pn, t.slice(8), (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); };
+        }
+        drawBoxes(pn);
+        return pg.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise.then(next);
+      });
+    };
+    return next();
+  };
+  var keys = function (e) {
+    if (!edit || !sel || !document.body.contains(wrap)) { if (!document.body.contains(wrap)) document.removeEventListener('keydown', keys); return; }
+    if (/input|textarea|select/i.test((e.target || {}).tagName || '') || $('.modal-bg')) return;
+    var f = fields.filter(function (x) { return x.id === sel; })[0]; if (!f) return;
+    var st = e.shiftKey ? 0.01 : 0.002;
+    if (e.key === 'Delete' || e.key === 'Backspace') { fields = fields.filter(function (x) { return x.id !== sel; }); sel = null; setDirty(true); drawAll(); e.preventDefault(); }
+    else if (/^Arrow/.test(e.key)) { if (e.key === 'ArrowLeft') f.x = Math.max(0, f.x - st); if (e.key === 'ArrowRight') f.x = Math.min(1 - f.w, f.x + st); if (e.key === 'ArrowUp') f.y = Math.max(0, f.y - st); if (e.key === 'ArrowDown') f.y = Math.min(1 - f.h, f.y + st); setDirty(true); drawBoxes(Number(f.page)); e.preventDefault(); }
+  };
+  document.addEventListener('keydown', keys);
+  Promise.all([call('pdf.file', { id: d.id }), esPdfJs()]).then(function (r) {
+    fields = (r[0].layout || []).map(function (f) { return Object.assign({}, f); });
+    slot = 1; bar();
+    return esOpenPdf(r[1], r[0].base64);
+  }).then(function (pdf) { doc = pdf; return renderPages(); }).catch(function (e) { pagesEl.innerHTML = '<div class="empty"><b>Could not show the PDF</b>' + esc(e.message) + '</div>'; });
+}
+
+/* ---------- pricing tables (quotes) ---------- */
+function esQuoteCalc(q) {
+  var dec = q.currency === 'JPY' ? 0 : 2, r = function (n) { return FieldCore.round(n, dec); };
+  var lines = (q.lines || []).map(function (l) { var inc = !l.optional || !!l.selected, amt = r(r((Number(l.qty) || 0) * (Number(l.price) || 0)) * (1 - (Number(l.discountPct) || 0) / 100)); return { inc: inc, amt: amt, rate: l.taxRate !== '' && l.taxRate != null ? Number(l.taxRate) || 0 : Number(q.taxRate) || 0 }; });
+  var sub = r(lines.reduce(function (s, l) { return s + (l.inc ? l.amt : 0); }, 0)), dsc = q.discount && q.discount.value ? (q.discount.type === 'amt' ? Math.min(sub, r(Number(q.discount.value) || 0)) : r(sub * (Number(q.discount.value) || 0) / 100)) : 0;
+  var k = sub ? (sub - dsc) / sub : 1, tax = r(lines.reduce(function (s, l) { return s + (l.inc ? l.amt * k * l.rate / 100 : 0); }, 0));
+  return { subtotal: sub, discount: r(dsc), tax: tax, total: r(sub - dsc + tax) };
+}
+function pQuote(pp, d, reload) {
+  esCss();
+  var can = perm('docs.edit') && ['draft', 'changes_requested', 'approved'].indexOf(d.status) >= 0;
+  call('quotes.get', { docId: d.id }).then(function (r) {
+    var q = r.quote ? JSON.parse(JSON.stringify(r.quote)) : { currency: esDefCur(), lines: [], discount: { type: 'pct', value: 0 }, taxRate: 0, notes: '', chooserSlot: 1, validUntil: '', title: 'Pricing' };
+    q.discount = q.discount || { type: 'pct', value: 0 };
+    var prods = r.products || [], ro = can ? '' : ' disabled';
+    var lineHtml = function (l, i) {
+      return '<div class="qline" data-i="' + i + '"><div class="row sp"><input type="text" data-k="name" value="' + esc(l.name || '') + '" placeholder="Item"' + ro + ' style="font-weight:600">' + (can ? '<button type="button" class="btn sm ghost" data-rm="' + i + '" aria-label="Remove line">✕</button>' : '') + '</div>' +
+        '<input type="text" data-k="description" value="' + esc(l.description || '') + '" placeholder="Description (optional)"' + ro + ' style="margin:4px 0">' +
+        '<div class="g"><label class="xs faint">Qty<input type="number" data-k="qty" min="0" step="any" value="' + esc(l.qty == null ? 1 : l.qty) + '"' + ro + '></label><label class="xs faint">Price<input type="number" data-k="price" step="any" value="' + esc(l.price || 0) + '"' + ro + '></label><label class="xs faint">Disc %<input type="number" data-k="discountPct" min="0" max="100" step="any" value="' + esc(l.discountPct || '') + '"' + ro + '></label><label class="xs faint">Tax %<input type="number" data-k="taxRate" min="0" max="100" step="any" value="' + esc(l.taxRate == null ? '' : l.taxRate) + '" placeholder="default"' + ro + '></label></div>' +
+        '<div class="row" style="gap:10px;flex-wrap:wrap;margin-top:4px"><select data-k="recurring" style="width:auto"' + ro + '>' + esOpts([['', 'One-time'], ['month', 'Per month'], ['year', 'Per year']], l.recurring || '') + '</select><input type="text" data-k="unit" value="' + esc(l.unit || '') + '" placeholder="Unit (seat, hour…)" style="width:130px"' + ro + '>' +
+        '<label class="check xs"><input type="checkbox" data-k="optional"' + (l.optional ? ' checked' : '') + ro + '> Optional</label><label class="check xs"><input type="checkbox" data-k="selected"' + (l.selected ? ' checked' : '') + ro + '> Selected by default</label><label class="check xs"><input type="checkbox" data-k="qtyEditable"' + (l.qtyEditable ? ' checked' : '') + ro + '> Signer sets quantity</label></div>' +
+        (l.qtyEditable ? '<div class="row" style="gap:6px"><label class="xs faint">Min qty<input type="number" data-k="min" value="' + esc(l.min == null ? '' : l.min) + '"' + ro + ' style="width:80px"></label><label class="xs faint">Max qty<input type="number" data-k="max" value="' + esc(l.max == null ? '' : l.max) + '"' + ro + ' style="width:80px"></label></div>' : '') + '</div>';
+    };
+    var collect = function () {
+      $$('.qline', pp).forEach(function (el) { var l = q.lines[Number(el.dataset.i)]; $$('[data-k]', el).forEach(function (x) { var k = x.dataset.k; if (x.type === 'checkbox') l[k] = x.checked; else if (x.type === 'number') l[k] = x.value === '' ? (k === 'taxRate' || k === 'min' || k === 'max' ? null : 0) : Number(x.value); else l[k] = x.value; }); });
+      var g = function (id) { var el = $('#' + id, pp); return el ? el.value : ''; };
+      q.currency = g('qCur') || q.currency; q.title = g('qTitle'); q.validUntil = g('qValid'); q.notes = g('qNotes'); q.chooserSlot = Number(g('qSlot')) || 1; q.taxRate = Number(g('qTax')) || 0; q.discount = { type: g('qDt') || 'pct', value: Number(g('qDv')) || 0 };
+    };
+    var totals = function () { var c = esQuoteCalc(q), m = function (n) { return esc(FieldCore.fmtMoney(n, q.currency)); }; $('#qTot', pp).innerHTML = '<div><span>Subtotal</span><span>' + m(c.subtotal) + '</span></div>' + (c.discount ? '<div><span>Discount</span><span>−' + m(c.discount) + '</span></div>' : '') + (c.tax ? '<div><span>Tax</span><span>' + m(c.tax) + '</span></div>' : '') + '<div style="font-weight:700;font-size:15px"><span>Total</span><span>' + m(c.total) + '</span></div><p class="xs faint">Optional lines count only when selected. The signer’s choices are recalculated when they sign.</p>'; };
+    var draw = function () {
+      pp.innerHTML = '<p class="small muted" style="margin-top:0">A pricing table the signer sees and can adjust (optional items, quantities). Put <span class="mono">{{pricing-table}}</span> where it should appear; otherwise it’s added at the end.' + (d.format === 'pdf' ? ' On a PDF it’s shown on the signing page next to the document.' : '') + '</p>' +
+        '<div class="grid2"><div class="field"><label class="f">Heading</label><input type="text" id="qTitle" value="' + esc(q.title || '') + '"' + ro + '></div><div class="field"><label class="f">Currency</label><select id="qCur"' + ro + '>' + esCurOpts(q.currency) + '</select></div></div>' +
+        '<div id="qLines">' + (q.lines.length ? q.lines.map(lineHtml).join('') : '<div class="empty small">No line items yet.</div>') + '</div>' +
+        (can ? '<div class="row" style="margin-bottom:10px"><button type="button" class="btn sm" id="qAdd">＋ Line</button><span class="dropdown"><button type="button" class="btn sm" id="qCat">＋ From catalog ▾</button></span></div>' : '') +
+        '<div class="grid3"><div class="field"><label class="f">Discount</label><select id="qDt"' + ro + '>' + esOpts([['pct', '%'], ['amt', 'Amount']], q.discount.type) + '</select></div><div class="field"><label class="f">&nbsp;</label><input type="number" id="qDv" min="0" step="any" value="' + esc(q.discount.value || 0) + '"' + ro + '></div><div class="field"><label class="f">Default tax %</label><input type="number" id="qTax" min="0" max="100" step="any" value="' + esc(q.taxRate || 0) + '"' + ro + '></div></div>' +
+        '<div class="grid2"><div class="field"><label class="f">Quote valid until</label><input type="date" id="qValid" value="' + esc(q.validUntil || '') + '"' + ro + '></div><div class="field"><label class="f">Signer who chooses options</label><input type="number" id="qSlot" min="1" max="25" value="' + esc(q.chooserSlot || 1) + '"' + ro + '></div></div>' +
+        '<div class="field"><label class="f">Notes under the table</label><textarea id="qNotes" style="min-height:50px"' + ro + '>' + esc(q.notes || '') + '</textarea></div>' +
+        '<div class="qtot" id="qTot"></div>' +
+        (can ? '<div class="row" style="margin-top:10px"><button type="button" class="btn primary" id="qSave">Save pricing</button>' + (r.quote ? '<button type="button" class="btn danger" id="qDel">Remove</button>' : '') + '</div>' : (d.status === 'draft' ? '' : '<p class="help">Pricing can only change before the document is sent.</p>'));
+      totals();
+      $$('input,select,textarea', pp).forEach(function (x) { x.addEventListener('change', function () { collect(); if (x.dataset.k === 'qtyEditable') draw(); else totals(); }); x.addEventListener('input', function () { collect(); totals(); }); });
+      $$('[data-rm]', pp).forEach(function (b) { b.onclick = function () { collect(); q.lines.splice(Number(b.dataset.rm), 1); draw(); }; });
+      if (!can) return;
+      $('#qAdd', pp).onclick = function () { collect(); q.lines.push({ id: 'l' + Date.now().toString(36), name: '', description: '', qty: 1, price: 0 }); draw(); };
+      $('#qCat', pp).onclick = function () {
+        collect();
+        if (!prods.length) { toast(perm('templates') ? 'Your product catalog is empty. Add products under Library → Product catalog.' : 'Your product catalog is empty.', true); return; }
+        dropdown(this, prods.map(function (p) { return [esc(p.name) + ' <span class="xs faint">' + esc(FieldCore.fmtMoney(p.price, p.currency)) + (p.recurring ? ' / ' + p.recurring : '') + '</span>', function () { if (p.currency !== q.currency) toast('This product is priced in ' + p.currency + '; the quote is in ' + q.currency + '. Check the price.', true); q.lines.push({ id: 'l' + Date.now().toString(36), productId: p.id, name: p.name, description: p.description || '', qty: 1, price: p.price, unit: p.unit || '', recurring: p.recurring || '', taxRate: p.taxRate == null || p.taxRate === '' ? null : p.taxRate }); draw(); }]; }));
+      };
+      $('#qSave', pp).onclick = function () {
+        collect();
+        if (q.lines.some(function (l) { return !String(l.name || '').trim(); })) return toast('Give every line a name.', true);
+        act(this, call('quotes.save', { docId: d.id, quote: q })).then(function (x) { toast(x.status !== d.status ? 'Pricing saved — the document needs approval again' : 'Pricing saved'); if (x.status !== d.status && reload) reload(); else { r.quote = x.quote; if (x.quote) q = JSON.parse(JSON.stringify(x.quote)); draw(); } }).catch(function () {});
+      };
+      if ($('#qDel', pp)) $('#qDel', pp).onclick = function () { var b = this; confirmBox('Remove the pricing table?', 'Signers will no longer see prices or choose options.', 'Remove', true).then(function (y) { if (y) act(b, call('quotes.save', { docId: d.id, quote: null }), 'Pricing removed').then(function () { r.quote = null; q.lines = []; draw(); }).catch(function () {}); }); };
+    };
+    draw();
+  }).catch(function (e) { pp.innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; });
+}
+
+/* ---------- send for signature ---------- */
+function sendModal(d) {
+  esCss();
+  Promise.all([call('envelopes.check', { docId: d.id }), call('forms.list').catch(function () { return []; })]).then(function (res) {
+    var c = res[0], forms = (res[1] || []).filter(function (f) { return f.docId === d.id && f.status !== 'closed'; }), me = S.session.user, slots = c.slots.length ? c.slots : [1], cp = d.meta || {}, tab = 'one';
+    var langs = c.langs || [];
+    var rows = slots.map(function (sl, i) { return { name: i === 0 && slots.length > 1 ? me.name : (i === slots.length - 1 && cp.counterpartyEmail ? cp.counterparty || '' : ''), email: i === 0 && slots.length > 1 ? me.email : (i === slots.length - 1 ? cp.counterpartyEmail || '' : ''), role: 'signer', order: i + 1, slot: sl }; });
+    var roleOpts = [['signer', 'Signer'], ['editor', 'Reviews & suggests edits'], ['cc', 'Receives copy'], ['viewer', 'Viewer']].concat(c.notaries && c.notaries.length ? [['notary', 'Notary public']] : []);
+    var rowHtml = function (r, i) {
+      var more = !!(r.accessCode || r.phone || r.sms || r.idv || r.inPerson || r.delayHours || r.requestAttachments || r.lang);
+      return '<div class="rc2" data-i="' + i + '"><div class="r1"><input type="text" name="name" placeholder="Name" value="' + esc(r.name || '') + '"><input type="email" name="email" placeholder="Email" value="' + esc(r.email || '') + '"' + (r.role === 'notary' ? ' list="esNotaries"' : '') + '><select name="role">' + esOpts(roleOpts, r.role) + '</select><input type="number" name="order" min="1" max="25" value="' + esc(r.order || i + 1) + '" title="Order"><input type="number" name="slot" min="1" max="25" value="' + esc(r.slot || '') + '" title="Signer #"' + (r.role === 'signer' || r.role === 'notary' ? '' : ' disabled') + '><button type="button" class="btn sm ghost" data-rm="' + i + '" aria-label="Remove">✕</button></div>' +
+        '<details' + (more ? ' open' : '') + '><summary>More options for this person</summary><div class="r2">' +
+        '<label class="xs faint">Access code<input type="text" name="accessCode" value="' + esc(r.accessCode || '') + '" placeholder="Shared by phone"></label>' +
+        '<label class="xs faint">Mobile number<input type="tel" name="phone" value="' + esc(r.phone || '') + '" placeholder="+1 555 123 4567"></label>' +
+        '<label class="xs faint">Language<select name="lang"><option value="">Same as envelope</option>' + esLangOpts(r.lang, langs) + '</select></label>' +
+        '<label class="check xs"><input type="checkbox" name="sms"' + (r.sms ? ' checked' : '') + (c.sms ? '' : ' disabled') + '> Text a code to the mobile before signing' + (c.sms ? '' : ' <span class="faint">(set up under Organization settings)</span>') + '</label>' +
+        '<label class="check xs"><input type="checkbox" name="idv"' + (r.idv ? ' checked' : '') + (c.idv ? '' : ' disabled') + '> Check a photo ID with a selfie' + (c.idv ? '' : ' <span class="faint">(needs your payments account)</span>') + '</label>' +
+        '<label class="check xs"><input type="checkbox" name="inPerson"' + (r.inPerson ? ' checked' : '') + '> Signs in person on your device</label>' +
+        '<label class="xs faint">In-person host<select name="hostEmail">' + c.hosts.map(function (h) { return '<option value="' + esc(h.email) + '"' + ((r.hostEmail || me.email) === h.email ? ' selected' : '') + '>' + esc(h.name) + '</option>'; }).join('') + '</select></label>' +
+        '<label class="xs faint">Wait before inviting (hours)<input type="number" name="delayHours" min="0" max="720" value="' + esc(r.delayHours || '') + '" placeholder="0"></label>' +
+        '<label class="xs faint">Ask them to upload<input type="text" name="requestAttachments" maxlength="300" value="' + esc(r.requestAttachments || '') + '" placeholder="e.g. Copy of insurance certificate"></label>' +
+        '</div></details></div>';
+    };
+    var hdr = (c.blockedByRisk ? '<div class="banner" style="background:#fff6f8;border-color:#f2b8c4"><span><b>Blocked by the playbook:</b> ' + esc(c.high.join(', ')) + '. Revise the document or ask legal to waive these findings.</span></div>' : '') +
+      (c.needApproval ? '<div class="banner"><span><b>Approval required first:</b> ' + esc(c.steps.join(' → ')) + '.</span><button class="btn sm amber" id="smSub">Submit for approval</button></div>' : '');
+    var blocked = c.blockedByRisk || c.needApproval;
+    modal('<h2>Send for signature</h2>' + hdr + '<div class="estabs" id="smTabs"><button type="button" data-tab="one" class="on">One envelope</button><button type="button" data-tab="bulk">Bulk send</button><button type="button" data-tab="form">Signing link</button></div><div id="smBody"></div><datalist id="esNotaries">' + (c.notaries || []).map(function (n) { return '<option value="' + esc(n.email) + '">' + esc(n.name) + '</option>'; }).join('') + '</datalist>', function (m, close) {
+      if ($('#smSub', m)) $('#smSub', m).onclick = function () { close(); location.hash = '#doc/' + d.id + '/approval'; };
+      var body = $('#smBody', m);
+      var collect = function () { if (!$('#rcs', m)) return; rows = $$('.rc2[data-i]', m).map(function (el) { var o = {}; $$('[name]', el).forEach(function (x) { o[x.name] = x.type === 'checkbox' ? x.checked : x.value; }); return o; }); };
+      var drawRows = function () {
+        $('#rcs', m).innerHTML = rows.map(rowHtml).join('');
+        $$('[data-rm]', m).forEach(function (b) { b.onclick = function () { collect(); rows.splice(Number(b.dataset.rm), 1); drawRows(); }; });
+        $$('[name=role]', m).forEach(function (s) { s.onchange = function () { collect(); var i = Number(s.closest('.rc2').dataset.i); if ((rows[i].role === 'signer' || rows[i].role === 'notary') && !rows[i].slot) rows[i].slot = rows.reduce(function (x, r) { return Math.max(x, Number(r.slot) || 0); }, 0) + 1; drawRows(); }; });
+      };
+      var common = function (prefix) {
+        return '<div class="grid2"><div class="field"><label class="f">Email subject</label><input type="text" id="' + prefix + 'Subj" value="' + esc(d.title) + '"></div><div class="field"><label class="f">Signers’ language</label><select id="' + prefix + 'Lang">' + esLangOpts(((S.session.org.settings || {}).defaultLang) || 'en', langs) + '</select></div></div>' +
+          '<div class="field"><label class="f">Message to recipients</label><textarea id="' + prefix + 'Msg" style="min-height:56px" placeholder="Optional"></textarea></div>' +
+          '<div class="grid3"><div class="field"><label class="f">Expires after (days)</label><input type="number" id="' + prefix + 'Exp" value="' + c.expiryDays + '" min="1" max="365"></div><div class="field"><label class="f">Remind every (days, 0 = off)</label><input type="number" id="' + prefix + 'Rem" value="' + c.reminderDays + '" min="0" max="30"></div><div class="field"><label class="f">Envelopes used</label><div class="small" style="padding-top:8px">' + esQuota(c.quota) + '</div></div></div>';
+      };
+      var payBlock = function (prefix) {
+        if (!c.payments) return '<p class="help">To collect a payment when they sign, add your Stripe account under Organization settings → Payments.</p>';
+        return '<details><summary class="small">Collect a payment when they sign</summary><div class="grid3" style="margin-top:8px">' + (c.quote ? '<label class="check small" style="grid-column:1/-1"><input type="checkbox" id="' + prefix + 'PayQ"> <span>Charge the quote total (' + esc(FieldCore.fmtMoney(c.quoteTotal, c.quoteCurrency)) + ', after the signer’s choices)</span></label>' : '') +
+          '<div class="field"><label class="f">Amount</label><input type="number" id="' + prefix + 'PayA" min="0" step="0.01" placeholder="0.00"></div><div class="field"><label class="f">Currency</label><select id="' + prefix + 'PayC">' + esCurOpts(c.quoteCurrency || esDefCur()) + '</select></div><div class="field"><label class="f">Paid by signer #</label><input type="number" id="' + prefix + 'PayS" min="1" max="25" value="' + (slots[slots.length - 1] || 1) + '"></div><div class="field" style="grid-column:1/-1"><label class="f">What it’s for</label><input type="text" id="' + prefix + 'PayD" maxlength="120" placeholder="e.g. Deposit"></div></div></details>';
+      };
+      var payment = function (prefix) {
+        var q = $('#' + prefix + 'PayQ', m), a = $('#' + prefix + 'PayA', m); if (!a) return null;
+        if (q && q.checked) return { fromQuote: true, slot: Number($('#' + prefix + 'PayS', m).value) || 1, description: $('#' + prefix + 'PayD', m).value };
+        var amt = Number(a.value); if (!amt) return null;
+        return { amount: amt, currency: $('#' + prefix + 'PayC', m).value, slot: Number($('#' + prefix + 'PayS', m).value) || 1, description: $('#' + prefix + 'PayD', m).value };
+      };
+      var drawOne = function () {
+        body.innerHTML = '<p class="small muted">' + (c.fieldCount ? 'This document has fields for signer ' + esc(c.slots.join(', ')) + '. ' : 'No fields placed — a signature block is added for each signer. ') + 'Signer # matches the fields. In sequential routing, lower order numbers go first.</p>' +
+          '<div class="rc2 xs faint" style="border:0;padding:0 10px;margin:0;background:none"><div class="r1"><span>Name</span><span>Email</span><span>Role</span><span>Order</span><span>Signer #</span><span></span></div></div><div id="rcs"></div><button type="button" class="btn sm" id="addR">＋ Add recipient</button>' +
+          '<div class="grid2" style="margin-top:14px"><div class="field"><label class="f">Routing</label><select id="smRt"><option value="sequential">Sequential (in order)</option><option value="parallel">Parallel (all at once)</option></select></div>' +
+          (c.sendAs && c.sendAs.length ? '<div class="field"><label class="f">Send as</label><select id="smAs"><option value="">Myself</option>' + c.sendAs.map(function (u) { return '<option value="' + esc(u.id) + '">' + esc(u.name) + ' (on their behalf)</option>'; }).join('') + '</select></div>' : '<div></div>') + '</div>' +
+          common('sm') +
+          '<details><summary class="small">Schedule for later</summary><div class="grid2" style="margin-top:8px"><div class="field"><label class="f">Send on</label><input type="datetime-local" id="smAt"></div><p class="help">Nothing goes out until then. You can send it early from the Signing tab.</p></div></details>' +
+          payBlock('sm') +
+          ((c.notaries || []).length ? '<details><summary class="small">Notarization</summary><div class="grid2" style="margin-top:8px"><div class="field"><label class="f">Notarial act</label><select id="smAct">' + esOpts([['acknowledgment', 'Acknowledgment'], ['jurat', 'Jurat (sworn statement)'], ['oath', 'Oath or affirmation'], ['copy_certification', 'Copy certification'], ['signature_witnessing', 'Signature witnessing']], 'acknowledgment') + '</select></div><div class="field"><label class="f">Video session link (for remote notarization)</label><input type="url" id="smNs" placeholder="https://"></div></div><p class="help">Add the notary as a recipient with the role “Notary public”. They sign last and complete the notarial certificate and journal entry.</p></details>' : '') +
+          '<details><summary class="small">Link to a CRM record</summary><div class="grid3" style="margin-top:8px"><div class="field"><label class="f">Salesforce record ID</label><input type="text" id="smSf" maxlength="18" placeholder="006…"></div><div class="field"><label class="f">HubSpot record</label><select id="smHt"><option value="deal">Deal</option><option value="contact">Contact</option><option value="company">Company</option></select></div><div class="field"><label class="f">HubSpot ID</label><input type="text" id="smHi" inputmode="numeric"></div></div><p class="help">When it’s signed, the status and executed PDF go to the connected app.</p></details>' +
+          '<div class="row" style="justify-content:flex-end;margin-top:10px"><button type="button" class="btn" id="smCancel">Cancel</button><button type="button" class="btn primary" id="smGo"' + (blocked ? ' disabled' : '') + '>Send</button></div>';
+        drawRows();
+        $('#addR', m).onclick = function () { collect(); var mx = rows.reduce(function (s, r) { return Math.max(s, Number(r.slot) || 0); }, 0); rows.push({ name: '', email: '', role: 'signer', order: rows.length + 1, slot: mx + 1 }); drawRows(); };
+        $('#smCancel', m).onclick = close;
+        $('#smAt', m).onchange = function () { $('#smGo', m).textContent = this.value ? 'Schedule' : 'Send'; };
+        $('#smGo', m).onclick = function () {
+          collect();
+          var p = { docId: d.id, routing: $('#smRt', m).value, subject: $('#smSubj', m).value, message: $('#smMsg', m).value, expiresDays: Number($('#smExp', m).value), remindDays: Number($('#smRem', m).value), lang: $('#smLang', m).value,
+            recipients: rows.filter(function (r) { return r.email || r.name; }).map(function (r) { var sign = r.role === 'signer' || r.role === 'notary'; return { name: r.name, email: r.email, role: r.role, order: Number(r.order) || 1, slot: sign ? Number(r.slot) || 0 : 0, accessCode: r.accessCode, phone: r.phone, sms: !!r.sms, idv: sign && !!r.idv, inPerson: sign && !!r.inPerson, hostEmail: r.inPerson ? r.hostEmail : '', delayHours: Number(r.delayHours) || 0, requestAttachments: r.requestAttachments, lang: r.lang }; }) };
+          if (p.recipients.some(function (r) { return r.sms && !r.phone; })) return toast('Enter a mobile number for each person who gets a text-message code.', true);
+          var at = $('#smAt', m).value; if (at) { var dt0 = new Date(at); if (isNaN(dt0) || dt0.getTime() < Date.now() + 4 * 60000) return toast('Choose a time at least 5 minutes from now.', true); p.sendAt = dt0.toISOString(); }
+          if ($('#smAs', m) && $('#smAs', m).value) p.sendAs = $('#smAs', m).value;
+          var pay = payment('sm'); if (pay) p.payment = pay;
+          if ($('#smAct', m) && p.recipients.some(function (r) { return r.role === 'notary'; })) { p.notaryAct = $('#smAct', m).value; if ($('#smNs', m).value) p.notarySessionUrl = $('#smNs', m).value.trim(); }
+          var crm = {}, sf = $('#smSf', m).value.trim(), hi = $('#smHi', m).value.trim();
+          if (sf) { if (!/^[A-Za-z0-9]{15}([A-Za-z0-9]{3})?$/.test(sf)) return toast('A Salesforce record ID has 15 or 18 letters and digits.', true); crm.salesforce = sf; }
+          if (hi) { if (!/^\d{1,20}$/.test(hi)) return toast('A HubSpot record ID is a number.', true); crm.hubspot = { type: $('#smHt', m).value, id: hi }; }
+          if (Object.keys(crm).length) p.crm = crm;
+          act(this, call('envelopes.send', p)).then(function (env) {
+            close();
+            toast(p.sendAt ? 'Scheduled for ' + dt(p.sendAt) : env.demoNote ? 'Sent (demo — no emails)' : 'Sent for signature');
+            var codes = p.recipients.filter(function (r) { return r.accessCode; }), inp = p.recipients.filter(function (r) { return r.inPerson; });
+            if (codes.length || inp.length) modal('<h2>Before they sign</h2>' + (codes.length ? '<p class="small">Give each signer their access code by phone or another channel — not by the same email.</p><ul>' + codes.map(function (r) { return '<li>' + esc(r.name) + ': <b class="mono">' + esc(r.accessCode) + '</b></li>'; }).join('') + '</ul>' : '') + (inp.length ? '<p class="small">In-person signers (' + esc(inp.map(function (r) { return r.name; }).join(', ')) + '): open the Signing tab and choose <b>Start in-person signing</b> next to their name when they’re with you.</p>' : ''));
+            location.hash = '#doc/' + d.id + '/signing';
+          }).catch(function () {});
+        };
+      };
+      var bulk = { csv: '', parsed: null };
+      var drawBulk = function () {
+        body.innerHTML = '<p class="small muted">Send a separate copy to each person on a list — up to 100 at a time. Each copy is filled with that row’s values: template fields like <span class="mono">[[company]]</span> are replaced by the column of the same name. The list needs <b>name</b> and <b>email</b> columns; <b>phone</b> and <b>lang</b> are optional.</p>' +
+          '<div class="field"><label class="f">Paste the list (CSV) or choose a file</label><textarea id="bkCsv" style="min-height:110px;font-family:var(--mono,monospace);font-size:12px" placeholder="name,email,company&#10;Ana Silva,ana@example.com,Acme">' + esc(bulk.csv) + '</textarea><input type="file" id="bkFile" accept=".csv,text/csv" style="margin-top:6px"></div>' +
+          '<div class="row"><button type="button" class="btn sm" id="bkParse">Check the list</button><span class="small muted" id="bkInfo"></span></div><div id="bkPrev" style="margin:8px 0;max-height:200px;overflow:auto"></div>' +
+          '<div class="grid3"><div class="field"><label class="f">Each person signs as signer #</label><input type="number" id="bkSlot" min="1" max="25" value="' + (slots[slots.length - 1] || 1) + '"></div><div class="field" style="grid-column:span 2"><label class="f">Also on every copy (optional)</label><div class="row" style="gap:6px"><input type="text" id="bkFn" placeholder="Name" value="' + (slots.length > 1 ? esc(me.name) : '') + '"><input type="email" id="bkFe" placeholder="Email" value="' + (slots.length > 1 ? esc(me.email) : '') + '"><input type="number" id="bkFs" min="1" max="25" value="' + (slots.length > 1 ? slots[0] : '') + '" placeholder="Signer #" style="width:90px"></div><p class="help">For example you, countersigning each copy after the recipient.</p></div></div>' +
+          '<label class="check small"><input type="checkbox" id="bkSms"' + (c.sms ? '' : ' disabled') + '> Text a code to each person’s phone (when the list has one)</label><label class="check small"><input type="checkbox" id="bkAll" checked> Skip rows that leave a template field empty</label>' +
+          common('bk') + payBlock('bk') +
+          '<div class="row" style="justify-content:flex-end;margin-top:10px"><button type="button" class="btn" id="bkCancel">Cancel</button><button type="button" class="btn primary" id="bkGo" disabled>Send copies</button></div><div id="bkOut"></div>';
+        $('#bkCancel', m).onclick = close;
+        $('#bkFile', m).onchange = function () { var f = this.files[0]; if (!f) return; if (f.size > 1024 * 1024) return toast('Use a list smaller than 1 MB.', true); var rd = new FileReader(); rd.onload = function () { $('#bkCsv', m).value = String(rd.result || ''); $('#bkParse', m).click(); }; rd.readAsText(f); };
+        $('#bkParse', m).onclick = function () {
+          bulk.csv = $('#bkCsv', m).value;
+          act(this, call('envelopes.parseCsv', { csv: bulk.csv })).then(function (r) {
+            bulk.parsed = r; var cols = r.columns || [];
+            var miss = ['name', 'email'].filter(function (k) { return cols.indexOf(k) < 0; });
+            $('#bkInfo', m).textContent = r.rows.length + ' row(s)' + (r.truncated ? ' (only the first 100 are used)' : '') + (miss.length ? ' · missing column: ' + miss.join(', ') : '');
+            $('#bkPrev', m).innerHTML = '<table class="tbl"><thead><tr>' + cols.map(function (k) { return '<th>' + esc(k) + '</th>'; }).join('') + '</tr></thead>' + r.rows.slice(0, 8).map(function (row) { return '<tr>' + cols.map(function (k) { return '<td class="small">' + esc(row[k] || '') + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>' + (r.rows.length > 8 ? '<p class="xs faint">…and ' + (r.rows.length - 8) + ' more</p>' : '');
+            $('#bkGo', m).disabled = !!miss.length || !r.rows.length || blocked;
+          }).catch(function () {});
+        };
+        $('#bkGo', m).onclick = function () {
+          if (!bulk.parsed) return;
+          var fixed = []; if ($('#bkFe', m).value.trim()) fixed.push({ name: $('#bkFn', m).value, email: $('#bkFe', m).value, role: 'signer', slot: Number($('#bkFs', m).value) || 0, order: 2 });
+          var p = { docId: d.id, rows: bulk.parsed.rows.slice(0, 100), recipients: fixed, rowSlot: Number($('#bkSlot', m).value) || 1, sms: $('#bkSms', m).checked, requireAllMerge: $('#bkAll', m).checked, routing: 'sequential', subject: $('#bkSubj', m).value, message: $('#bkMsg', m).value, expiresDays: Number($('#bkExp', m).value), remindDays: Number($('#bkRem', m).value), lang: $('#bkLang', m).value };
+          var pay = payment('bk'); if (pay) p.payment = pay;
+          var btn = this;
+          confirmBox('Send ' + p.rows.length + ' copies?', 'Each person on the list gets their own copy to sign. Each copy counts as one envelope.', 'Send copies').then(function (y) {
+            if (!y) return;
+            act(btn, call('envelopes.bulk', p)).then(function (r) {
+              toast(r.sent.length + ' sent' + (r.errors.length ? ', ' + r.errors.length + ' skipped' : '') + (r.demoNote ? ' (demo — no emails)' : ''));
+              $('#bkOut', m).innerHTML = '<div class="note-card" style="margin-top:10px"><b>' + r.sent.length + ' copies sent.</b>' + (r.errors.length ? '<br><span class="small">Skipped:</span><ul class="small">' + r.errors.map(function (er) { return '<li>Row ' + esc(er.row) + (er.email ? ' (' + esc(er.email) + ')' : '') + ': ' + esc(er.error || er.message || '') + '</li>'; }).join('') + '</ul>' : '') + '<p class="small">Track them under Agreements, or open any copy from Documents (tagged “bulk”).</p></div>';
+              btn.disabled = true;
+            }).catch(function () {});
+          });
+        };
+        if (bulk.csv) $('#bkParse', m).click();
+      };
+      var drawForm = function () {
+        body.innerHTML = '<p class="small muted">A link you can put on your website or send to anyone. Each person who opens it fills in their name and email and signs their own copy. Good for waivers, sign-up forms and standard agreements.</p>' +
+          (forms.length ? '<h3>Links for this document</h3>' + forms.map(function (f) { return '<div class="rc2"><div class="row sp"><b>' + esc(f.name) + '</b>' + st(f.status === 'active' ? 'ok' : 'warn', f.status === 'active' ? 'Active' : 'Paused') + '</div><div class="xs faint">' + f.uses + ' signed' + (f.maxUses ? ' of ' + f.maxUses : '') + (f.expiresAt ? ' · until ' + day(f.expiresAt) : '') + '</div>' + (f.url ? '<div class="row" style="margin-top:6px"><input type="text" readonly value="' + esc(f.url) + '" style="flex:1"><button type="button" class="btn sm" data-cp="' + esc(f.url) + '">Copy</button></div>' : '') + '</div>'; }).join('') + '<p class="help">Manage all signing links under Work → Signing links.</p><h3>New link</h3>' : '') +
+          '<div class="grid2"><div class="field"><label class="f">Name</label><input type="text" id="fmName" value="' + esc(d.title) + '"></div><div class="field"><label class="f">The person signs as signer #</label><input type="number" id="fmSlot" min="1" max="25" value="' + (slots[0] || 1) + '"></div></div>' +
+          (slots.length > 1 ? '<div class="field"><label class="f">Countersigner (for the other signer fields)</label><div class="row" style="gap:6px"><input type="text" id="fmCn" placeholder="Name" value="' + esc(me.name) + '"><input type="email" id="fmCe" placeholder="Email" value="' + esc(me.email) + '"><input type="number" id="fmCs" min="1" max="25" value="' + (slots[1] || 2) + '" style="width:90px" title="Signer #"></div></div>' : '') +
+          '<div class="grid3"><div class="field"><label class="f">Stop after (signatures, 0 = no limit)</label><input type="number" id="fmMax" min="0" value="0"></div><div class="field"><label class="f">Close on</label><input type="date" id="fmExp"></div><div class="field"><label class="f">Language</label><select id="fmLang">' + esLangOpts(((S.session.org.settings || {}).defaultLang) || 'en', langs) + '</select></div></div>' +
+          '<label class="check small"><input type="checkbox" id="fmCode" checked> Confirm each person’s email with a code before they sign</label>' +
+          '<div class="field"><label class="f">Message on the page</label><textarea id="fmMsg" style="min-height:50px" placeholder="Optional"></textarea></div>' +
+          (c.payments ? '<div class="grid3"><div class="field"><label class="f">Collect a payment (optional)</label><input type="number" id="fmPayA" min="0" step="0.01" placeholder="0.00"></div><div class="field"><label class="f">Currency</label><select id="fmPayC">' + esCurOpts(esDefCur()) + '</select></div><div class="field"><label class="f">What it’s for</label><input type="text" id="fmPayD" maxlength="120"></div></div>' : '') +
+          '<div class="row" style="justify-content:flex-end;margin-top:10px"><button type="button" class="btn" id="fmCancel">Cancel</button><button type="button" class="btn primary" id="fmGo"' + (blocked ? ' disabled' : '') + '>Create link</button></div>';
+        $$('[data-cp]', m).forEach(function (b) { b.onclick = function () { copy(b.dataset.cp); }; });
+        $('#fmCancel', m).onclick = close;
+        $('#fmGo', m).onclick = function () {
+          var p = { docId: d.id, name: $('#fmName', m).value, signerSlot: Number($('#fmSlot', m).value) || 1, maxUses: Number($('#fmMax', m).value) || 0, expiresAt: $('#fmExp', m).value ? $('#fmExp', m).value + 'T23:59:00' : '', emailCode: $('#fmCode', m).checked, message: $('#fmMsg', m).value, lang: $('#fmLang', m).value, countersigners: [] };
+          if ($('#fmCe', m) && $('#fmCe', m).value.trim()) p.countersigners.push({ name: $('#fmCn', m).value, email: $('#fmCe', m).value, role: 'signer', slot: Number($('#fmCs', m).value) || 2 });
+          if ($('#fmPayA', m) && Number($('#fmPayA', m).value)) p.payment = { amount: Number($('#fmPayA', m).value), currency: $('#fmPayC', m).value, description: $('#fmPayD', m).value };
+          act(this, call('forms.save', p)).then(function (f) {
+            body.innerHTML = '<div class="note-card"><b>Your signing link is ready.</b><p class="small">Anyone with this link can sign their own copy. Share it on your website or in an email.</p><div class="row"><input type="text" readonly value="' + esc(f.url || '') + '" style="flex:1"><button type="button" class="btn sm primary" id="fmCp">Copy link</button></div><div id="fmQr" style="margin-top:10px"></div></div><div class="row" style="justify-content:flex-end;margin-top:10px"><button type="button" class="btn" id="fmDone">Done</button></div>';
+            $('#fmCp', m).onclick = function () { copy(f.url); };
+            $('#fmDone', m).onclick = close;
+            try { var qr = qrcode(0, 'M'); qr.addData(f.url); qr.make(); $('#fmQr', m).innerHTML = qr.createSvgTag(3, 8) + '<div class="xs faint">QR code for printed forms and front desks</div>'; } catch (e) { /* QR is optional */ }
+          }).catch(function () {});
+        };
+      };
+      var show = function (t) { collect(); tab = t; $$('#smTabs button', m).forEach(function (b) { b.classList.toggle('on', b.dataset.tab === t); }); (t === 'bulk' ? drawBulk : t === 'form' ? drawForm : drawOne)(); };
+      $$('#smTabs button', m).forEach(function (b) { b.onclick = function () { show(b.dataset.tab); }; });
+      show('one');
+    }, true);
+  }).catch(function (e) { toast(e.message, true); });
+}
+
+/* ---------- Signing tab: per-person details, attachments, suggested edits, viewing time ---------- */
+function esSigningExtras(pp, d, e, reload) {
+  esCss();
+  if (!e) return;
+  var ex = document.createElement('div'); ex.style.marginTop = '12px';
+  var recs = e.recipients || [], active = e.status === 'sent' || e.status === 'partially_signed', can = d.canSend, html = '';
+  if (e.status === 'scheduled' || e.sendAt) html += '<div class="note-card">' + (e.status === 'scheduled' ? 'Scheduled to send ' + esc(dt(e.sendAt)) + '. ' : '') + (e.status === 'scheduled' && can ? '<button type="button" class="btn sm primary" id="esNow">Send now</button>' : '') + '</div>';
+  if (e.sentBy) html += '<p class="xs faint">Sent by ' + esc(e.sentBy) + ' on behalf of ' + esc(e.senderEmail || e.sender || 'the sender') + '.</p>';
+  if (e.payment) html += '<div class="note-card"><b>Payment:</b> ' + esc(e.payment.amount != null ? FieldCore.fmtMoney(e.payment.amount, e.payment.currency) : 'quote total') + (e.payment.description ? ' · ' + esc(e.payment.description) : '') + ' · ' + esc(e.payment.status || (recs.some(function (r) { return r.paid; }) ? 'paid' : 'not paid yet')) + '</div>';
+  if (e.quote) html += '<p class="small">Quote total: <b>' + esc(FieldCore.fmtMoney(e.quote.total, e.quote.currency)) + '</b>' + (e.quote.final ? ' (with the signer’s choices)' : '') + '</p>';
+  if (e.notarization) html += '<p class="small">Notarization: ' + esc(e.notarization.act || '') + '</p>';
+  html += '<h3>People</h3>' + recs.map(function (r) {
+    var bits = [];
+    if (r.phone) bits.push('📱 ' + esc(r.phone) + (r.sms ? (r.smsVerifiedAt ? ' · code confirmed' : ' · text code') : ''));
+    if (r.idv && r.idv.required) bits.push('ID check: ' + esc(r.idv.status || 'pending'));
+    if (r.inPerson) bits.push('in person' + (r.host ? ' with ' + esc(r.host) : ''));
+    if (r.delayHours) bits.push('waits ' + r.delayHours + ' h' + (r.inviteAt && !r.invitedAt ? ' · invites ' + esc(dt(r.inviteAt)) : ''));
+    if (r.lang && r.lang !== 'en') bits.push('language: ' + esc(r.lang));
+    if (r.paid) bits.push('paid');
+    if (r.views && r.views.seconds) bits.push('viewed ' + esTime(r.views.seconds) + (r.views.depth ? ' · read ' + Math.round(r.views.depth * 100) + '%' : ''));
+    var att = (r.attachments || []).map(function (a) { return '<button type="button" class="btn sm ghost" data-att="' + esc(r.id) + '|' + esc(a.id) + '">📎 ' + esc(a.name) + '</button>'; }).join('');
+    var prop = r.proposal ? '<div class="small" style="margin-top:4px">Suggested edits ' + st(r.proposal.status === 'pending' ? 'warn' : r.proposal.status === 'accepted' ? 'ok' : 'denied', r.proposal.status) + ' <button type="button" class="btn sm" data-prop="' + esc(r.id) + '">Review</button></div>' : '';
+    var inP = r.inPerson && active && can && r.status !== 'signed' && r.status !== 'declined' ? '<button type="button" class="btn sm" data-inp="' + esc(r.id) + '">Start in-person signing</button>' : '';
+    return '<div class="rc2"><div class="row sp"><b class="small">' + esc(r.name) + '</b><span class="xs faint">' + esc(r.role) + '</span></div>' + (bits.length ? '<div class="xs faint">' + bits.join(' · ') + '</div>' : '') + (att ? '<div style="margin-top:4px">' + att + '</div>' : '') + prop + (inP ? '<div style="margin-top:4px">' + inP + '</div>' : '') + '</div>';
+  }).join('');
+  html += '<div class="row"><button type="button" class="btn sm" id="esAn">Viewing time by page</button>' + (e.batchId ? '<a class="btn sm ghost" href="#agreements">Bulk batch ' + esc(String(e.batchId).slice(-6)) + '</a>' : '') + '</div>';
+  ex.innerHTML = html; pp.appendChild(ex);
+  if ($('#esNow', ex)) $('#esNow', ex).onclick = function () { act(this, call('envelopes.sendNow', { id: e.id }), 'Sent').then(reload).catch(function () {}); };
+  $$('[data-att]', ex).forEach(function (b) { b.onclick = function () { var k = b.dataset.att.split('|'); act(b, call('envelopes.attachment', { id: e.id, recipientId: k[0], attachmentId: k[1] })).then(function (x) { downloadB64(x.name, x.mime, x.base64); }).catch(function () {}); }; });
+  $$('[data-inp]', ex).forEach(function (b) { b.onclick = function () { var w = window.open('', '_blank'); call('envelopes.link', { id: e.id, recipientId: b.dataset.inp }).then(function (x) { var u = signUrl(x.token); if (w) w.location = u; else window.open(u, '_blank'); if (x.waiting) toast('Earlier signers must finish first.'); }).catch(function (er) { if (w) w.close(); toast(er.message, true); }); }; });
+  $$('[data-prop]', ex).forEach(function (b) { b.onclick = function () {
+    act(b, call('envelopes.proposal', { id: e.id, recipientId: b.dataset.prop })).then(function (x) {
+      var df = diffHtml(x.before, x.after);
+      modal('<h2>Suggested edits</h2><p class="xs faint">' + esc(x.by) + ' · ' + esc(dt(x.at)) + ' · ' + df.changes + ' changed paragraph(s)</p>' + (x.note ? '<div class="note-card">“' + esc(x.note) + '”</div>' : '') + '<div class="paper diff" style="min-height:0;padding:24px;max-height:55vh;overflow:auto;box-shadow:none;border:1px solid var(--line)">' + df.html + '</div>' +
+        (x.status === 'pending' && can ? '<div class="field" style="margin-top:10px"><label class="f">Reply (optional)</label><input type="text" id="pdNote"></div><div class="row" style="justify-content:flex-end"><button class="btn danger" id="pdNo">Decline</button><button class="btn primary" id="pdYes">Accept as a new version</button></div><p class="help">Accepting creates a new version. Locked sections must be unchanged. The envelope then needs to be sent again with the new version.</p>' : '<p class="small">Status: ' + esc(x.status) + '</p>'), function (m, close) {
+        var go = function (yes) { return function () { act(this, call('envelopes.decideProposal', { id: e.id, recipientId: b.dataset.prop, accept: yes, note: $('#pdNote', m).value }), yes ? 'Accepted — saved as a new version' : 'Declined').then(function () { close(); reload(); }).catch(function () {}); }; };
+        if ($('#pdYes', m)) { $('#pdYes', m).onclick = go(true); $('#pdNo', m).onclick = go(false); }
+      }, true);
+    }).catch(function () {});
+  }; });
+  $('#esAn', ex).onclick = function () {
+    act(this, call('envelopes.analytics', { id: e.id })).then(function (a) {
+      var rows = a.recipients.filter(function (r) { return r.sessions || r.seconds; });
+      modal('<h2>Viewing time</h2><p class="small muted">How long each person spent on the document and on each page. Counted while the page is visible on their screen.</p>' + (rows.length ? rows.map(function (r) {
+        var pages = r.pages || {}, mx = Object.keys(pages).reduce(function (s, k) { return Math.max(s, pages[k]); }, 1);
+        return '<div class="rc2"><div class="row sp"><b>' + esc(r.name) + '</b><span class="small">' + esTime(r.seconds) + ' · ' + r.sessions + ' visit(s)' + (r.depth ? ' · read ' + Math.round(r.depth * 100) + '%' : '') + '</span></div><div class="xs faint">' + esc(r.email) + ' · first ' + esc(dt(r.firstAt)) + ' · last ' + esc(dt(r.lastAt)) + '</div>' +
+          (Object.keys(pages).length ? '<table class="tbl" style="margin-top:6px">' + Object.keys(pages).sort(function (x, y) { return Number(x) - Number(y); }).map(function (k) { return '<tr><td class="small nowrap">' + (a.pdf ? 'Page ' : 'Part ') + esc(k) + '</td><td style="width:70%"><div class="esbar"><i style="width:' + Math.round(pages[k] / mx * 100) + '%"></i></div></td><td class="small nowrap">' + esTime(pages[k]) + '</td></tr>'; }).join('') + '</table>' : '') + '</div>';
+      }).join('') : '<div class="empty small">Nobody has opened it yet.</div>'), null, true);
+    }).catch(function () {});
+  };
+}
+function esTime(s) { s = Math.round(Number(s) || 0); return s < 60 ? s + ' s' : s < 3600 ? Math.floor(s / 60) + ' min ' + (s % 60 ? s % 60 + ' s' : '') : Math.floor(s / 3600) + ' h ' + Math.round(s % 3600 / 60) + ' min'; }
+
+/* ---------- Work → Signing links ---------- */
+function vForms(v) {
+  title('Signing links'); esCss();
+  call('forms.list').then(function (list) {
+    v.innerHTML = banner() + '<p class="muted">Links anyone can use to sign their own copy of a document — for your website, a front desk or a QR code. Create one from a document: <b>Send for signature → Signing link</b>.</p>' +
+      (list.length ? '<table class="tbl"><thead><tr><th>Link</th><th>Document</th><th>Signed</th><th>Status</th><th></th></tr></thead>' + list.map(function (f) { return '<tr><td><b>' + esc(f.name) + '</b>' + (f.expiresAt ? '<div class="xs faint">until ' + esc(day(f.expiresAt)) + '</div>' : '') + '</td><td><a href="#doc/' + esc(f.docId) + '">' + esc(f.docTitle || '') + '</a></td><td>' + f.uses + (f.maxUses ? ' / ' + f.maxUses : '') + '</td><td>' + st(f.status === 'active' ? 'ok' : f.status === 'paused' ? 'warn' : 'denied', f.status === 'active' ? 'Active' : f.status === 'paused' ? 'Paused' : 'Closed') + '</td><td class="nowrap"><span class="dropdown"><button class="btn sm" data-fm="' + esc(f.id) + '">⋯</button></span></td></tr>'; }).join('') + '</table>' : '<div class="empty"><b>No signing links yet</b>Open a document and choose Send for signature → Signing link.</div>');
+    wireBanner();
+    $$('[data-fm]', v).forEach(function (b) { b.onclick = function () {
+      var f = list.filter(function (x) { return x.id === b.dataset.fm; })[0], again = function () { vForms(v); };
+      dropdown(b, [
+        ['Copy link', function () { copy(f.url); }, !f.url],
+        [f.status === 'active' ? 'Pause' : 'Turn back on', function () { call('forms.save', { id: f.id, docId: f.docId, name: f.name, signerSlot: f.signerSlot, countersigners: f.countersigners, emailCode: f.emailCode, maxUses: f.maxUses, expiresAt: f.expiresAt, message: f.message, lang: f.lang, payment: f.payment, status: f.status === 'active' ? 'paused' : 'active' }).then(function () { toast('Saved'); again(); }).catch(function (e) { toast(e.message, true); }); }, f.status === 'closed'],
+        ['New link (old one stops working)', function () { confirmBox('Replace the link?', 'Anyone using the old link will no longer be able to sign.', 'Replace').then(function (y) { if (y) call('forms.rotate', { id: f.id }).then(function (x) { if (x.url) copy(x.url); toast('New link copied'); again(); }).catch(function (e) { toast(e.message, true); }); }); }, f.status === 'closed'],
+        ['Signed copies', function () { location.hash = '#documents'; toast('Signed copies are listed under Documents with the link’s name.'); }],
+        '-',
+        ['Close permanently', function () { confirmBox('Close this link?', 'It stops working for good. Copies already signed are kept.', 'Close link', true).then(function (y) { if (y) call('forms.remove', { id: f.id }).then(function () { toast('Closed'); again(); }).catch(function (e) { toast(e.message, true); }); }); }, f.status === 'closed']
+      ]);
+    }; });
+  }).catch(fail(v));
+}
+
+/* ---------- Work → Deal rooms ---------- */
+function vRooms(v, id) {
+  title('Deal rooms'); esCss();
+  if (id) return vRoom(v, id);
+  call('rooms.list').then(function (list) {
+    v.innerHTML = banner() + '<div class="row sp"><p class="muted" style="margin:0">A private space to negotiate with the other side: share documents, talk, and let them suggest edits you accept or decline.</p>' + (perm('docs.send') ? '<button class="btn primary" id="rmNew">＋ New deal room</button>' : '') + '</div>' +
+      (list.length ? '<table class="tbl" style="margin-top:12px"><thead><tr><th>Room</th><th>Documents</th><th>People</th><th>Updated</th><th></th></tr></thead>' + list.map(function (r) { return '<tr><td><a href="#rooms/' + esc(r.id) + '"><b>' + esc(r.name) + '</b></a></td><td>' + (r.documents || []).length + '</td><td>' + (r.participants || []).filter(function (p) { return !p.removed; }).length + '</td><td class="small">' + when(r.updatedAt) + '</td><td>' + st(r.status === 'open' ? 'ok' : 'archived', r.status === 'open' ? 'Open' : 'Closed') + ((r.proposals || []).some(function (x) { return x.status === 'pending'; }) ? ' ' + st('warn', 'Edits to review') : '') + '</td></tr>'; }).join('') + '</table>' : '<div class="empty" style="margin-top:12px"><b>No deal rooms yet</b>Create one and add the documents you’re negotiating.</div>');
+    wireBanner();
+    if ($('#rmNew', v)) $('#rmNew', v).onclick = function () { esRoomModal(null, function (r) { location.hash = '#rooms/' + r.id; }); };
+  }).catch(fail(v));
+}
+function esRoomModal(room, done) {
+  call('docs.list', {}).then(function (r) {
+    var docs = (r.documents || []).filter(function (d) { return ['draft', 'changes_requested', 'approved', 'in_review'].indexOf(d.status) >= 0 || (room && (room.documents || []).some(function (x) { return x.id === d.id; })); }).slice(0, 200), have = room ? (room.documents || []).map(function (x) { return x.id; }) : [];
+    modal('<h2>' + (room ? 'Edit deal room' : 'New deal room') + '</h2><form id="rmf"><div class="field"><label class="f">Name</label><input type="text" name="name" required value="' + esc(room ? room.name : '') + '" placeholder="e.g. Acme master services agreement"></div><div class="field"><label class="f">Documents in the room</label><div style="max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px">' + (docs.length ? docs.map(function (d) { return '<label class="check small"><input type="checkbox" name="doc" value="' + esc(d.id) + '"' + (have.indexOf(d.id) >= 0 ? ' checked' : '') + '> ' + esc(d.title) + ' <span class="xs faint">' + esc(d.statusLabel || d.status) + '</span></label>'; }).join('') : '<div class="small muted">No drafts to add yet.</div>') + '</div><p class="help">Only drafts can be edited in a room. Signed and sent documents stay read-only.</p></div><div class="row" style="justify-content:flex-end"><button type="button" class="btn" id="rmc">Cancel</button><button class="btn primary">' + (room ? 'Save' : 'Create room') + '</button></div></form>', function (m, close) {
+      $('#rmc', m).onclick = close;
+      $('#rmf', m).onsubmit = function (ev) { ev.preventDefault(); var ids = $$('[name=doc]', m).filter(function (x) { return x.checked; }).map(function (x) { return x.value; }); act($('button.primary', m), call('rooms.save', { id: room ? room.id : undefined, name: $('[name=name]', m).value, docIds: ids, status: room ? room.status : 'open' }), 'Saved').then(function (x) { close(); done(x); }).catch(function () {}); };
+    }, true);
+  }).catch(function (e) { toast(e.message, true); });
+}
+function vRoom(v, id) {
+  call('rooms.get', { id: id }).then(function (r) {
+    title(r.name);
+    var can = perm('docs.send'), open = r.status === 'open', pend = (r.proposals || []).filter(function (x) { return x.status === 'pending'; });
+    var docT = {}; (r.documents || []).forEach(function (d) { docT[d.id] = d.title; });
+    v.innerHTML = banner() + '<div class="row sp"><a href="#rooms" class="small">← Deal rooms</a><span>' + st(open ? 'ok' : 'archived', open ? 'Open' : 'Closed') + (can ? ' <button class="btn sm" id="rmEdit">Edit</button> <button class="btn sm' + (open ? ' danger' : '') + '" id="rmClose">' + (open ? 'Close room' : 'Reopen') + '</button>' : '') + '</span></div>' +
+      '<div class="grid2" style="margin-top:12px;align-items:start"><div>' +
+      '<div class="card"><h2>Documents</h2>' + ((r.documents || []).length ? (r.documents || []).map(function (d) { return '<div class="row sp" style="padding:6px 0;border-bottom:1px solid var(--line)"><a href="#doc/' + esc(d.id) + '">' + esc(d.title) + '</a><span class="small">' + st(d.status, d.statusLabel) + ' <span class="xs faint">v' + esc(d.version) + '</span></span></div>'; }).join('') : '<div class="empty small">No documents yet.</div>') + '</div>' +
+      '<div class="card"><h2>Suggested edits' + (pend.length ? ' <span class="n r">' + pend.length + '</span>' : '') + '</h2>' + ((r.proposals || []).length ? r.proposals.slice().reverse().map(function (x) { return '<div class="rc2"><div class="row sp"><span class="small"><b>' + esc(x.by) + '</b> on ' + esc(docT[x.docId] || 'a document') + '</span>' + st(x.status === 'pending' ? 'warn' : x.status === 'accepted' ? 'ok' : 'denied', x.status) + '</div><div class="xs faint">' + esc(dt(x.at)) + (x.decidedBy ? ' · ' + esc(x.decidedBy) : '') + '</div>' + (x.note ? '<div class="small">“' + esc(x.note) + '”</div>' : '') + '<button type="button" class="btn sm" data-px="' + esc(x.id) + '" style="margin-top:4px">' + (x.status === 'pending' && can ? 'Review' : 'View') + '</button></div>'; }).join('') : '<div class="empty small">The other side can suggest edits from their link. They appear here for you to accept or decline.</div>') + '</div>' +
+      '</div><div>' +
+      '<div class="card"><div class="row sp"><h2 style="margin:0">People outside your organization</h2>' + (can && open ? '<button class="btn sm" id="rmInv">＋ Invite</button>' : '') + '</div>' + ((r.participants || []).filter(function (p) { return !p.removed; }).length ? r.participants.filter(function (p) { return !p.removed; }).map(function (p) { return '<div class="row sp" style="padding:6px 0;border-bottom:1px solid var(--line)"><span class="small"><b>' + esc(p.name) + '</b>' + (p.company ? ' · ' + esc(p.company) : '') + '<br><span class="xs faint">' + esc(p.email) + (p.lastSeen ? ' · last seen ' + when(p.lastSeen) : ' · not opened yet') + (p.canSuggest ? ' · can suggest edits' : ' · view and chat only') + '</span></span>' + (can ? '<button class="btn sm ghost" data-rp="' + esc(p.id) + '">Remove</button>' : '') + '</div>'; }).join('') : '<div class="empty small">Invite the other side. Each person gets a private link by email.</div>') + '</div>' +
+      '<div class="card"><h2>Conversation</h2><div class="chat" id="rmChat">' + ((r.messages || []).length ? r.messages.map(function (x) { return '<div class="m ' + esc(x.side || '') + '"><b class="small">' + esc(x.by) + '</b> <span class="xs faint">' + esc(when(x.at)) + '</span><div class="small" style="white-space:pre-wrap">' + esc(x.text) + '</div></div>'; }).join('') : '<div class="small muted">No messages yet.</div>') + '</div>' + (open && can ? '<div class="row" style="margin-top:8px"><textarea id="rmMsg" style="min-height:44px;flex:1" placeholder="Write to everyone in the room"></textarea><button class="btn primary" id="rmSend">Send</button></div>' : '') + '</div>' +
+      '</div></div>';
+    wireBanner();
+    var ch = $('#rmChat', v); if (ch) ch.scrollTop = ch.scrollHeight;
+    var again = function () { vRoom(v, id); };
+    if ($('#rmEdit', v)) $('#rmEdit', v).onclick = function () { esRoomModal(r, again); };
+    if ($('#rmClose', v)) $('#rmClose', v).onclick = function () { var b = this; (open ? confirmBox('Close this deal room?', 'Outside participants can no longer open it. Nothing is deleted.', 'Close room', true) : Promise.resolve(true)).then(function (y) { if (y) act(b, call('rooms.save', { id: r.id, name: r.name, docIds: (r.documents || []).map(function (d) { return d.id; }), status: open ? 'closed' : 'open' }), open ? 'Room closed' : 'Room reopened').then(again).catch(function () {}); }); };
+    if ($('#rmSend', v)) $('#rmSend', v).onclick = function () { var t = $('#rmMsg', v).value.trim(); if (!t) return; act(this, call('rooms.post', { id: r.id, text: t })).then(again).catch(function () {}); };
+    if ($('#rmInv', v)) $('#rmInv', v).onclick = function () {
+      modal('<h2>Invite to ' + esc(r.name) + '</h2><form id="rif"><div class="grid2"><div class="field"><label class="f">Name</label><input type="text" name="name" required></div><div class="field"><label class="f">Email</label><input type="email" name="email" required></div></div><div class="field"><label class="f">Company</label><input type="text" name="company"></div><label class="check small"><input type="checkbox" name="canSuggest" checked> Can suggest edits to drafts</label><div class="field"><label class="f">Message (optional)</label><textarea name="message" style="min-height:50px"></textarea></div><div class="row" style="justify-content:flex-end"><button type="button" class="btn" id="ric">Cancel</button><button class="btn primary">Send invitation</button></div></form>', function (m, close) {
+        $('#ric', m).onclick = close;
+        $('#rif', m).onsubmit = function (ev) { ev.preventDefault(); var p = formData(this); p.id = r.id; act($('button.primary', m), call('rooms.invite', p)).then(function (x) { close(); modal('<h2>Invitation sent</h2><p class="small">' + esc(p.name) + ' gets a private link by email' + (S.session.org.demo ? ' (demo — no email is sent)' : '') + '. You can also share it yourself:</p><div class="row"><input type="text" readonly value="' + esc(x.url) + '" style="flex:1"><button class="btn sm" id="ricp">Copy</button></div>', function (m2) { $('#ricp', m2).onclick = function () { copy(x.url); }; }); again(); }).catch(function () {}); };
+      });
+    };
+    $$('[data-rp]', v).forEach(function (b) { b.onclick = function () { confirmBox('Remove this person?', 'Their link stops working. Their messages stay in the room.', 'Remove', true).then(function (y) { if (y) act(b, call('rooms.removeParticipant', { id: r.id, participantId: b.dataset.rp }), 'Removed').then(again).catch(function () {}); }); }; });
+    $$('[data-px]', v).forEach(function (b) { b.onclick = function () {
+      act(b, call('rooms.proposal', { id: r.id, proposalId: b.dataset.px })).then(function (x) {
+        var df = diffHtml(x.before, x.after);
+        modal('<h2>Suggested edits</h2><p class="xs faint">' + esc(x.by) + ' · ' + esc(dt(x.at)) + ' · ' + df.changes + ' changed paragraph(s) · <ins style="background:#dff6ea;text-decoration:none">added</ins> <del style="background:#fde4ea">removed</del></p>' + (x.note ? '<div class="note-card">“' + esc(x.note) + '”</div>' : '') + '<div class="paper diff" style="min-height:0;padding:24px;max-height:55vh;overflow:auto;box-shadow:none;border:1px solid var(--line)">' + df.html + '</div>' +
+          (x.status === 'pending' && can ? '<div class="field" style="margin-top:10px"><label class="f">Reply (shown to them)</label><input type="text" id="pxNote"></div><div class="row" style="justify-content:flex-end"><button class="btn danger" id="pxNo">Decline</button><button class="btn primary" id="pxYes">Accept as a new version</button></div>' : '<p class="small">Status: ' + esc(x.status) + (x.reply ? ' · “' + esc(x.reply) + '”' : '') + '</p>'), function (m, close) {
+          var go = function (yes) { return function () { act(this, call('rooms.decide', { id: r.id, proposalId: b.dataset.px, accept: yes, note: $('#pxNote', m).value }), yes ? 'Accepted — saved as a new version' : 'Declined').then(function () { close(); again(); }).catch(function () {}); }; };
+          if ($('#pxYes', m)) { $('#pxYes', m).onclick = go(true); $('#pxNo', m).onclick = go(false); }
+        }, true);
+      }).catch(function () {});
+    }; });
+  }).catch(fail(v));
+}
+
+/* ---------- Library → Product catalog ---------- */
+function vProducts(v) {
+  title('Product catalog'); esCss();
+  call('products.list', {}).then(function (list) {
+    var can = perm('templates');
+    v.innerHTML = banner() + '<div class="row sp"><p class="muted" style="margin:0">Products and services you add to pricing tables. Changing a price here doesn’t change quotes already sent.</p>' + (can ? '<button class="btn primary" id="pdNew">＋ Product</button>' : '') + '</div>' +
+      (list.length ? '<table class="tbl" style="margin-top:12px"><thead><tr><th>Product</th><th>Price</th><th>Tax</th><th></th></tr></thead>' + list.map(function (p) { return '<tr' + (p.active ? '' : ' style="opacity:.55"') + '><td><b>' + esc(p.name) + '</b>' + (p.sku ? ' <span class="xs faint mono">' + esc(p.sku) + '</span>' : '') + (p.description ? '<div class="xs faint">' + esc(p.description) + '</div>' : '') + '</td><td class="nowrap">' + esc(FieldCore.fmtMoney(p.price, p.currency)) + (p.unit ? ' / ' + esc(p.unit) : '') + (p.recurring ? ' · per ' + esc(p.recurring) : '') + '</td><td>' + (p.taxRate ? esc(p.taxRate) + '%' : '—') + '</td><td class="nowrap">' + (can ? '<button class="btn sm" data-pe="' + esc(p.id) + '">Edit</button>' : '') + (p.active ? '' : ' ' + st('archived', 'Hidden')) + '</td></tr>'; }).join('') + '</table>' : '<div class="empty" style="margin-top:12px"><b>No products yet</b>Add the things you sell so they can be picked when building a quote.</div>');
+    wireBanner();
+    var edit = function (p) {
+      p = p || { currency: esDefCur(), active: true };
+      modal('<h2>' + (p.id ? 'Edit product' : 'New product') + '</h2><form id="pf"><div class="grid2"><div class="field"><label class="f">Name</label><input type="text" name="name" required value="' + esc(p.name || '') + '"></div><div class="field"><label class="f">SKU / code</label><input type="text" name="sku" value="' + esc(p.sku || '') + '"></div></div><div class="field"><label class="f">Description</label><textarea name="description" style="min-height:50px">' + esc(p.description || '') + '</textarea></div><div class="grid4"><div class="field"><label class="f">Price</label><input type="number" name="price" step="0.01" value="' + esc(p.price == null ? '' : p.price) + '"></div><div class="field"><label class="f">Currency</label><select name="currency">' + esCurOpts(p.currency) + '</select></div><div class="field"><label class="f">Unit</label><input type="text" name="unit" value="' + esc(p.unit || '') + '" placeholder="seat, hour…"></div><div class="field"><label class="f">Tax %</label><input type="number" name="taxRate" step="any" min="0" max="100" value="' + esc(p.taxRate == null ? '' : p.taxRate) + '"></div></div><div class="grid2"><div class="field"><label class="f">Billing</label><select name="recurring">' + esOpts([['', 'One-time'], ['month', 'Monthly'], ['year', 'Yearly']], p.recurring || '') + '</select></div><label class="check small" style="margin-top:24px"><input type="checkbox" name="active"' + (p.active !== false ? ' checked' : '') + '> Available in quotes</label></div><div class="row sp">' + (p.id ? '<button type="button" class="btn danger" id="pdDel">Delete</button>' : '<span></span>') + '<span><button type="button" class="btn" id="pdc">Cancel</button> <button class="btn primary">Save</button></span></div></form>', function (m, close) {
+        $('#pdc', m).onclick = close;
+        $('#pf', m).onsubmit = function (ev) { ev.preventDefault(); var x = formData(this); x.id = p.id; x.price = Number(x.price) || 0; x.taxRate = x.taxRate === '' ? null : Number(x.taxRate); act($('button.primary', m), call('products.save', x), 'Saved').then(function () { close(); vProducts(v); }).catch(function () {}); };
+        if ($('#pdDel', m)) $('#pdDel', m).onclick = function () { var b = this; confirmBox('Delete ' + p.name + '?', 'Quotes that already use it keep their lines.', 'Delete', true).then(function (y) { if (y) act(b, call('products.remove', { id: p.id }), 'Deleted').then(function () { close(); vProducts(v); }).catch(function () {}); }); };
+      }, true);
+    };
+    if ($('#pdNew', v)) $('#pdNew', v).onclick = function () { edit(null); };
+    $$('[data-pe]', v).forEach(function (b) { b.onclick = function () { edit(list.filter(function (x) { return x.id === b.dataset.pe; })[0]); }; });
+  }).catch(fail(v));
+}
+
+/* ---------- Organization → Notaries ---------- */
+function vNotaries(v) {
+  title('Notaries'); esCss();
+  call('notary.list').then(function (r) {
+    var can = perm('config');
+    v.innerHTML = banner() + '<p class="muted">Commissioned notaries in your organization. Add one as a recipient with the role “Notary public”: they sign last, record how they identified the signer, and complete the notarial certificate, which is added to the executed PDF and the journal.</p>' +
+      '<div class="note-card small">Remote online notarization rules differ by state. Check that each notary is authorized for remote notarization where they are commissioned, and use the video session link field when sending. Paper-journal and recording requirements remain the notary’s responsibility.</div>' +
+      '<div class="row sp" style="margin-top:12px"><h2 style="margin:0">Notaries</h2><span>' + (can ? '<button class="btn primary" id="ntNew">＋ Notary</button> ' : '') + '<button class="btn" id="ntJ">Journal</button></span></div>' +
+      (r.notaries.length ? '<table class="tbl" style="margin-top:8px"><thead><tr><th>Notary</th><th>Commission</th><th>Expires</th><th></th></tr></thead>' + r.notaries.map(function (n) { return '<tr><td><b>' + esc(n.name) + '</b><div class="xs faint">' + esc(n.email) + '</div></td><td class="small">' + esc(n.commission || '') + ' · ' + esc(n.state || '') + '</td><td class="small">' + esc(day(n.expires)) + '</td><td>' + st(n.status === 'active' ? 'ok' : 'archived', n.status === 'active' ? 'Active' : 'Inactive') + (can ? ' <button class="btn sm" data-ne="' + esc(n.id) + '">Edit</button>' : '') + '</td></tr>'; }).join('') + '</table>' : '<div class="empty" style="margin-top:8px"><b>No notaries yet</b>Add a notary with their commission number, state, expiry and seal.</div>');
+    wireBanner();
+    var edit = function (n) {
+      n = n || { status: 'active' }; var seal = n.seal || '';
+      modal('<h2>' + (n.id ? 'Edit notary' : 'Add notary') + '</h2><form id="nf"><div class="grid2"><div class="field"><label class="f">Full name (as commissioned)</label><input type="text" name="name" required value="' + esc(n.name || '') + '"></div><div class="field"><label class="f">Email (their IntelliDocs or signing email)</label><input type="email" name="email" required value="' + esc(n.email || '') + '"></div></div><div class="grid3"><div class="field"><label class="f">Commission number</label><input type="text" name="commission" required value="' + esc(n.commission || '') + '"></div><div class="field"><label class="f">State / jurisdiction</label><input type="text" name="state" required value="' + esc(n.state || '') + '"></div><div class="field"><label class="f">Commission expires</label><input type="date" name="expires" required value="' + esc(n.expires || '') + '"></div></div><div class="field"><label class="f">Seal or stamp image (PNG)</label><input type="file" id="nSeal" accept="image/png"><div id="nSealP" style="margin-top:6px">' + (seal ? '<img src="' + esc(seal) + '" alt="Seal" style="max-height:80px">' : '') + '</div></div><label class="check small"><input type="checkbox" name="active"' + (n.status !== 'inactive' ? ' checked' : '') + '> Active</label><div class="row" style="justify-content:flex-end"><button type="button" class="btn" id="nc">Cancel</button><button class="btn primary">Save</button></div></form>', function (m, close) {
+        $('#nc', m).onclick = close;
+        $('#nSeal', m).onchange = function () { var f = this.files[0]; if (!f) return; if (f.size > 140 * 1024) return toast('Use a seal image under 140 KB.', true); var rd = new FileReader(); rd.onload = function () { seal = String(rd.result); $('#nSealP', m).innerHTML = '<img src="' + esc(seal) + '" alt="Seal" style="max-height:80px">'; }; rd.readAsDataURL(f); };
+        $('#nf', m).onsubmit = function (ev) { ev.preventDefault(); var x = formData(this); x.id = n.id; x.seal = seal; x.status = x.active ? 'active' : 'inactive'; delete x.active; act($('button.primary', m), call('notary.save', x), 'Saved').then(function () { close(); vNotaries(v); }).catch(function () {}); };
+      }, true);
+    };
+    if ($('#ntNew', v)) $('#ntNew', v).onclick = function () { edit(null); };
+    $$('[data-ne]', v).forEach(function (b) { b.onclick = function () { edit(r.notaries.filter(function (x) { return x.id === b.dataset.ne; })[0]); }; });
+    $('#ntJ', v).onclick = function () {
+      act(this, call('notary.journal', {})).then(function (rows) {
+        rows = rows || [];
+        modal('<h2>Notary journal</h2><p class="small muted">Every notarial act completed in IntelliDocs.</p>' + (rows.length ? '<div style="max-height:55vh;overflow:auto"><table class="tbl"><thead><tr><th>When</th><th>Signer</th><th>Act</th><th>Notary</th></tr></thead>' + rows.map(function (x) { return '<tr><td class="small nowrap">' + esc(dt(x.at)) + '</td><td class="small">' + esc(x.signer) + '<div class="xs faint">' + esc(x.email) + '</div></td><td class="small">' + esc(x.act) + '<div class="xs faint">' + esc(x.identification) + (x.detail ? ' · ' + esc(x.detail) : '') + '</div></td><td class="small">' + esc(x.notary) + '<div class="xs faint">' + esc(x.document) + '</div></td></tr>'; }).join('') + '</table></div><div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn" id="njCsv">Download CSV</button></div>' : '<div class="empty small">No notarial acts yet.</div>'), function (m) {
+          if ($('#njCsv', m)) $('#njCsv', m).onclick = function () { act(this, call('notary.journal', { csv: true })).then(function (x) { downloadB64(x.name, x.mime, x.base64); }).catch(function () {}); };
+        }, true);
+      }).catch(function () {});
+    };
+  }).catch(fail(v));
+}
+
+/* ---------- Organization → Connected apps ---------- */
+var ES_INT_HELP = {
+  salesforce: 'Link envelopes to a Salesforce record. When a document is signed, its status and executed PDF are added to the record.',
+  hubspot: 'Link envelopes to a HubSpot deal, contact or company. Signing updates are logged as notes with the executed PDF.',
+  gdrive: 'Save every executed PDF and certificate to a Google Drive folder you choose.',
+  microsoft: 'Save every executed PDF to OneDrive or a SharePoint document library.',
+  zapier: 'Start Zaps when documents are sent, viewed, signed, declined or completed, and create documents from other apps.'
+};
+function vIntegrations(v) {
+  title('Connected apps'); esCss();
+  if (!perm('config')) { v.innerHTML = '<div class="empty">Administrator permission required.</div>'; return; }
+  call('integrations.status').then(function (r) {
+    var demo = S.session.org.demo;
+    var card = function (x) {
+      var body = '<p class="small muted">' + esc(ES_INT_HELP[x.id] || '') + '</p>';
+      if (!x.available && x.oauth) body += '<p class="help">Not available on this installation yet.</p>';
+      if (x.connected) {
+        body += '<dl class="kv"><dt>Account</dt><dd>' + esc(x.account || '—') + '</dd><dt>Connected</dt><dd>' + esc(when(x.connectedAt)) + (x.connectedBy ? ' by ' + esc(x.connectedBy) : '') + '</dd></dl>';
+        if (x.id === 'gdrive' || x.id === 'microsoft') body += '<label class="check small"><input type="checkbox" data-fs="' + x.id + '"' + (x.fileSigned ? ' checked' : '') + '> Save each executed PDF here</label>' + (x.id === 'gdrive' ? '<div class="field"><label class="f">Folder ID or link</label><input type="text" data-fid="' + x.id + '" value="' + esc(x.folderId || '') + '" placeholder="Folder link from Google Drive"></div>' : '<div class="grid2"><div class="field"><label class="f">Folder</label><input type="text" data-fol="' + x.id + '" value="' + esc(x.folder || 'IntelliDocs') + '"></div><div class="field"><label class="f">SharePoint drive ID (optional)</label><input type="text" data-drv="' + x.id + '" value="' + esc(x.driveId || '') + '"></div></div>') + '<button class="btn sm" data-save="' + x.id + '">Save</button> ';
+        if (x.id === 'salesforce' || x.id === 'hubspot') body += '<p class="help">Add a record ID in “Link to a CRM record” when sending.</p>';
+        if (x.lastError) body += '<p class="small" style="color:var(--red)">Last problem ' + esc(when(x.lastErrorAt)) + ': ' + esc(x.lastError) + '</p>';
+        body += '<button class="btn sm danger" data-dis="' + x.id + '">Disconnect</button>';
+      } else if (x.id === 'hubspot') {
+        body += (x.oauth && x.available ? '<button class="btn sm primary" data-con="hubspot"' + (demo ? ' disabled' : '') + '>Connect</button><p class="help">Or use a private-app token:</p>' : '<p class="help">Create a private app in HubSpot (Settings → Integrations → Private apps) with the crm.objects.contacts/deals/companies read and write scopes and files, then paste its token.</p>') + '<div class="row"><input type="password" id="hsTok" placeholder="pat-…" style="flex:1" autocomplete="off"><button class="btn sm" id="hsSave"' + (demo ? ' disabled' : '') + '>Save token</button></div>';
+      } else if (x.id === 'zapier') {
+        body += r.apiAllowed ? '<p class="small">In Zapier, add the IntelliDocs app and sign in with an API key from Organization settings → REST API keys. Zaps you turn on appear below.</p>' : lockedHtml('Zapier', 'It uses the REST API, which is included in Professional and Enterprise.');
+      } else {
+        body += '<div class="row">' + (x.id === 'salesforce' ? '<label class="check small"><input type="checkbox" id="sfSb"> Sandbox</label>' : '') + (x.id === 'microsoft' ? '<label class="check small"><input type="checkbox" id="msSp"> SharePoint</label>' : '') + '<button class="btn sm primary" data-con="' + x.id + '"' + (x.available && !demo ? '' : ' disabled') + '>Connect</button></div>';
+      }
+      if (x.id === 'zapier' && r.hooks.length) body += '<table class="tbl" style="margin-top:8px">' + r.hooks.map(function (h) { return '<tr><td class="small"><b>' + esc(h.event) + '</b><div class="xs faint">' + esc(h.host) + ' · ' + esc(when(h.createdAt)) + '</div></td><td><button class="btn sm ghost" data-hook="' + esc(h.id) + '">Remove</button></td></tr>'; }).join('') + '</table>';
+      return '<div class="card"><div class="row sp"><h2 style="margin:0">' + esc(x.name) + '</h2>' + st(x.connected ? 'ok' : 'info', x.connected ? 'Connected' : 'Not connected') + '</div>' + body + '</div>';
+    };
+    v.innerHTML = banner() + '<p class="muted">Connect the apps your team already uses. Each connection uses your own account with that app and can be removed at any time.' + (demo ? ' Connections are turned off in the demo workspace.' : '') + '</p><div class="intg">' + r.integrations.map(card).join('') + '</div>' +
+      (r.events && r.events.length ? '<div class="card" style="margin-top:12px"><h2>Recent deliveries</h2><table class="tbl">' + r.events.slice(0, 20).map(function (e) { return '<tr><td class="small nowrap">' + esc(dt(e.at)) + '</td><td class="small">' + esc(e.app || e.provider || '') + '</td><td class="small">' + esc(e.detail || e.event || '') + '</td><td>' + st(e.ok === false ? 'denied' : 'ok', e.ok === false ? 'failed' : 'ok') + '</td></tr>'; }).join('') + '</table></div>' : '');
+    wireBanner();
+    var again = function () { vIntegrations(v); };
+    $$('[data-con]', v).forEach(function (b) { b.onclick = function () { var k = b.dataset.con; act(b, call('integrations.connect', { provider: k, sandbox: !!($('#sfSb', v) || {}).checked && k === 'salesforce', sharepoint: !!($('#msSp', v) || {}).checked && k === 'microsoft' })).then(function (x) { try { sessionStorage.setItem('id_int_back', '1'); } catch (e) { /* storage unavailable */ } location.href = x.url; }).catch(function () {}); }; });
+    $$('[data-dis]', v).forEach(function (b) { b.onclick = function () { confirmBox('Disconnect?', 'IntelliDocs stops sending to this app. Nothing is deleted there.', 'Disconnect', true).then(function (y) { if (y) act(b, call('integrations.disconnect', { provider: b.dataset.dis }), 'Disconnected').then(again).catch(function () {}); }); }; });
+    $$('[data-save]', v).forEach(function (b) { b.onclick = function () { var k = b.dataset.save, p = { provider: k, fileSigned: !!($('[data-fs=' + k + ']', v) || {}).checked }; var fid = $('[data-fid=' + k + ']', v), fol = $('[data-fol=' + k + ']', v), drv = $('[data-drv=' + k + ']', v); if (fid) { var mm = /[-\w]{20,}/.exec(fid.value.replace(/.*\/folders\//, '')); p.folderId = mm ? mm[0] : ''; } if (fol) p.folder = fol.value; if (drv) p.driveId = drv.value.trim(); act(b, call('integrations.configure', p), 'Saved').then(again).catch(function () {}); }; });
+    $$('[data-hook]', v).forEach(function (b) { b.onclick = function () { act(b, call('integrations.removeHook', { id: b.dataset.hook }), 'Removed').then(again).catch(function () {}); }; });
+    if ($('#hsSave', v)) $('#hsSave', v).onclick = function () { var t = $('#hsTok', v).value.trim(); if (!/^pat-/.test(t)) return toast('Paste a HubSpot private-app token (it starts with pat-).', true); act(this, call('integrations.saveHubspot', { token: t }), 'HubSpot connected').then(again).catch(function () {}); };
+  }).catch(fail(v));
+}
+
+/* ---------- sign-in with Google / Microsoft, and returns from connected-app sign-ins ---------- */
+function esSsoButtons(box) {
+  if (!box) return;
+  call('auth.ssoOptions').then(function (r) {
+    if (!r.providers || !r.providers.length) return;
+    box.innerHTML = '<div class="row" style="gap:8px;margin:12px 0 4px;flex-wrap:wrap"><span class="xs faint" style="flex-basis:100%">Or sign in with your work account</span>' + r.providers.map(function (p) { return '<button type="button" class="btn" data-sso="' + esc(p.id) + '">' + (p.id === 'google' ? '<b style="color:#4285f4">G</b> ' : p.id === 'microsoft' ? '<b style="color:#00a4ef">▦</b> ' : '') + 'Continue with ' + esc(p.name) + '</button>'; }).join('') + '</div>';
+    $$('[data-sso]', box).forEach(function (b) { b.onclick = function () { var em = ($('[name=email]') || {}).value || ''; try { sessionStorage.setItem('id_sso_email', em); } catch (e) { /* storage unavailable */ } act(b, call('auth.ssoStart', { provider: b.dataset.sso, email: em })).then(function (x) { location.href = x.url; }).catch(function () {}); }; });
+  }).catch(function () { /* single sign-on not set up */ });
+}
+/** Handles ?code=&state= when a sign-in provider sends the browser back. Returns true when it takes over the start-up. */
+function esOAuthReturn() {
+  var q = new URLSearchParams(location.search), code = q.get('code'), state = q.get('state'), err = q.get('error');
+  if (!state || (!code && !err)) return false;
+  var kind = String(state).split('.')[0], clean = location.pathname + (location.hash || '');
+  try { history.replaceState(null, '', clean); } catch (e) { /* older browsers */ }
+  if (kind === 'int') { try { sessionStorage.setItem('id_int_ret', JSON.stringify({ code: code || '', state: state, error: err || '' })); } catch (e) { /* storage unavailable */ } return false; }
+  if (kind !== 'sso') return false;
+  if (err) { setTimeout(function () { toast('Sign-in was cancelled.', true); }, 300); return false; }
+  var em = ''; try { em = sessionStorage.getItem('id_sso_email') || ''; sessionStorage.removeItem('id_sso_email'); } catch (e) { /* storage unavailable */ }
+  var dtk = em ? deviceTokens()[em.trim().toLowerCase()] : '';
+  var app = $('#app') || document.body;
+  if (app && app.id === 'app') app.innerHTML = '<div class="loading" style="padding:60px;text-align:center"><span class="spin"></span> Signing you in…</div>';
+  call('auth.ssoFinish', { code: code, state: state, deviceToken: dtk || undefined }).then(function (s) {
+    if (s.chooseOrg) {
+      renderAuth('signin');
+      modal('<h2>Choose a workspace</h2><p class="small muted">Your account belongs to more than one organization.</p>' + s.chooseOrg.map(function (o) { return '<button class="btn" style="display:block;width:100%;margin-bottom:6px;text-align:left" data-org="' + esc(o.orgId) + '"><b>' + esc(o.name) + '</b> <span class="xs faint">' + esc(o.role) + '</span></button>'; }).join(''), function (m) {
+        $$('[data-org]', m).forEach(function (b) { b.onclick = function () { act(b, call('auth.ssoStart', { provider: s.provider, email: em, orgId: b.dataset.org })).then(function (x) { location.href = x.url; }).catch(function () {}); }; });
+      });
+      return;
+    }
+    startSession(s);
+  }).catch(function (e) { renderAuth('signin'); toast(e.message, true); });
+  return true;
+}
+/** After the console starts: finish a connected-app sign-in that brought the browser back here. */
+function esAfterSession() {
+  var raw = null; try { raw = sessionStorage.getItem('id_int_ret'); sessionStorage.removeItem('id_int_ret'); } catch (e) { /* storage unavailable */ }
+  if (!raw) return;
+  var x; try { x = JSON.parse(raw); } catch (e) { return; }
+  if (x.error || !x.code) { toast('The connection was cancelled.', true); location.hash = '#integrations'; return; }
+  call('integrations.finish', { code: x.code, state: x.state }).then(function (r) { toast('Connected'); location.hash = '#integrations'; route(); }).catch(function (e) { toast(e.message, true); location.hash = '#integrations'; });
+}
+
+/* ---------- Organization settings: branding, languages, text messages, payments, single sign-on ---------- */
+function esSettingsExtras(v, r) {
+  esCss();
+  var s = r.settings || {}, b = s.branding || {}, ro = S.session.org.demo, dis = ro ? ' disabled' : '', logo = b.logo || '';
+  var box = document.createElement('div');
+  box.innerHTML = '<div class="card"><h2>Branding</h2><p class="muted small">Your logo and colours on signing pages and the emails signers receive.</p><div class="grid2" style="align-items:start"><div>' +
+    '<div class="field"><label class="f">Logo (PNG or JPEG, up to 150 KB)</label><input type="file" id="brLogo" accept="image/png,image/jpeg"' + dis + '> ' + (logo ? '<button type="button" class="btn sm ghost" id="brRm"' + dis + '>Remove logo</button>' : '') + '</div>' +
+    '<div class="grid2"><div class="field"><label class="f">Main colour</label><input type="color" id="brC" value="' + esc(b.color || '#5635df') + '"' + dis + '></div><div class="field"><label class="f">Accent colour</label><input type="color" id="brA" value="' + esc(b.accent || '#8c70ef') + '"' + dis + '></div></div>' +
+    '<label class="check small"><input type="checkbox" id="brF"' + (b.hideFooter ? ' checked' : '') + dis + '> Hide the “Electronic signature by IntelliDocs” line in signer emails</label>' +
+    '<div class="grid2"><div class="field"><label class="f">Default currency</label><select id="brCur"' + dis + '>' + esCurOpts(s.defaultCurrency || 'USD') + '</select></div><div class="field"><label class="f">Default signer language</label><select id="brLang"' + dis + '>' + esLangOpts(s.defaultLang || 'en') + '</select></div></div>' +
+    '<button type="button" class="btn primary" id="brSave"' + dis + '>Save branding</button></div><div class="brandprev" id="brPrev"></div></div></div>' +
+    '<div class="card" id="esSms"><h2>Text messages</h2><div class="loading"><span class="spin"></span></div></div>' +
+    '<div class="card" id="esPay"><h2>Payments and ID checks</h2><div class="loading"><span class="spin"></span></div></div>' +
+    '<div class="card" id="esSso"><h2>Single sign-on</h2><div class="loading"><span class="spin"></span></div></div>';
+  v.appendChild(box);
+  var prev = function () { var c = $('#brC', box).value, a = $('#brA', box).value; $('#brPrev', box).innerHTML = '<div class="xs faint" style="margin-bottom:6px">Preview</div><div style="border-top:4px solid ' + esc(c) + ';padding-top:10px">' + (logo ? '<img src="' + esc(logo) + '" alt="" style="max-height:40px;max-width:200px">' : '<b style="color:' + esc(c) + '">' + esc(s.brandName || S.session.org.name) + '</b>') + '<p class="small">Please review and sign the agreement.</p><span style="display:inline-block;background:' + esc(c) + ';color:#fff;padding:8px 14px;border-radius:8px;font-weight:600">Review and sign</span> <span style="display:inline-block;border:2px solid ' + esc(a) + ';color:' + esc(a) + ';padding:6px 12px;border-radius:8px">Signature</span></div>'; };
+  prev(); $('#brC', box).oninput = prev; $('#brA', box).oninput = prev;
+  $('#brLogo', box).onchange = function () { var f = this.files[0]; if (!f) return; if (f.size > 150 * 1024) return toast('The logo must be smaller than 150 KB.', true); var rd = new FileReader(); rd.onload = function () { logo = String(rd.result); prev(); }; rd.readAsDataURL(f); };
+  if ($('#brRm', box)) $('#brRm', box).onclick = function () { logo = ''; prev(); };
+  $('#brSave', box).onclick = function () { var cur = $('#brCur', box).value, lg = $('#brLang', box).value; act(this, call('settings.update', { settings: { branding: { logo: logo, color: $('#brC', box).value, accent: $('#brA', box).value, hideFooter: $('#brF', box).checked }, defaultCurrency: cur, defaultLang: lg } }), 'Branding saved').then(function () { S.session.org.settings = { defaultCurrency: cur, defaultLang: lg }; }).catch(function () {}); };
+
+  var smsDraw = function () {
+    call('sms.status').then(function (x) {
+      var el = $('#esSms', box);
+      el.innerHTML = '<h2>Text messages</h2><p class="muted small">Send signers a one-time code by text before they can open the document. Uses your own Twilio account; message charges are billed by Twilio.</p>' +
+        (x.configured ? '<p class="small">' + st('ok', 'Connected') + ' Account ' + esc(x.sid) + ' · sends from ' + esc(x.from) + '</p><div class="row"><input type="tel" id="smsTo" placeholder="+1 555 123 4567" style="width:200px"><button class="btn sm" id="smsTest"' + dis + '>Send a test text</button><button class="btn sm danger" id="smsRm"' + dis + '>Remove</button></div>' :
+          '<form id="smsF"><div class="grid3"><div class="field"><label class="f">Account SID</label><input type="text" name="sid" placeholder="AC…" autocomplete="off"' + dis + '></div><div class="field"><label class="f">Auth token</label><input type="password" name="token" autocomplete="off"' + dis + '></div><div class="field"><label class="f">Send from (number or messaging service)</label><input type="text" name="from" placeholder="+1… or MG…"' + dis + '></div></div><button class="btn primary"' + dis + '>Save</button></form>');
+      if ($('#smsF', el)) $('#smsF', el).onsubmit = function (e) { e.preventDefault(); act($('button.primary', this), call('sms.save', formData(this)), 'Text messages connected').then(smsDraw).catch(function () {}); };
+      if ($('#smsTest', el)) $('#smsTest', el).onclick = function () { var to = $('#smsTo', el).value.trim(); if (!to) return toast('Enter your mobile number.', true); act(this, call('sms.test', { to: to }), 'Test text sent').catch(function () {}); };
+      if ($('#smsRm', el)) $('#smsRm', el).onclick = function () { var b = this; confirmBox('Remove the text-message account?', 'Envelopes that ask for a text code can’t be sent until you add one again.', 'Remove', true).then(function (y) { if (y) act(b, call('sms.save', { remove: true }), 'Removed').then(smsDraw).catch(function () {}); }); };
+    }).catch(function (e) { $('#esSms', box).innerHTML = '<h2>Text messages</h2><div class="empty small">' + esc(e.message) + '</div>'; });
+  };
+  var payDraw = function () {
+    Promise.all([call('payments.status'), call('payments.list', {}).catch(function () { return []; })]).then(function (rr) {
+      var x = rr[0], list = rr[1] || [], el = $('#esPay', box);
+      el.innerHTML = '<h2>Payments and ID checks</h2><p class="muted small">Collect a payment as part of signing, and check signers’ photo ID with a selfie. Uses your own Stripe account; Stripe’s fees apply and the money goes straight to you.</p>' +
+        (x.configured ? '<p class="small">' + st('ok', 'Connected') + '</p><button class="btn sm danger" id="payRm"' + dis + '>Remove key</button>' :
+          '<form id="payF" class="row"><input type="password" name="key" placeholder="Stripe secret or restricted key (sk_… or rk_…)" autocomplete="off" style="flex:1"' + dis + '><button class="btn primary"' + dis + '>Save</button></form><p class="help">A restricted key needs write access to Checkout Sessions and Identity verification sessions.</p>') +
+        (list.length ? '<h3 style="margin-top:12px">Recent payments</h3><table class="tbl">' + list.slice(0, 15).map(function (p) { return '<tr><td class="small"><b>' + esc(p.payer) + '</b><div class="xs faint">' + esc(p.title || '') + '</div></td><td class="small nowrap">' + esc(FieldCore.fmtMoney(p.amount, p.currency)) + '</td><td>' + st(p.status === 'paid' ? 'ok' : 'warn', p.status) + '</td><td class="small nowrap">' + esc(when(p.paidAt || p.createdAt)) + '</td></tr>'; }).join('') + '</table>' : '');
+      if ($('#payF', el)) $('#payF', el).onsubmit = function (e) { e.preventDefault(); act($('button.primary', this), call('payments.saveKey', formData(this)), 'Stripe connected').then(payDraw).catch(function () {}); };
+      if ($('#payRm', el)) $('#payRm', el).onclick = function () { var b = this; confirmBox('Remove the Stripe key?', 'Envelopes that collect a payment or check ID can’t be sent until you add one again.', 'Remove', true).then(function (y) { if (y) act(b, call('payments.saveKey', { remove: true }), 'Removed').then(payDraw).catch(function () {}); }); };
+    }).catch(function (e) { $('#esPay', box).innerHTML = '<h2>Payments and ID checks</h2><div class="empty small">' + esc(e.message) + '</div>'; });
+  };
+  var ssoDraw = function () {
+    call('sso.get').then(function (x) {
+      var o = x.sso || {}, el = $('#esSso', box), names = { google: 'Google', microsoft: 'Microsoft' };
+      el.innerHTML = '<h2>Single sign-on</h2><p class="muted small">Let people sign in with their Google or Microsoft work account.</p>' + (!x.available.length ? '<p class="help">Sign-in with Google or Microsoft isn’t available on this installation yet.</p>' :
+        '<form id="ssoF"><label class="check small"><input type="checkbox" name="enabled"' + (o.enabled ? ' checked' : '') + dis + '> Turn on single sign-on</label><div class="row" style="gap:14px">' + x.available.map(function (k) { return '<label class="check small"><input type="checkbox" name="p_' + k + '"' + ((o.providers || []).indexOf(k) >= 0 ? ' checked' : '') + dis + '> ' + esc(names[k] || k) + '</label>'; }).join('') + '</div>' +
+        '<div class="grid2"><div class="field"><label class="f">Your email domains</label><input type="text" name="domains" value="' + esc((o.domains || []).join(', ')) + '" placeholder="' + esc(x.myDomain || 'example.com') + '"' + dis + '></div><div class="field"><label class="f">Microsoft tenant ID (optional)</label><input type="text" name="msTenant" value="' + esc(o.msTenant || '') + '" placeholder="Limits sign-in to your tenant"' + dis + '></div></div>' +
+        '<label class="check small"><input type="checkbox" name="jit"' + (o.jit ? ' checked' : '') + dis + '> Create an account the first time someone from these domains signs in</label><div class="field"><label class="f">Role for new people</label><select name="defaultRole"' + dis + '>' + Object.keys(x.roles || {}).filter(function (k) { return k !== 'owner'; }).map(function (k) { return '<option value="' + esc(k) + '"' + (o.defaultRole === k ? ' selected' : '') + '>' + esc(x.roles[k]) + '</option>'; }).join('') + '</select></div>' +
+        '<label class="check small"><input type="checkbox" name="required"' + (o.required ? ' checked' : '') + dis + '> Require single sign-on (password sign-in is turned off, except for owners)</label><button class="btn primary"' + dis + '>Save</button></form>');
+      if ($('#ssoF', el)) $('#ssoF', el).onsubmit = function (e) { e.preventDefault(); var p = formData(this), out = { enabled: !!p.enabled, providers: x.available.filter(function (k) { return p['p_' + k]; }), domains: p.domains, msTenant: p.msTenant, jit: !!p.jit, defaultRole: p.defaultRole, required: !!p.required }; act($('button.primary', this), call('sso.save', out), 'Single sign-on saved').then(ssoDraw).catch(function () {}); };
+    }).catch(function (e) { $('#esSso', box).innerHTML = '<h2>Single sign-on</h2><div class="empty small">' + esc(e.message) + '</div>'; });
+  };
+  smsDraw(); payDraw(); ssoDraw();
+}
+
+/* ---------- My profile: who may send on my behalf ---------- */
+function esDelegatesCard(v) {
+  var box = document.createElement('div'); box.className = 'card'; box.innerHTML = '<h2>Sending on your behalf</h2><div class="loading"><span class="spin"></span></div>'; v.appendChild(box);
+  var draw = function () {
+    call('delegation.get').then(function (x) {
+      var mine = x.delegates.map(function (u) { return u.id; });
+      box.innerHTML = '<h2>Sending on your behalf</h2><p class="muted small">People you choose can send documents for signature in your name — for example an assistant. Signers see your name, and the history records who actually sent it.</p>' +
+        (x.people.length ? '<div style="max-height:220px;overflow:auto">' + x.people.map(function (u) { return '<label class="check small"><input type="checkbox" value="' + esc(u.id) + '"' + (mine.indexOf(u.id) >= 0 ? ' checked' : '') + '> ' + esc(u.name) + ' <span class="xs faint">' + esc(u.email) + '</span></label>'; }).join('') + '</div><button class="btn primary sm" id="dlSave" style="margin-top:8px">Save</button>' : '<p class="small">No one else in your organization can send documents yet.</p>') +
+        (x.sendFor.length ? '<p class="small" style="margin-top:10px">You can send for: ' + esc(x.sendFor.map(function (u) { return u.name; }).join(', ')) + '. Choose “Send as” when sending.</p>' : '');
+      if ($('#dlSave', box)) $('#dlSave', box).onclick = function () { var ids = $$('input[type=checkbox]', box).filter(function (c) { return c.checked; }).map(function (c) { return c.value; }); act(this, call('delegation.set', { delegates: ids }), 'Saved').then(draw).catch(function () {}); };
+    }).catch(function (e) { box.innerHTML = '<h2>Sending on your behalf</h2><div class="empty small">' + esc(e.message) + '</div>'; });
+  };
+  draw();
+}
+
+
 /* ---------------- boot ---------------- */
 function boot() {
+  if (esOAuthReturn()) return;
   var t = store('id_token');
   if (!t) { renderAuth(); return; }
   S.token = t;
-  call('auth.me').then(function (s) { if (s.state && s.state !== 'ok') return renderStep(s); S.session = s; renderShell(); }).catch(function () { signOutLocal(); });
+  call('auth.me').then(function (s) { if (s.state && s.state !== 'ok') return renderStep(s); S.session = s; renderShell(); esAfterSession(); }).catch(function () { signOutLocal(); });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

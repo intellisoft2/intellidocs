@@ -10,14 +10,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
 <style>
-:root{--brand:#5635df;--ink:#211b3b;--dim:#615d76;--faint:#8b87a0;--line:#e7e3f2;--bg:#f2eff9}
+:root{--brand:#5635df;--accent:#7048ed;--ink:#211b3b;--dim:#615d76;--faint:#8b87a0;--line:#e7e3f2;--bg:#f2eff9}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "DM Sans",system-ui,sans-serif}
 header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
 .hb{max-width:1000px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:8px;font:800 17px Manrope,sans-serif;color:var(--ink);text-decoration:none}.brand img{width:26px;height:26px;border-radius:7px}.brand span{color:#6542e8}
 .grow{flex:1}.muted{color:var(--dim)}.faint{color:var(--faint)}.small{font-size:13px}.xs{font-size:12px}
 .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #d9d2ee;background:#fff;border-radius:10px;padding:9px 15px;font:700 14px "DM Sans",sans-serif;color:var(--ink);cursor:pointer;text-decoration:none}
-.btn.primary{background:linear-gradient(115deg,#5734dc,#7048ed);color:#fff;border-color:transparent;box-shadow:0 6px 16px #5635df30}.btn.teal{background:#087c60;border-color:#087c60;color:#fff}.btn:disabled{opacity:.5;cursor:default}.btn.ghost{background:transparent;border-color:transparent}
+.btn.primary{background:linear-gradient(115deg,var(--brand),var(--accent));color:#fff;border-color:transparent;box-shadow:0 6px 16px #5635df30}.btn.teal{background:#087c60;border-color:#087c60;color:#fff}.btn:disabled{opacity:.5;cursor:default}.btn.ghost{background:transparent;border-color:transparent}
 main{max-width:1000px;margin:auto;padding:18px 14px 80px}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:0 10px 30px #34205c10;max-width:640px;margin:30px auto}
 .card h1{font:800 24px/1.2 Manrope,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
@@ -40,138 +40,705 @@ canvas{width:100%;height:170px;border:1px dashed #b9a8f3;border-radius:12px;back
 .spin{display:inline-block;width:16px;height:16px;border:2px solid #cbbcf7;border-top-color:var(--brand);border-radius:50%;animation:s .7s linear infinite;vertical-align:-3px}@keyframes s{to{transform:rotate(360deg)}}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#211b3b;color:#fff;border-radius:12px;padding:10px 16px;z-index:80;max-width:92vw}.toast.bad{background:#7d1a2c;color:#fff}
 @media(max-width:700px){.paper{padding:26px 18px;font-size:15px}.hb{padding:8px 10px}}
+
+.brand .orglogo{width:auto;height:30px;max-width:160px;border-radius:4px;object-fit:contain}
+select.lang{border:1px solid #d9d2ee;border-radius:8px;padding:5px 6px;font:13px "DM Sans",sans-serif;background:#fff}
+.f select,.f input[type=number],.f input[type=date],.f input[type=text]{border:0;background:transparent;font:15px Georgia,serif;padding:2px 4px;min-width:120px;box-shadow:none}
+.f.bad{border-color:#b3263e;background:#fde9ee}.f .err{display:block;font:600 11px "DM Sans",sans-serif;color:#b3263e}
+.f.calc{border-style:solid;border-color:#d9d2ee;background:#f8f6fd;color:#211b3b;cursor:default}
+.f.radio label{font-weight:500;margin-right:8px;white-space:nowrap}
+.f.hid{display:none!important}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;max-width:820px;margin:0 auto 14px}.panel h3{font:800 15px Manrope,sans-serif;margin:0 0 8px}
+.panel table{width:100%;border-collapse:collapse;font-size:14px}.panel td,.panel th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}.panel td.n,.panel th.n{text-align:right}
+.pill{display:inline-block;border-radius:20px;padding:2px 10px;font:700 12px "DM Sans",sans-serif;background:#efeafd;color:var(--brand)}.pill.ok{background:#e2f8ed;color:#087c60}
+.pages{max-width:900px;margin:0 auto}.pg{position:relative;margin:0 auto 16px;box-shadow:0 4px 24px #2d1d5c1a;background:#fff}.pg canvas.pdf{display:block;width:100%;height:auto;border:0;border-radius:0;background:#fff}
+.ov{position:absolute;inset:0}.pf{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:4px;overflow:visible}
+.pf>.f{width:100%;height:100%;min-height:0;padding:0 4px;justify-content:center;font-size:11px}.pf>.f input,.pf>.f select{width:100%;min-width:0;font-size:12px}
+.pf.filled{color:#1d1a2b;font:13px Georgia,serif;justify-content:flex-start;padding:0 2px}.pf.filled img{max-height:100%;max-width:100%}.pf.filled .sig{font:600 18px "Dancing Script",cursive;color:#2a1d7a}
+.pf.other{border:1px dashed #c9c0e6;background:#f6f3ff99;color:#8b87a0;font:600 10px "DM Sans",sans-serif;text-align:center}
+.pgno{position:absolute;right:8px;bottom:-18px;font-size:11px;color:var(--faint)}
+.ed{background:#fff;max-width:820px;margin:0 auto;padding:30px 36px;border:2px solid var(--brand);border-radius:6px;font:15.5px/1.65 Georgia,serif;min-height:300px;outline:none}
+.ed [data-lock="1"]{background:#f3f0fb;border-left:3px solid #9b8ce0;padding-left:8px;color:#514b69}.ed [data-lock="1"]:before{content:"🔒 ";font-size:12px}
+.ed .anchor{background:#fff8e6;border:1px dashed #e5a23b;border-radius:4px;padding:0 4px;font:12px "DM Sans",sans-serif;color:#7a5300}
+.msgs{max-height:380px;overflow:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}.msg{max-width:80%;border-radius:12px;padding:8px 12px;background:#f3f0fb}.msg.me{align-self:flex-end;background:#e9e3fd}.msg .who{font-size:11px;color:var(--faint);font-weight:700}
+.foot{text-align:center;margin:24px 0 0;font-size:12px;color:var(--faint)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.stack>*+*{margin-top:10px}
+label.fl{display:block;font-size:12px;font-weight:700;color:var(--dim);margin:10px 0 4px}
+@media(max-width:700px){.ed{padding:18px 14px}.bar .prog{display:none}.f{max-width:100%}}
 </style>
 </head>
 <body>
 <header><div class="hb"><a class="brand" href="/"><img src="/brand/logo-192.png" alt=""><b>Intelli<span>Docs</span></b></a><span class="grow"></span><div class="bar" id="bar"></div></div></header>
-<main id="m"><div class="card"><span class="spin"></span> Loading your document…</div></main>
+<main id="m"><div class="card"><span class="spin"></span> Loading…</div></main>
 <script>
+var FieldCore = (function () {
+  var TYPES = ['signature', 'initials', 'date', 'name', 'email', 'title', 'company', 'text', 'checkbox', 'dropdown', 'radio', 'number', 'currency', 'dateinput', 'attachment', 'calc'];
+  var LABELS = { signature: 'Signature', initials: 'Initials', date: 'Date signed', name: 'Full name', email: 'Email', title: 'Title', company: 'Company', text: 'Text', checkbox: 'Checkbox', dropdown: 'Dropdown', radio: 'Choice', number: 'Number', currency: 'Amount', dateinput: 'Date', attachment: 'Attachment', calc: 'Calculated' };
+  /* Fields the signer fills in (the others come from the signature or the envelope). */
+  var INPUT = { text: 1, title: 1, company: 1, checkbox: 1, dropdown: 1, radio: 1, number: 1, currency: 1, dateinput: 1, attachment: 1 };
+  var PATTERNS = { email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, phone: /^\+?[0-9 ().\-]{7,20}$/, zip: /^\d{5}(-\d{4})?$/, postcode: /^[A-Za-z0-9 \-]{3,10}$/, digits: /^\d+$/, letters: /^[A-Za-z \-'.]+$/, last4: /^\d{4}$/, url: /^https?:\/\/[^\s]+$/ };
+  var PATTERN_HELP = { email: 'an email address', phone: 'a phone number', zip: 'a 5-digit ZIP code', postcode: 'a postal code', digits: 'digits only', letters: 'letters only', last4: 'exactly 4 digits', url: 'a web address starting with https://' };
+  var CUR = { USD: '$', EUR: '€', GBP: '£', INR: '₹', JPY: '¥', CAD: 'CA$', AUD: 'A$', NZD: 'NZ$', CHF: 'CHF ', SGD: 'S$', AED: 'AED ', ZAR: 'R', BRL: 'R$', MXN: 'MX$', SEK: 'SEK ', NOK: 'NOK ', DKK: 'DKK ', PLN: 'zł ', HKD: 'HK$', CNY: 'CN¥', KES: 'KSh ', NGN: '₦', PHP: '₱' };
+  var ZERO_DEC = { JPY: 1 };
+
+  function slugName(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40); }
+  function num(v) { if (typeof v === 'number') return isFinite(v) ? v : NaN; var s = String(v == null ? '' : v).replace(/[^0-9.\-]/g, ''); return s === '' || s === '-' || s === '.' ? NaN : Number(s); }
+  function round(n, d) { var p = Math.pow(10, d || 0); return Math.round((n + (n >= 0 ? 1e-9 : -1e-9)) * p) / p; }
+  function fmtMoney(n, cur) {
+    cur = String(cur || 'USD').toUpperCase(); n = Number(n) || 0;
+    var d = ZERO_DEC[cur] ? 0 : 2, neg = n < 0, s = Math.abs(round(n, d)).toFixed(d), parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + (CUR[cur] || cur + ' ') + parts.join('.');
+  }
+  function fmtNum(n, d) { if (!isFinite(n)) return ''; var s = d != null ? round(n, d).toFixed(d) : String(round(n, 6)), p = s.split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return p.join('.'); }
+
+  /** Parses "Label|options=a,b|required|min=1" into a field spec. */
+  function parseSpec(raw) {
+    var parts = String(raw || '').split('|'), o = { label: parts.shift().trim() };
+    parts.forEach(function (p) {
+      p = p.trim(); if (!p) return;
+      var i = p.indexOf('='), k = (i < 0 ? p : p.slice(0, i)).trim().toLowerCase(), v = i < 0 ? '' : p.slice(i + 1).trim();
+      if (k === 'required' || k === 'req') o.required = true;
+      else if (k === 'optional' || k === 'opt') o.required = false;
+      else if (k === 'options' || k === 'opts') o.options = v.split(',').map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 40);
+      else if (k === 'name') o.name = slugName(v);
+      else if (k === 'if' || k === 'show') o.cond = v.slice(0, 160);
+      else if (k === 'formula' || k === 'calc') o.formula = v.slice(0, 200);
+      else if (k === 'min' || k === 'max' || k === 'minlen' || k === 'maxlen' || k === 'decimals') o[k] = v.slice(0, 20);
+      else if (k === 'pattern' || k === 'format') o.pattern = PATTERNS[v.toLowerCase()] ? v.toLowerCase() : '';
+      else if (k === 'currency' || k === 'cur') o.currency = /^[A-Za-z]{3}$/.test(v) ? v.toUpperCase() : '';
+      else if (k === 'placeholder' || k === 'hint') o.placeholder = v.slice(0, 80);
+      else if (k === 'default' || k === 'value') o.dflt = v.slice(0, 200);
+      else if (k === 'readonly') o.readonly = true;
+    });
+    return o;
+  }
+  /** Fills defaults so every field has the same shape, whether it came from a document anchor or a PDF layout. */
+  function normalize(f) {
+    var t = TYPES.indexOf(String(f.type || '').toLowerCase()) >= 0 ? String(f.type).toLowerCase() : 'text', o = {};
+    for (var k in f) if (Object.prototype.hasOwnProperty.call(f, k)) o[k] = f[k];
+    o.type = t; o.slot = Math.max(1, Math.min(25, Number(f.slot) || 1)); o.label = String(f.label || '').slice(0, 120);
+    var legacyReq = t === 'checkbox' ? /\*\s*$/.test(o.label) : ['text', 'title', 'company'].indexOf(t) >= 0 ? !/^optional/i.test(o.label) : t === 'signature' || t === 'initials';
+    if (o.required == null) o.required = INPUT[t] || t === 'signature' || t === 'initials' ? (['dropdown', 'radio', 'number', 'currency', 'dateinput', 'attachment'].indexOf(t) >= 0 ? true : legacyReq) : false;
+    if (t === 'calc') o.required = false;
+    o.name = o.name || slugName(o.label.replace(/\*\s*$/, '')) || (t + '_' + o.slot + '_' + String(o.id || '').replace(/\W/g, ''));
+    if ((t === 'dropdown' || t === 'radio') && !(o.options && o.options.length)) o.options = ['Yes', 'No'];
+    if (t === 'currency' && !o.currency) o.currency = 'USD';
+    return o;
+  }
+  function fromAnchor(id, type, slot, rawLabel) { var s = parseSpec(rawLabel); s.id = id; s.type = String(type).toLowerCase(); s.slot = Number(slot); return normalize(s); }
+  function displayLabel(f) { return (f.label || LABELS[f.type] || f.type).replace(/\*\s*$/, ''); }
+
+  /* ---- formulas: numbers, field names, + - * / ( ), round(x,d) min() max() abs() sum() ---- */
+  function evalFormula(src, vars) {
+    var s = String(src || ''), i = 0;
+    function ws() { while (i < s.length && /\s/.test(s[i])) i++; }
+    function err() { throw new Error('formula'); }
+    function primary() {
+      ws(); var c = s[i];
+      if (c === '(') { i++; var v = expr(); ws(); if (s[i] !== ')') err(); i++; return v; }
+      if (c === '-') { i++; return -primary(); }
+      if (c === '+') { i++; return primary(); }
+      var m = /^\d+(\.\d+)?|^\.\d+/.exec(s.slice(i)); if (m) { i += m[0].length; return Number(m[0]); }
+      m = /^[A-Za-z_][A-Za-z0-9_]*/.exec(s.slice(i)); if (!m) err(); i += m[0].length; var name = m[0].toLowerCase(); ws();
+      if (s[i] === '(') {
+        i++; var args = []; ws(); if (s[i] !== ')') { args.push(expr()); ws(); while (s[i] === ',') { i++; args.push(expr()); ws(); } } if (s[i] !== ')') err(); i++;
+        if (name === 'round') return round(args[0] || 0, args[1] || 0);
+        if (name === 'min') return Math.min.apply(null, args); if (name === 'max') return Math.max.apply(null, args);
+        if (name === 'abs') return Math.abs(args[0] || 0); if (name === 'sum') return args.reduce(function (a, b) { return a + b; }, 0);
+        if (name === 'if') return args[0] ? (args[1] || 0) : (args[2] || 0);
+        err();
+      }
+      var x = vars[name]; if (x === true) return 1; if (x === false || x == null || x === '') return 0; var n = num(x); return isNaN(n) ? 0 : n;
+    }
+    function term() { var v = primary(); ws(); while (s[i] === '*' || s[i] === '/') { var op = s[i++]; var r = primary(); v = op === '*' ? v * r : (r === 0 ? 0 : v / r); ws(); } return v; }
+    function expr() { var v = term(); ws(); while (s[i] === '+' || s[i] === '-') { var op = s[i++]; var r = term(); v = op === '+' ? v + r : v - r; ws(); } return v; }
+    try { var out = expr(); ws(); if (i < s.length) err(); return isFinite(out) ? out : 0; } catch (e) { return 0; }
+  }
+  /* ---- conditions: name=value  name!=value  name>5  name<=5  name (is filled / ticked); join with & ---- */
+  function visible(f, vars) {
+    if (!f.cond) return true;
+    return String(f.cond).split('&').every(function (c) {
+      var m = /^\s*([A-Za-z_][A-Za-z0-9_]*)\s*(!=|>=|<=|=|>|<)?\s*(.*?)\s*$/.exec(c); if (!m) return true;
+      var v = vars[m[1].toLowerCase()], op = m[2], want = m[3];
+      if (!op) return v === true || (v != null && v !== '' && v !== false && v !== 0);
+      if (op === '=' || op === '!=') { var eq = String(v == null ? '' : v === true ? 'yes' : v === false ? 'no' : v).toLowerCase() === want.toLowerCase(); return op === '=' ? eq : !eq; }
+      var a = num(v), b = num(want); if (isNaN(a) || isNaN(b)) return false;
+      return op === '>' ? a > b : op === '<' ? a < b : op === '>=' ? a >= b : a <= b;
+    });
+  }
+  /** Values keyed by field name, with calculated fields evaluated in order (a calc may use an earlier calc). */
+  function vars(fields, values) {
+    var out = {};
+    fields.forEach(function (f) { if (f.type !== 'calc') { var v = values[f.id]; if (f.type === 'number' || f.type === 'currency') v = num(v); out[f.name] = v === undefined || (typeof v === 'number' && isNaN(v)) ? '' : v; } });
+    for (var pass = 0; pass < 3; pass++) fields.forEach(function (f) { if (f.type === 'calc') out[f.name] = evalFormula(f.formula, out); });
+    return out;
+  }
+  function calcValue(f, v) { var d = f.decimals !== undefined && f.decimals !== '' ? Number(f.decimals) : (f.currency ? 2 : 2); return round(evalFormula(f.formula, v), d); }
+  function dateOk(s) { if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false; var d = new Date(s + 'T00:00:00Z'); return !isNaN(d) && d.toISOString().slice(0, 10) === s; }
+  function bound(x, today) { return x === 'today' ? today : x; }
+  /** Checks one value; returns { value } or { error } (a message the signer reads). */
+  function validate(f, raw, today) {
+    var L = '“' + displayLabel(f) + '”', t = f.type, s;
+    if (t === 'checkbox') { var b = raw === true || raw === 'true' || raw === 1 || raw === 'on'; if (f.required && !b) return { error: 'Tick ' + L + ' to continue.' }; return { value: b }; }
+    if (t === 'attachment') { if (!raw || !raw.id) return f.required ? { error: 'Attach a file for ' + L + '.' } : { value: null }; return { value: { id: String(raw.id), name: String(raw.name || '').slice(0, 120), size: Number(raw.size) || 0, mime: String(raw.mime || '') } }; }
+    s = raw == null ? '' : String(raw).trim();
+    if (!s) return f.required ? { error: (t === 'dropdown' || t === 'radio' ? 'Choose an option for ' : 'Fill in ') + L + '.' } : { value: t === 'number' || t === 'currency' ? '' : '' };
+    if (t === 'dropdown' || t === 'radio') { var opt = (f.options || []).filter(function (o) { return o.toLowerCase() === s.toLowerCase(); })[0]; return opt ? { value: opt } : { error: 'Choose one of the options for ' + L + '.' }; }
+    if (t === 'number' || t === 'currency') {
+      var n = num(s); if (isNaN(n)) return { error: L + ' must be a number.' };
+      var dec = f.decimals !== undefined && f.decimals !== '' ? Number(f.decimals) : t === 'currency' ? (ZERO_DEC[f.currency] ? 0 : 2) : null;
+      if (dec != null) n = round(n, dec);
+      if (f.min !== undefined && f.min !== '' && n < num(f.min)) return { error: L + ' must be at least ' + f.min + '.' };
+      if (f.max !== undefined && f.max !== '' && n > num(f.max)) return { error: L + ' must be at most ' + f.max + '.' };
+      return { value: n };
+    }
+    if (t === 'dateinput') {
+      if (!dateOk(s)) return { error: 'Enter a valid date for ' + L + '.' };
+      var mn = bound(f.min, today), mx = bound(f.max, today);
+      if (mn && dateOk(mn) && s < mn) return { error: L + ' cannot be before ' + mn + '.' };
+      if (mx && dateOk(mx) && s > mx) return { error: L + ' cannot be after ' + mx + '.' };
+      return { value: s };
+    }
+    var maxl = Math.min(Number(f.maxlen) || 500, 2000), minl = Number(f.minlen) || 0;
+    if (s.length > maxl) return { error: L + ' can be at most ' + maxl + ' characters.' };
+    if (s.length < minl) return { error: L + ' needs at least ' + minl + ' characters.' };
+    if (f.pattern && PATTERNS[f.pattern] && !PATTERNS[f.pattern].test(s)) return { error: L + ' must be ' + PATTERN_HELP[f.pattern] + '.' };
+    return { value: s };
+  }
+  return { TYPES: TYPES, LABELS: LABELS, INPUT: INPUT, CUR: CUR, PATTERNS: PATTERNS, parseSpec: parseSpec, normalize: normalize, fromAnchor: fromAnchor, displayLabel: displayLabel, evalFormula: evalFormula, visible: visible, vars: vars, calcValue: calcValue, validate: validate, fmtMoney: fmtMoney, fmtNum: fmtNum, num: num, round: round, slugName: slugName };
+})();
+var I18N_STRINGS = {
+  en: {
+    _name: 'English', loading: 'Loading…', error: 'Something went wrong', retry: 'Try again',
+    code_title: 'Enter your access code', code_help: 'The sender gave you an access code by phone or another message.', code_label: 'Access code', cont: 'Continue', code_wrong: 'That code is not right.',
+    sms_title: 'Confirm it’s you', sms_help: 'We’ll text a 6-digit code to {phone}.', sms_send: 'Text me a code', sms_enter: 'Enter the 6-digit code', sms_verify: 'Verify', sms_resend: 'Send a new code', sms_sent: 'Code sent.',
+    idv_title: 'Verify your identity', idv_help: 'The sender asked you to verify your identity with a photo ID and a selfie before you sign. It takes about two minutes.', idv_start: 'Start verification', idv_check: 'I’ve finished — continue', idv_pending: 'Your verification is still being checked. Try again in a minute.',
+    waiting_title: 'Not your turn yet', waiting_help: 'Someone else signs first. We’ll email you when it’s your turn.',
+    done_title: 'You’re done', done_help: 'Thank you. You’ll get an email with the completed document when everyone has signed.',
+    finalizing_title: 'Finishing the document', finalizing_help: 'Everyone has signed. The completed PDF is being prepared and will be emailed to you in a few minutes.',
+    completed_title: 'Completed', completed_help: 'All parties have signed this document.', download: 'Download the signed PDF', fingerprint: 'Fingerprint (SHA-256)', verify_link: 'Check a copy',
+    closed_title: 'This document is closed', closed_help: 'It is {status}. Contact the sender if you have questions.',
+    consent_title: 'Before you start', agree: 'I agree — continue', decline: 'Decline to sign', decline_reason: 'Tell the sender why you are declining', decline_go: 'Decline', declined_title: 'You declined', declined_help: 'We let the sender know.',
+    from: 'From {sender} at {org}', sign_title: 'Review and sign', left: '{n} required left', next: 'Next', finish: 'Finish', finishing: 'Signing…', view_only: 'This copy is for your information. There is nothing to sign.',
+    adopt_title: 'Adopt your signature', tab_type: 'Type', tab_draw: 'Draw', clear: 'Clear', full_name: 'Full name', initials: 'Initials', adopt: 'Adopt and sign', draw_here: 'Draw your signature here',
+    sign_here: 'Sign', initial_here: 'Initial', choose: 'Choose…', attach: 'Attach a file', uploading: 'Uploading…', remove: 'Remove', required: 'Required', optional: 'Optional', fix: 'Please fix this field',
+    pay_title: 'Payment', pay_due: '{amount} is due when you sign.', pay_btn: 'Pay {amount}', paid: 'Paid {amount}', pay_wait: 'Confirming your payment…', pay_first: 'Pay first, then finish signing.',
+    quote_title: 'Pricing', qty: 'Qty', price: 'Price', item: 'Item', subtotal: 'Subtotal', discount: 'Discount', tax: 'Tax', total: 'Total', optional_item: 'Optional — tick to include', per: 'per',
+    attach_title: 'Supporting documents', attach_help: 'The sender asked for these files.', attach_add: 'Add a file',
+    suggest: 'Suggest changes', suggest_title: 'Suggest changes', suggest_help: 'Edit the text below. Locked sections cannot be changed. The sender reviews your suggestions before anyone signs.', suggest_send: 'Send suggestions', suggest_sent: 'Your suggestions were sent to the sender.', locked: 'Locked section', cancel: 'Cancel', note: 'Note to the sender (optional)',
+    inperson_title: 'In-person signing', inperson_help: 'Hand this device to {name}. Hosted by {host}.', inperson_go: 'I am {name} — start', lang: 'Language',
+    attachments_signer: 'Your attachments', page: 'Page {n}', of: 'of', secure: 'Secured by IntelliDocs', powered: 'Electronic signature by IntelliDocs',
+    form_title: 'Fill in and sign', form_help: 'Enter your name and email to get started. We’ll email you a code to confirm your address.', form_start: 'Continue', form_code: 'Code from your email', form_closed: 'This form is no longer accepting responses.',
+    room_title: 'Deal room', room_post: 'Post', room_msg: 'Write a message', room_docs: 'Documents', room_open: 'Open', room_activity: 'Messages',
+    approve_as_is: 'Approve without changes', approved_title: 'Thank you', approved_help: 'We let the sender know you approved the text.', paused_title: 'Changes under review', paused_help: 'Someone suggested changes. Signing continues once the sender has reviewed them.',
+    review_title: 'Review the text', review_help: 'You can approve the text as it is or suggest changes.', notary_title: 'Notarial act', notary_id: 'How you identified the signer(s)', notary_detail: 'ID details (type, issuing state, number ending)', notary_venue: 'Venue (county and state)', notary_fee: 'Fee charged', notary_attest: 'I performed this notarial act and the statements in the notarial certificate are true.', notary_session: 'Open the audio-video session', notary_remote: 'This was a remote notarization (audio-video)', notary_signers: 'Signers',
+    upload_ok: 'File attached.', pay_cancelled: 'The payment was not completed.', quote_update: 'Update total', form_name: 'Your full name', form_email: 'Your email', open_doc: 'Open', back: 'Back', no_messages: 'No messages yet.', suggestion_status: 'Your suggestion: {status}', host_title: 'Hand the device back', choose_lang: 'Language'
+  },
+  es: {
+    _name: 'Español', loading: 'Cargando…', error: 'Algo salió mal', retry: 'Reintentar',
+    code_title: 'Introduzca su código de acceso', code_help: 'El remitente le dio un código de acceso por teléfono o por otro mensaje.', code_label: 'Código de acceso', cont: 'Continuar', code_wrong: 'El código no es correcto.',
+    sms_title: 'Confirme que es usted', sms_help: 'Enviaremos un código de 6 dígitos a {phone}.', sms_send: 'Enviarme un código', sms_enter: 'Introduzca el código de 6 dígitos', sms_verify: 'Verificar', sms_resend: 'Enviar un código nuevo', sms_sent: 'Código enviado.',
+    idv_title: 'Verifique su identidad', idv_help: 'El remitente le pide verificar su identidad con un documento con foto y un selfie antes de firmar. Tarda unos dos minutos.', idv_start: 'Iniciar verificación', idv_check: 'Ya terminé — continuar', idv_pending: 'Su verificación aún se está revisando. Inténtelo de nuevo en un minuto.',
+    waiting_title: 'Aún no es su turno', waiting_help: 'Otra persona firma primero. Le enviaremos un correo cuando sea su turno.',
+    done_title: 'Ha terminado', done_help: 'Gracias. Recibirá un correo con el documento completo cuando todos hayan firmado.',
+    finalizing_title: 'Finalizando el documento', finalizing_help: 'Todos han firmado. El PDF completo se está preparando y se le enviará por correo en unos minutos.',
+    completed_title: 'Completado', completed_help: 'Todas las partes han firmado este documento.', download: 'Descargar el PDF firmado', fingerprint: 'Huella digital (SHA-256)', verify_link: 'Comprobar una copia',
+    closed_title: 'Este documento está cerrado', closed_help: 'Su estado es: {status}. Contacte al remitente si tiene preguntas.',
+    consent_title: 'Antes de empezar', agree: 'Acepto — continuar', decline: 'Rechazar la firma', decline_reason: 'Indique al remitente por qué rechaza', decline_go: 'Rechazar', declined_title: 'Ha rechazado', declined_help: 'Hemos avisado al remitente.',
+    from: 'De {sender} en {org}', sign_title: 'Revisar y firmar', left: 'Faltan {n} obligatorios', next: 'Siguiente', finish: 'Finalizar', finishing: 'Firmando…', view_only: 'Esta copia es informativa. No hay nada que firmar.',
+    adopt_title: 'Adopte su firma', tab_type: 'Escribir', tab_draw: 'Dibujar', clear: 'Borrar', full_name: 'Nombre completo', initials: 'Iniciales', adopt: 'Adoptar y firmar', draw_here: 'Dibuje su firma aquí',
+    sign_here: 'Firmar', initial_here: 'Iniciales', choose: 'Elija…', attach: 'Adjuntar un archivo', uploading: 'Subiendo…', remove: 'Quitar', required: 'Obligatorio', optional: 'Opcional', fix: 'Corrija este campo',
+    pay_title: 'Pago', pay_due: 'Debe pagar {amount} al firmar.', pay_btn: 'Pagar {amount}', paid: 'Pagado {amount}', pay_wait: 'Confirmando su pago…', pay_first: 'Pague primero y luego termine de firmar.',
+    quote_title: 'Precios', qty: 'Cant.', price: 'Precio', item: 'Concepto', subtotal: 'Subtotal', discount: 'Descuento', tax: 'Impuestos', total: 'Total', optional_item: 'Opcional — marque para incluir', per: 'por',
+    attach_title: 'Documentos de respaldo', attach_help: 'El remitente solicitó estos archivos.', attach_add: 'Añadir un archivo',
+    suggest: 'Sugerir cambios', suggest_title: 'Sugerir cambios', suggest_help: 'Edite el texto. Las secciones bloqueadas no se pueden cambiar. El remitente revisa sus sugerencias antes de que nadie firme.', suggest_send: 'Enviar sugerencias', suggest_sent: 'Sus sugerencias se enviaron al remitente.', locked: 'Sección bloqueada', cancel: 'Cancelar', note: 'Nota para el remitente (opcional)',
+    inperson_title: 'Firma en persona', inperson_help: 'Entregue este dispositivo a {name}. Anfitrión: {host}.', inperson_go: 'Soy {name} — empezar', lang: 'Idioma',
+    attachments_signer: 'Sus adjuntos', page: 'Página {n}', of: 'de', secure: 'Protegido por IntelliDocs', powered: 'Firma electrónica por IntelliDocs',
+    form_title: 'Complete y firme', form_help: 'Introduzca su nombre y correo para empezar. Le enviaremos un código para confirmar su dirección.', form_start: 'Continuar', form_code: 'Código de su correo', form_closed: 'Este formulario ya no acepta respuestas.',
+    room_title: 'Sala de negociación', room_post: 'Publicar', room_msg: 'Escriba un mensaje', room_docs: 'Documentos', room_open: 'Abrir', room_activity: 'Mensajes',
+    approve_as_is: "Aprobar sin cambios", approved_title: "Gracias", approved_help: "Avisamos al remitente de que aprobó el texto.", paused_title: "Cambios en revisión", paused_help: "Alguien sugirió cambios. La firma continúa cuando el remitente los haya revisado.", review_title: "Revise el texto", review_help: "Puede aprobar el texto tal como está o sugerir cambios.", notary_title: "Acto notarial", notary_id: "Cómo identificó a los firmantes", notary_detail: "Datos del documento de identidad (tipo, estado emisor, últimos dígitos)", notary_venue: "Lugar (condado y estado)", notary_fee: "Honorarios cobrados", notary_attest: "Realicé este acto notarial y lo declarado en el certificado notarial es verdadero.", notary_session: "Abrir la sesión de audio y video", notary_remote: "Fue una notarización remota (audio y video)", notary_signers: "Firmantes", upload_ok: "Archivo adjuntado.", pay_cancelled: "El pago no se completó.", quote_update: "Actualizar total", form_name: "Su nombre completo", form_email: "Su correo electrónico", open_doc: "Abrir", back: "Volver", no_messages: "Aún no hay mensajes.", suggestion_status: "Su sugerencia: {status}", host_title: "Devuelva el dispositivo", choose_lang: "Idioma"
+  },
+  fr: {
+    _name: 'Français', loading: 'Chargement…', error: 'Une erreur est survenue', retry: 'Réessayer',
+    code_title: 'Saisissez votre code d’accès', code_help: 'L’expéditeur vous a donné un code d’accès par téléphone ou par un autre message.', code_label: 'Code d’accès', cont: 'Continuer', code_wrong: 'Ce code est incorrect.',
+    sms_title: 'Confirmez votre identité', sms_help: 'Nous allons envoyer un code à 6 chiffres au {phone}.', sms_send: 'M’envoyer un code', sms_enter: 'Saisissez le code à 6 chiffres', sms_verify: 'Vérifier', sms_resend: 'Envoyer un nouveau code', sms_sent: 'Code envoyé.',
+    idv_title: 'Vérifiez votre identité', idv_help: 'L’expéditeur vous demande de vérifier votre identité avec une pièce d’identité et un selfie avant de signer. Cela prend environ deux minutes.', idv_start: 'Commencer la vérification', idv_check: 'J’ai terminé — continuer', idv_pending: 'Votre vérification est en cours. Réessayez dans une minute.',
+    waiting_title: 'Ce n’est pas encore votre tour', waiting_help: 'Une autre personne signe d’abord. Nous vous écrirons quand ce sera votre tour.',
+    done_title: 'C’est terminé', done_help: 'Merci. Vous recevrez le document complet par e-mail quand tout le monde aura signé.',
+    finalizing_title: 'Finalisation du document', finalizing_help: 'Tout le monde a signé. Le PDF final est en préparation et vous sera envoyé dans quelques minutes.',
+    completed_title: 'Terminé', completed_help: 'Toutes les parties ont signé ce document.', download: 'Télécharger le PDF signé', fingerprint: 'Empreinte (SHA-256)', verify_link: 'Vérifier une copie',
+    closed_title: 'Ce document est clos', closed_help: 'Statut : {status}. Contactez l’expéditeur pour toute question.',
+    consent_title: 'Avant de commencer', agree: 'J’accepte — continuer', decline: 'Refuser de signer', decline_reason: 'Indiquez à l’expéditeur pourquoi vous refusez', decline_go: 'Refuser', declined_title: 'Vous avez refusé', declined_help: 'Nous avons prévenu l’expéditeur.',
+    from: 'De {sender} chez {org}', sign_title: 'Relire et signer', left: '{n} champ(s) obligatoire(s) restant(s)', next: 'Suivant', finish: 'Terminer', finishing: 'Signature…', view_only: 'Cette copie est pour information. Il n’y a rien à signer.',
+    adopt_title: 'Adoptez votre signature', tab_type: 'Saisir', tab_draw: 'Dessiner', clear: 'Effacer', full_name: 'Nom complet', initials: 'Initiales', adopt: 'Adopter et signer', draw_here: 'Dessinez votre signature ici',
+    sign_here: 'Signer', initial_here: 'Parapher', choose: 'Choisir…', attach: 'Joindre un fichier', uploading: 'Envoi…', remove: 'Retirer', required: 'Obligatoire', optional: 'Facultatif', fix: 'Corrigez ce champ',
+    pay_title: 'Paiement', pay_due: '{amount} est à régler lors de la signature.', pay_btn: 'Payer {amount}', paid: 'Payé {amount}', pay_wait: 'Confirmation du paiement…', pay_first: 'Payez d’abord, puis terminez la signature.',
+    quote_title: 'Tarifs', qty: 'Qté', price: 'Prix', item: 'Article', subtotal: 'Sous-total', discount: 'Remise', tax: 'Taxes', total: 'Total', optional_item: 'Facultatif — cochez pour inclure', per: 'par',
+    attach_title: 'Pièces justificatives', attach_help: 'L’expéditeur a demandé ces fichiers.', attach_add: 'Ajouter un fichier',
+    suggest: 'Proposer des modifications', suggest_title: 'Proposer des modifications', suggest_help: 'Modifiez le texte ci-dessous. Les sections verrouillées ne peuvent pas être modifiées. L’expéditeur examine vos propositions avant toute signature.', suggest_send: 'Envoyer les propositions', suggest_sent: 'Vos propositions ont été envoyées.', locked: 'Section verrouillée', cancel: 'Annuler', note: 'Note pour l’expéditeur (facultatif)',
+    inperson_title: 'Signature en personne', inperson_help: 'Remettez cet appareil à {name}. Hôte : {host}.', inperson_go: 'Je suis {name} — commencer', lang: 'Langue',
+    attachments_signer: 'Vos pièces jointes', page: 'Page {n}', of: 'sur', secure: 'Sécurisé par IntelliDocs', powered: 'Signature électronique par IntelliDocs',
+    form_title: 'Remplir et signer', form_help: 'Saisissez votre nom et votre e-mail pour commencer. Nous vous enverrons un code pour confirmer votre adresse.', form_start: 'Continuer', form_code: 'Code reçu par e-mail', form_closed: 'Ce formulaire n’accepte plus de réponses.',
+    room_title: 'Salle de négociation', room_post: 'Publier', room_msg: 'Écrire un message', room_docs: 'Documents', room_open: 'Ouvrir', room_activity: 'Messages',
+    approve_as_is: "Approuver sans modification", approved_title: "Merci", approved_help: "Nous avons informé l’expéditeur que vous avez approuvé le texte.", paused_title: "Modifications en cours d’examen", paused_help: "Quelqu’un a proposé des modifications. La signature reprendra après leur examen par l’expéditeur.", review_title: "Relisez le texte", review_help: "Vous pouvez approuver le texte tel quel ou proposer des modifications.", notary_title: "Acte notarié", notary_id: "Comment vous avez identifié le ou les signataires", notary_detail: "Pièce d’identité (type, État émetteur, derniers chiffres)", notary_venue: "Lieu (comté et État)", notary_fee: "Honoraires perçus", notary_attest: "J’ai accompli cet acte notarié et les déclarations du certificat notarial sont exactes.", notary_session: "Ouvrir la session audio-vidéo", notary_remote: "Il s’agissait d’une notarisation à distance (audio-vidéo)", notary_signers: "Signataires", upload_ok: "Fichier joint.", pay_cancelled: "Le paiement n’a pas abouti.", quote_update: "Mettre à jour le total", form_name: "Votre nom complet", form_email: "Votre e-mail", open_doc: "Ouvrir", back: "Retour", no_messages: "Aucun message pour l’instant.", suggestion_status: "Votre proposition : {status}", host_title: "Rendez l’appareil", choose_lang: "Langue"
+  },
+  de: {
+    _name: 'Deutsch', loading: 'Wird geladen…', error: 'Etwas ist schiefgelaufen', retry: 'Erneut versuchen',
+    code_title: 'Zugangscode eingeben', code_help: 'Der Absender hat Ihnen einen Zugangscode telefonisch oder per Nachricht gegeben.', code_label: 'Zugangscode', cont: 'Weiter', code_wrong: 'Dieser Code ist nicht richtig.',
+    sms_title: 'Bestätigen Sie Ihre Identität', sms_help: 'Wir senden einen 6-stelligen Code an {phone}.', sms_send: 'Code per SMS senden', sms_enter: '6-stelligen Code eingeben', sms_verify: 'Bestätigen', sms_resend: 'Neuen Code senden', sms_sent: 'Code gesendet.',
+    idv_title: 'Identität bestätigen', idv_help: 'Der Absender bittet Sie, Ihre Identität vor dem Unterschreiben mit einem Lichtbildausweis und einem Selfie zu bestätigen. Das dauert etwa zwei Minuten.', idv_start: 'Prüfung starten', idv_check: 'Fertig — weiter', idv_pending: 'Ihre Prüfung läuft noch. Versuchen Sie es in einer Minute erneut.',
+    waiting_title: 'Sie sind noch nicht an der Reihe', waiting_help: 'Zuerst unterschreibt eine andere Person. Wir benachrichtigen Sie per E-Mail.',
+    done_title: 'Fertig', done_help: 'Vielen Dank. Sie erhalten das fertige Dokument per E-Mail, sobald alle unterschrieben haben.',
+    finalizing_title: 'Dokument wird fertiggestellt', finalizing_help: 'Alle haben unterschrieben. Das fertige PDF wird erstellt und in wenigen Minuten per E-Mail gesendet.',
+    completed_title: 'Abgeschlossen', completed_help: 'Alle Parteien haben dieses Dokument unterschrieben.', download: 'Unterschriebenes PDF herunterladen', fingerprint: 'Fingerabdruck (SHA-256)', verify_link: 'Kopie prüfen',
+    closed_title: 'Dieses Dokument ist geschlossen', closed_help: 'Status: {status}. Wenden Sie sich bei Fragen an den Absender.',
+    consent_title: 'Bevor Sie beginnen', agree: 'Ich stimme zu — weiter', decline: 'Unterschrift ablehnen', decline_reason: 'Teilen Sie dem Absender den Grund mit', decline_go: 'Ablehnen', declined_title: 'Sie haben abgelehnt', declined_help: 'Wir haben den Absender informiert.',
+    from: 'Von {sender} bei {org}', sign_title: 'Prüfen und unterschreiben', left: 'Noch {n} Pflichtfelder', next: 'Weiter', finish: 'Abschließen', finishing: 'Wird unterschrieben…', view_only: 'Diese Kopie dient zur Information. Es gibt nichts zu unterschreiben.',
+    adopt_title: 'Unterschrift festlegen', tab_type: 'Tippen', tab_draw: 'Zeichnen', clear: 'Löschen', full_name: 'Vollständiger Name', initials: 'Initialen', adopt: 'Übernehmen und unterschreiben', draw_here: 'Unterschrift hier zeichnen',
+    sign_here: 'Unterschreiben', initial_here: 'Paraphieren', choose: 'Auswählen…', attach: 'Datei anhängen', uploading: 'Wird hochgeladen…', remove: 'Entfernen', required: 'Pflichtfeld', optional: 'Optional', fix: 'Bitte korrigieren Sie dieses Feld',
+    pay_title: 'Zahlung', pay_due: 'Bei der Unterschrift sind {amount} fällig.', pay_btn: '{amount} bezahlen', paid: '{amount} bezahlt', pay_wait: 'Zahlung wird bestätigt…', pay_first: 'Bitte zuerst bezahlen, dann unterschreiben.',
+    quote_title: 'Preise', qty: 'Menge', price: 'Preis', item: 'Position', subtotal: 'Zwischensumme', discount: 'Rabatt', tax: 'Steuer', total: 'Gesamt', optional_item: 'Optional — zum Hinzufügen ankreuzen', per: 'pro',
+    attach_title: 'Unterlagen', attach_help: 'Der Absender hat diese Dateien angefordert.', attach_add: 'Datei hinzufügen',
+    suggest: 'Änderungen vorschlagen', suggest_title: 'Änderungen vorschlagen', suggest_help: 'Bearbeiten Sie den Text unten. Gesperrte Abschnitte können nicht geändert werden. Der Absender prüft Ihre Vorschläge, bevor jemand unterschreibt.', suggest_send: 'Vorschläge senden', suggest_sent: 'Ihre Vorschläge wurden gesendet.', locked: 'Gesperrter Abschnitt', cancel: 'Abbrechen', note: 'Notiz an den Absender (optional)',
+    inperson_title: 'Unterschrift vor Ort', inperson_help: 'Geben Sie dieses Gerät an {name}. Gastgeber: {host}.', inperson_go: 'Ich bin {name} — starten', lang: 'Sprache',
+    attachments_signer: 'Ihre Anhänge', page: 'Seite {n}', of: 'von', secure: 'Gesichert durch IntelliDocs', powered: 'Elektronische Signatur von IntelliDocs',
+    form_title: 'Ausfüllen und unterschreiben', form_help: 'Geben Sie Namen und E-Mail ein. Wir senden Ihnen einen Code zur Bestätigung Ihrer Adresse.', form_start: 'Weiter', form_code: 'Code aus Ihrer E-Mail', form_closed: 'Dieses Formular nimmt keine Antworten mehr an.',
+    room_title: 'Verhandlungsraum', room_post: 'Senden', room_msg: 'Nachricht schreiben', room_docs: 'Dokumente', room_open: 'Öffnen', room_activity: 'Nachrichten',
+    approve_as_is: "Ohne Änderungen genehmigen", approved_title: "Vielen Dank", approved_help: "Wir haben dem Absender mitgeteilt, dass Sie den Text genehmigt haben.", paused_title: "Änderungen werden geprüft", paused_help: "Jemand hat Änderungen vorgeschlagen. Die Unterzeichnung geht weiter, sobald der Absender sie geprüft hat.", review_title: "Text prüfen", review_help: "Sie können den Text so genehmigen oder Änderungen vorschlagen.", notary_title: "Notarielle Handlung", notary_id: "Wie Sie die Unterzeichner identifiziert haben", notary_detail: "Ausweisdaten (Art, ausstellender Staat, letzte Ziffern)", notary_venue: "Ort (County und Bundesstaat)", notary_fee: "Erhobene Gebühr", notary_attest: "Ich habe diese notarielle Handlung vorgenommen, und die Angaben in der notariellen Bescheinigung sind wahr.", notary_session: "Audio-Video-Sitzung öffnen", notary_remote: "Dies war eine Fernbeurkundung (Audio-Video)", notary_signers: "Unterzeichner", upload_ok: "Datei angehängt.", pay_cancelled: "Die Zahlung wurde nicht abgeschlossen.", quote_update: "Summe aktualisieren", form_name: "Ihr vollständiger Name", form_email: "Ihre E-Mail-Adresse", open_doc: "Öffnen", back: "Zurück", no_messages: "Noch keine Nachrichten.", suggestion_status: "Ihr Vorschlag: {status}", host_title: "Geben Sie das Gerät zurück", choose_lang: "Sprache"
+  },
+  pt: {
+    _name: 'Português', loading: 'Carregando…', error: 'Algo deu errado', retry: 'Tentar novamente',
+    code_title: 'Digite seu código de acesso', code_help: 'O remetente forneceu um código de acesso por telefone ou outra mensagem.', code_label: 'Código de acesso', cont: 'Continuar', code_wrong: 'Esse código não está correto.',
+    sms_title: 'Confirme que é você', sms_help: 'Enviaremos um código de 6 dígitos para {phone}.', sms_send: 'Enviar código por SMS', sms_enter: 'Digite o código de 6 dígitos', sms_verify: 'Verificar', sms_resend: 'Enviar novo código', sms_sent: 'Código enviado.',
+    idv_title: 'Verifique sua identidade', idv_help: 'O remetente pede que você verifique sua identidade com um documento com foto e uma selfie antes de assinar. Leva cerca de dois minutos.', idv_start: 'Iniciar verificação', idv_check: 'Terminei — continuar', idv_pending: 'Sua verificação ainda está em análise. Tente novamente em um minuto.',
+    waiting_title: 'Ainda não é sua vez', waiting_help: 'Outra pessoa assina primeiro. Enviaremos um e-mail quando for sua vez.',
+    done_title: 'Concluído', done_help: 'Obrigado. Você receberá o documento completo por e-mail quando todos tiverem assinado.',
+    finalizing_title: 'Finalizando o documento', finalizing_help: 'Todos assinaram. O PDF final está sendo preparado e será enviado em alguns minutos.',
+    completed_title: 'Concluído', completed_help: 'Todas as partes assinaram este documento.', download: 'Baixar o PDF assinado', fingerprint: 'Impressão digital (SHA-256)', verify_link: 'Verificar uma cópia',
+    closed_title: 'Este documento está encerrado', closed_help: 'Situação: {status}. Fale com o remetente se tiver dúvidas.',
+    consent_title: 'Antes de começar', agree: 'Concordo — continuar', decline: 'Recusar assinatura', decline_reason: 'Diga ao remetente por que está recusando', decline_go: 'Recusar', declined_title: 'Você recusou', declined_help: 'Avisamos o remetente.',
+    from: 'De {sender} na {org}', sign_title: 'Revisar e assinar', left: 'Faltam {n} obrigatórios', next: 'Próximo', finish: 'Concluir', finishing: 'Assinando…', view_only: 'Esta cópia é informativa. Não há nada para assinar.',
+    adopt_title: 'Adote sua assinatura', tab_type: 'Digitar', tab_draw: 'Desenhar', clear: 'Limpar', full_name: 'Nome completo', initials: 'Iniciais', adopt: 'Adotar e assinar', draw_here: 'Desenhe sua assinatura aqui',
+    sign_here: 'Assinar', initial_here: 'Rubricar', choose: 'Escolha…', attach: 'Anexar arquivo', uploading: 'Enviando…', remove: 'Remover', required: 'Obrigatório', optional: 'Opcional', fix: 'Corrija este campo',
+    pay_title: 'Pagamento', pay_due: '{amount} deve ser pago na assinatura.', pay_btn: 'Pagar {amount}', paid: 'Pago {amount}', pay_wait: 'Confirmando seu pagamento…', pay_first: 'Pague primeiro e depois conclua a assinatura.',
+    quote_title: 'Preços', qty: 'Qtd.', price: 'Preço', item: 'Item', subtotal: 'Subtotal', discount: 'Desconto', tax: 'Impostos', total: 'Total', optional_item: 'Opcional — marque para incluir', per: 'por',
+    attach_title: 'Documentos de apoio', attach_help: 'O remetente solicitou estes arquivos.', attach_add: 'Adicionar arquivo',
+    suggest: 'Sugerir alterações', suggest_title: 'Sugerir alterações', suggest_help: 'Edite o texto abaixo. Seções bloqueadas não podem ser alteradas. O remetente revisa suas sugestões antes de qualquer assinatura.', suggest_send: 'Enviar sugestões', suggest_sent: 'Suas sugestões foram enviadas.', locked: 'Seção bloqueada', cancel: 'Cancelar', note: 'Nota para o remetente (opcional)',
+    inperson_title: 'Assinatura presencial', inperson_help: 'Entregue este dispositivo a {name}. Anfitrião: {host}.', inperson_go: 'Sou {name} — começar', lang: 'Idioma',
+    attachments_signer: 'Seus anexos', page: 'Página {n}', of: 'de', secure: 'Protegido por IntelliDocs', powered: 'Assinatura eletrônica por IntelliDocs',
+    form_title: 'Preencha e assine', form_help: 'Informe seu nome e e-mail para começar. Enviaremos um código para confirmar seu endereço.', form_start: 'Continuar', form_code: 'Código do seu e-mail', form_closed: 'Este formulário não aceita mais respostas.',
+    room_title: 'Sala de negociação', room_post: 'Publicar', room_msg: 'Escreva uma mensagem', room_docs: 'Documentos', room_open: 'Abrir', room_activity: 'Mensagens',
+    approve_as_is: "Aprovar sem alterações", approved_title: "Obrigado", approved_help: "Avisamos o remetente de que você aprovou o texto.", paused_title: "Alterações em análise", paused_help: "Alguém sugeriu alterações. A assinatura continua depois que o remetente as analisar.", review_title: "Revise o texto", review_help: "Você pode aprovar o texto como está ou sugerir alterações.", notary_title: "Ato notarial", notary_id: "Como você identificou o(s) signatário(s)", notary_detail: "Dados do documento de identidade (tipo, estado emissor, dígitos finais)", notary_venue: "Local (condado e estado)", notary_fee: "Taxa cobrada", notary_attest: "Realizei este ato notarial e as declarações do certificado notarial são verdadeiras.", notary_session: "Abrir a sessão de áudio e vídeo", notary_remote: "Foi uma notarização remota (áudio e vídeo)", notary_signers: "Signatários", upload_ok: "Arquivo anexado.", pay_cancelled: "O pagamento não foi concluído.", quote_update: "Atualizar total", form_name: "Seu nome completo", form_email: "Seu e-mail", open_doc: "Abrir", back: "Voltar", no_messages: "Ainda não há mensagens.", suggestion_status: "Sua sugestão: {status}", host_title: "Devolva o dispositivo", choose_lang: "Idioma"
+  }
+};
+</script>
+<script>
+/* IntelliDocs™ signing page (v1.2.0). Built into /sign/ by tools/build.js together with the shared field rules
+   (FieldCore) and the signer languages (I18N_STRINGS), so the page and the server check fields the same way.
+   Handles: signing links (#t=), self-service signing links (#form=), deal rooms (#room=), payment returns (?ps=). */
 (function () {
 'use strict';
 var API_URL = 'https://script.google.com/macros/s/AKfycbwOKXG-Hucgd1ORGfHhps-ystEZ6H_tBmFRYt70b75qHsLUAFX8eFInp4t01zKTOl2DzQ/exec';
-var token = (location.hash.match(/t=([a-f0-9]{64})/) || location.search.match(/t=([a-f0-9]{64})/) || [])[1] || '';
-var code = '', S = {}, adopted = null, values = {};
+var PDFJS = '/vendor/pdfjs/';
+var store = window.sessionStorage || { getItem: function () { return null; }, setItem: function () {}, removeItem: function () {} };
+var qs = function (re) { return (location.hash.match(re) || location.search.match(re) || [])[1] || ''; };
+var token = qs(/[#&?]t=([a-f0-9]{64})/), formTok = qs(/[#&?]form=([a-f0-9]{64})/), roomTok = qs(/[#&?]room=([a-f0-9]{64})/);
+var payReturn = qs(/[?&]ps=(cs_[A-Za-z0-9_]+)/), payCancel = /[?&]pc=1/.test(location.search), idvReturn = /[?&]idv=1/.test(location.search);
+if (!token && (payReturn || payCancel || idvReturn)) token = store.getItem('idt_t') || '';
+var code = store.getItem('idt_c_' + token.slice(0, 12)) || '', pass = store.getItem('idt_p_' + token.slice(0, 12)) || '';
+var lang = store.getItem('idt_lang') || (navigator.language || 'en').slice(0, 2);
+var S = {}, adopted = null, values = {}, signed = {}, errors = {}, pdfDoc = null, trackT = null;
+var today = (function () { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); })();
+
 function $(s, el) { return (el || document).querySelector(s); }
 function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function T(k, v) { var L = I18N_STRINGS[lang] || I18N_STRINGS.en, s = L[k] != null ? L[k] : I18N_STRINGS.en[k] != null ? I18N_STRINGS.en[k] : k; return String(s).replace(/\{(\w+)\}/g, function (m, x) { return v && v[x] != null ? v[x] : m; }); }
 function toast(t, bad) { var el = $('.toast') || document.body.appendChild(Object.assign(document.createElement('div'), { className: 'toast' })); el.className = 'toast' + (bad ? ' bad' : ''); el.textContent = t; el.style.display = 'block'; clearTimeout(el._t); el._t = setTimeout(function () { el.style.display = 'none'; }, bad ? 6000 : 3000); }
 function client() { var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {} return { ua: navigator.userAgent, tz: tz, lang: navigator.language, screen: screen.width + 'x' + screen.height }; }
-function call(action, payload) {
-  payload = Object.assign({ token: token, code: code }, payload || {});
-  if (!/^https?:/.test(API_URL)) return Promise.reject(new Error('This page is not connected to the IntelliDocs service.'));
+function call(action, payload, noAuth) {
+  payload = Object.assign(noAuth ? {} : { token: token, code: code, pass: pass }, { lang: lang }, payload || {});
+  if (!/^https?:/.test(API_URL)) return Promise.reject(new Error('This page is not connected to the signing service.'));
   return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: action, payload: payload }), redirect: 'follow' })
-    .then(function (r) { return r.json(); }, function () { throw new Error('Could not reach IntelliDocs. Check your connection and try again.'); })
+    .then(function (r) { return r.json(); }, function () { throw new Error('Could not connect. Check your connection and try again.'); })
     .then(function (r) { if (!r.ok) { var e = new Error(r.error || 'Request failed'); e.code = r.code; throw e; } return r.data; });
 }
-function screen1(html) { $('#bar').innerHTML = ''; $('#m').innerHTML = '<div class="card">' + html + '</div>'; }
-function today() { return new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }); }
-function initials(n) { return String(n || '').split(/\s+/).filter(Boolean).map(function (w) { return w[0].toUpperCase(); }).join('').slice(0, 4); }
+function remember() { store.setItem('idt_t', token); if (code) store.setItem('idt_c_' + token.slice(0, 12), code); if (pass) store.setItem('idt_p_' + token.slice(0, 12), pass); }
+function fmtMoney(n, c) { return FieldCore.fmtMoney(n, c); }
+function busy(b, on, label) { if (!b) return; if (on) { b._t = b.innerHTML; b.disabled = true; b.innerHTML = '<span class="spin"></span> ' + esc(label || ''); } else { b.disabled = false; if (b._t != null) b.innerHTML = b._t; } }
 
-function load() {
-  if (!token) return screen1('<h1>Link not recognized</h1><p class="muted">Open the “Review and sign” button in your email again. The link must be complete.</p>');
-  call('sign.open').then(render).catch(function (e) { screen1('<h1>' + (e.code === 'auth' ? 'This link no longer works' : 'Something went wrong') + '</h1><p class="muted">' + esc(e.message) + '</p>'); });
+/* ---------- branding, header, language ---------- */
+function brand(b, org) {
+  b = b || {}; var root = document.documentElement.style;
+  if (/^#[0-9a-f]{6}$/i.test(b.color || '')) root.setProperty('--brand', b.color);
+  root.setProperty('--accent', /^#[0-9a-f]{6}$/i.test(b.accent || '') ? b.accent : (/^#[0-9a-f]{6}$/i.test(b.color || '') ? b.color : '#7048ed'));
+  var a = $('.brand');
+  if (b.logo && /^data:image\/(png|jpeg);base64,/.test(b.logo)) a.innerHTML = '<img class="orglogo" src="' + b.logo + '" alt="' + esc(b.name || org || '') + '">';
+  else if (b.name || org) a.innerHTML = '<b>' + esc(b.name || org) + '</b>';
+  a.removeAttribute('href');
+  S.hideFooter = !!b.hideFooter;
 }
-function head(r) { return '<div class="xs faint" style="text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:#5635df">' + esc(r.envelope.org) + '</div>'; }
+function langPicker(list) {
+  if (!list || list.length < 2) return '';
+  return '<select class="lang" id="lng" aria-label="' + esc(T('choose_lang')) + '">' + list.map(function (l) { return '<option value="' + l.code + '"' + (l.code === lang ? ' selected' : '') + '>' + esc(l.name) + '</option>'; }).join('') + '</select>';
+}
+function bindLang(reload) { var s = $('#lng'); if (s) s.onchange = function () { lang = s.value; store.setItem('idt_lang', lang); document.documentElement.lang = lang; reload(); }; }
+function foot() { return S.hideFooter ? '' : '<div class="foot">' + esc(T('powered')) + '</div>'; }
+function screen1(html, list, reload) { $('#bar').innerHTML = langPicker(list || S.langs); bindLang(reload || load); $('#m').innerHTML = '<div class="card">' + html + '</div>' + foot(); }
+
+/* ---------- loading and gates ---------- */
+function load() {
+  if (formTok) return formStart();
+  if (roomTok) return roomLoad();
+  if (!token) return screen1('<h1>' + esc(T('error')) + '</h1><p class="muted">Open the link in your email again. The link must be complete.</p>');
+  remember();
+  var first = Promise.resolve();
+  if (payReturn) first = call('sign.payConfirm', { sessionId: payReturn }).then(function (x) { if (!x.paid) toast(T('pay_wait'), true); }).catch(function (e) { toast(e.message, true); });
+  if (payCancel) toast(T('pay_cancelled'), true);
+  if (payReturn || payCancel || idvReturn) history.replaceState(null, '', location.pathname + '#t=' + token);
+  payReturn = ''; payCancel = false;
+  first.then(function () { return call('sign.open'); }).then(render).catch(function (e) { screen1('<h1>' + esc(T('error')) + '</h1><p class="muted">' + esc(e.message) + '</p><p><button class="btn" id="rt">' + esc(T('retry')) + '</button></p>'); var b = $('#rt'); if (b) b.onclick = load; });
+}
+function head(r) { return '<div class="xs" style="text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--brand)">' + esc(r.envelope.org) + '</div>'; }
 function render(r) {
-  S = r; var e = r.envelope;
-  document.title = e.title + ' · IntelliDocs';
-  if (r.needCode) { screen1(head(r) + '<h1>' + esc(e.title) + '</h1><p class="muted">' + esc(e.sender) + ' protected this document with an access code. They will have shared it with you separately (for example by phone or text).</p><form id="cf"><input type="password" id="code" placeholder="Access code" autocomplete="one-time-code" autofocus><p><button class="btn primary">Continue</button></p></form>'); $('#cf').onsubmit = function (ev) { ev.preventDefault(); code = $('#code').value.trim(); call('sign.open').then(function (x) { if (x.needCode) { toast('That code is not correct.', true); return; } render(x); }).catch(function (er) { toast(er.message, true); }); }; return; }
-  if (r.completed) { screen1(head(r) + '<h1>✓ Completed</h1><p class="muted"><b>' + esc(e.title) + '</b> has been signed by everyone.</p><p><button class="btn primary" id="dl">Download the signed PDF</button></p>' + (r.sha256 ? '<p class="small muted">SHA-256 fingerprint<br><span class="hash">' + esc(r.sha256) + '</span></p><p class="small"><a href="/verify/' + (r.tokenId ? '?t=' + esc(r.tokenId) : '') + '">Verify a copy</a></p>' : '')); $('#dl').onclick = download; return; }
-  if (r.closed) { screen1(head(r) + '<h1>' + esc(e.statusLabel || 'Closed') + '</h1><p class="muted">This envelope is ' + esc((e.statusLabel || e.status).toLowerCase()) + ' and can no longer be signed. Contact ' + esc(e.sender) + ' (' + esc(e.senderEmail) + ') if you have questions.</p>'); return; }
-  if (r.waiting) { screen1(head(r) + '<h1>Not your turn yet</h1><p class="muted"><b>' + esc(e.title) + '</b> is being signed in order. We will email you when it is your turn.</p>'); return; }
-  if (r.done) { screen1(head(r) + '<h1>✓ You have signed</h1><p class="muted">Thank you, ' + esc(r.recipient.name) + '. Everyone will receive the completed document by email when all parties have signed.</p>'); return; }
-  if (r.recipient.role === 'signer' && !r.consented) return consent(r);
+  S = r; var e = r.envelope; S.langs = r.langs;
+  if (r.lang && r.lang !== lang && !store.getItem('idt_lang')) lang = r.lang;
+  document.documentElement.lang = lang; document.title = e.title;
+  brand(r.brand, e.org);
+  if (r.needCode) return gateCode(r);
+  if (r.needSms) return gateSms(r);
+  if (r.needIdv) return gateIdv(r);
+  if (r.completed) { screen1(head(r) + '<h1>✓ ' + esc(T('completed_title')) + '</h1><p class="muted"><b>' + esc(e.title) + '</b> — ' + esc(T('completed_help')) + '</p><p><button class="btn primary" id="dl">' + esc(T('download')) + '</button></p>' + (r.sha256 ? '<p class="small muted">' + esc(T('fingerprint')) + '<br><span class="hash">' + esc(r.sha256) + '</span></p><p class="small"><a href="/verify/' + (r.tokenId ? '?t=' + esc(r.tokenId) : '') + '">' + esc(T('verify_link')) + '</a></p>' : '')); $('#dl').onclick = download; return; }
+  if (r.finalizing) { screen1(head(r) + '<h1>' + esc(T('finalizing_title')) + '</h1><p class="muted">' + esc(T('finalizing_help')) + '</p>'); return; }
+  if (r.paused) { screen1(head(r) + '<h1>' + esc(T('paused_title')) + '</h1><p class="muted">' + esc(T('paused_help')) + '</p>'); return; }
+  if (r.closed) { screen1(head(r) + '<h1>' + esc(T('closed_title')) + '</h1><p class="muted">' + esc(T('closed_help', { status: (e.statusLabel || e.status).toLowerCase() })) + ' ' + esc(e.sender) + ' (' + esc(e.senderEmail) + ')</p>'); return; }
+  if (r.waiting) { screen1(head(r) + '<h1>' + esc(T('waiting_title')) + '</h1><p class="muted">' + esc(T('waiting_help')) + '</p>'); return; }
+  if (r.done) { screen1(head(r) + '<h1>✓ ' + esc(r.declined ? T('declined_title') : r.proposed ? T('suggest_sent') : T('done_title')) + '</h1><p class="muted">' + esc(r.declined ? T('declined_help') : T('done_help')) + '</p>'); return; }
+  if (r.recipient.inPerson && !r.consented && !S._handed) return handoff(r);
+  if (!r.consented) return consent(r);
   documentView(r);
+}
+function gateCode(r) {
+  screen1(head(r) + '<h1>' + esc(T('code_title')) + '</h1><p class="muted">' + esc(T('code_help')) + '</p><form id="cf"><label class="fl">' + esc(T('code_label')) + '</label><input type="password" id="code" autocomplete="one-time-code" autofocus><p><button class="btn primary">' + esc(T('cont')) + '</button></p></form>');
+  $('#cf').onsubmit = function (ev) { ev.preventDefault(); code = $('#code').value.trim(); remember(); call('sign.open').then(function (x) { if (x.needCode) return toast(T('code_wrong'), true); render(x); }).catch(function (er) { toast(er.message, true); }); };
+}
+function gateSms(r) {
+  screen1(head(r) + '<h1>' + esc(T('sms_title')) + '</h1><p class="muted">' + esc(T('sms_help', { phone: r.phone })) + '</p><p><button class="btn primary" id="snd">' + esc(T('sms_send')) + '</button></p><form id="sf" style="display:none"><label class="fl">' + esc(T('sms_enter')) + '</label><input type="text" id="sc" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><p class="row"><button class="btn primary">' + esc(T('sms_verify')) + '</button><button type="button" class="btn ghost" id="rs">' + esc(T('sms_resend')) + '</button></p></form>');
+  var send = function (b) { busy(b, true); call('sign.smsSend').then(function () { busy(b, false); toast(T('sms_sent')); $('#sf').style.display = ''; $('#snd').style.display = 'none'; $('#sc').focus(); }).catch(function (e) { busy(b, false); toast(e.message, true); }); };
+  $('#snd').onclick = function () { send(this); }; $('#rs').onclick = function () { send(this); };
+  $('#sf').onsubmit = function (ev) { ev.preventDefault(); var b = $('button', this); busy(b, true); call('sign.smsVerify', { smsCode: $('#sc').value }).then(function (x) { pass = x.pass; remember(); return call('sign.open'); }).then(render).catch(function (e) { busy(b, false); toast(e.message, true); }); };
+}
+function gateIdv(r) {
+  screen1(head(r) + '<h1>' + esc(T('idv_title')) + '</h1><p class="muted">' + esc(T('idv_help')) + '</p><p class="row"><button class="btn primary" id="iv">' + esc(T('idv_start')) + '</button><button class="btn" id="ic">' + esc(T('idv_check')) + '</button></p>');
+  $('#iv').onclick = function () { var b = this; busy(b, true); remember(); call('sign.idvStart').then(function (x) { busy(b, false); if (x.verified) return load(); location.href = x.url; }).catch(function (e) { busy(b, false); toast(e.message, true); }); };
+  $('#ic').onclick = function () { var b = this; busy(b, true); call('sign.idvCheck').then(function (x) { busy(b, false); if (!x.verified) return toast(x.message || T('idv_pending'), true); load(); }).catch(function (e) { busy(b, false); toast(e.message, true); }); };
+  if (idvReturn) { idvReturn = false; $('#ic').click(); }
+}
+function handoff(r) {
+  screen1(head(r) + '<h1>' + esc(T('inperson_title')) + '</h1><p class="muted">' + esc(T('inperson_help', { name: r.recipient.name, host: r.recipient.host })) + '</p><p><button class="btn primary" id="go">' + esc(T('inperson_go', { name: r.recipient.name })) + '</button></p>');
+  $('#go').onclick = function () { S._handed = true; render(S); };
 }
 function consent(r) {
   var e = r.envelope;
-  screen1(head(r) + '<h1>' + esc(e.title) + '</h1><p class="muted">' + esc(e.sender) + ' (' + esc(e.senderEmail) + ') sent this document for your signature' + (e.expiresAt ? ' by ' + new Date(e.expiresAt).toLocaleDateString() : '') + '.</p>' + (e.message ? '<p style="border-left:3px solid #8c70ef;padding-left:12px;color:#514b69">' + esc(e.message) + '</p>' : '') +
-    '<div class="disc"><b>' + esc(r.disclosure[0]) + '</b>' + r.disclosure.slice(1).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div><label style="display:flex;gap:8px;margin:14px 0;font-size:14px"><input type="checkbox" id="agree"> I agree to use electronic records and signatures.</label><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="go" disabled>Continue</button><button class="btn ghost" id="dec">Decline to sign</button></div>');
-  $('#agree').onchange = function () { $('#go').disabled = !this.checked; };
-  $('#go').onclick = function () { var b = this; b.disabled = true; call('sign.consent', { client: client() }).then(function () { r.consented = true; documentView(r); }).catch(function (er) { b.disabled = false; toast(er.message, true); }); };
-  $('#dec').onclick = decline;
+  screen1(head(r) + '<h1>' + esc(e.title) + '</h1><p class="muted">' + esc(T('from', { sender: e.sender, org: e.org })) + (e.sentBy ? ' · ' + esc(e.sentBy) : '') + (e.expiresAt ? ' · ' + new Date(e.expiresAt).toLocaleDateString(lang) : '') + '</p>' + (e.message ? '<p style="border-left:3px solid var(--brand);padding-left:12px;color:#514b69">' + esc(e.message) + '</p>' : '') +
+    '<h3 style="font:800 15px Manrope,sans-serif">' + esc(T('consent_title')) + '</h3><div class="disc"><b>' + esc(r.disclosure[0]) + '</b>' + r.disclosure.slice(1).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div><div class="row" style="margin-top:14px"><button class="btn primary" id="go">' + esc(T('agree')) + '</button>' + (r.canSign ? '<button class="btn ghost" id="dec">' + esc(T('decline')) + '</button>' : '') + '</div>');
+  $('#go').onclick = function () { var b = this; busy(b, true); call('sign.consent', { client: client() }).then(function () { r.consented = true; documentView(r); }).catch(function (er) { busy(b, false); toast(er.message, true); }); };
+  if ($('#dec')) $('#dec').onclick = decline;
 }
-function fieldHtml(f) {
-  var label = f.label || ({ signature: 'Sign', initials: 'Initial', date: 'Date', name: 'Name', email: 'Email', title: 'Title', company: 'Company', text: 'Text', checkbox: '' })[f.type];
-  if (f.type === 'date') return '<span class="f done" data-f="' + f.id + '">' + esc(today()) + '</span>';
-  if (f.type === 'email') return '<span class="f done" data-f="' + f.id + '">' + esc(S.recipient.email) + '</span>';
-  if (f.type === 'name') return '<span class="f' + (adopted ? ' done' : '') + '" data-f="' + f.id + '" data-t="name">' + esc(adopted ? adopted.name : 'Your name') + '</span>';
-  if (['text', 'title', 'company'].indexOf(f.type) >= 0) return '<span class="f' + (f.required ? ' req' : '') + '" data-f="' + f.id + '" data-t="text"><input type="text" placeholder="' + esc(label) + '" maxlength="200" value="' + esc(values[f.id] || '') + '"></span>';
-  if (f.type === 'checkbox') return '<span class="f' + (f.required ? ' req' : '') + '" data-f="' + f.id + '" data-t="check"><input type="checkbox"' + (values[f.id] ? ' checked' : '') + '> ' + esc(String(label).replace(/\*\s*$/, '')) + '</span>';
-  return '<span class="f req" data-f="' + f.id + '" data-t="' + f.type + '">' + (f.type === 'signature' ? '✍ Sign here' : '✍ Initial') + '</span>';
+
+/* ---------- fields ---------- */
+function mine() { return S.fields || []; }
+function liveVars() {
+  var v = {}; Object.keys(S.vars || {}).forEach(function (k) { v[k] = S.vars[k]; });
+  mine().forEach(function (f) { if (f.type === 'calc') return; var x = values[f.id]; if (f.type === 'number' || f.type === 'currency') { x = FieldCore.num(x); if (isNaN(x)) x = ''; } if (f.type === 'checkbox') x = !!x; if (FieldCore.INPUT[f.type]) v[f.name] = x == null ? '' : x; });
+  var all = S.allFields || mine();
+  for (var i = 0; i < 3; i++) all.forEach(function (f) { if (f.type === 'calc') v[f.name] = FieldCore.calcValue(f, v); });
+  return v;
 }
-function stamp(el, type) {
-  if (!adopted) return adopt(function () { stamp(el, type); });
-  el.classList.add('done'); values[el.dataset.f] = true;
-  if (type === 'signature') el.innerHTML = adopted.image ? '<img src="' + adopted.image + '" alt="Signature">' : '<span class="sig">' + esc(adopted.name) + '</span>';
-  else el.innerHTML = adopted.initialsImage ? '<img src="' + adopted.initialsImage + '" alt="Initials" style="height:30px">' : '<span class="sig" style="font-size:20px">' + esc(adopted.initials) + '</span>';
-  $$('[data-t=name]').forEach(function (n) { n.classList.add('done'); n.textContent = adopted.name; });
-  progress(); next(false);
+function isVisible(f, v) { return FieldCore.visible(f, v || liveVars()); }
+function fieldDone(f, v) {
+  if (!isVisible(f, v)) return true;
+  if (f.type === 'signature' || f.type === 'initials') return !!signed[f.id];
+  if (!FieldCore.INPUT[f.type]) return true;
+  var r = FieldCore.validate(f, values[f.id], today); return !r.error;
 }
+function requiredFields() { var v = liveVars(); return mine().filter(function (f) { return (f.required || f.type === 'signature' || f.type === 'initials') && isVisible(f, v) && (FieldCore.INPUT[f.type] || f.type === 'signature' || f.type === 'initials'); }); }
+function fieldLabel(f) { return FieldCore.displayLabel(f); }
+function calcText(f, v) { var n = FieldCore.calcValue(f, v); return f.currency ? fmtMoney(n, f.currency) : FieldCore.fmtNum(n, 2); }
+function sigHtml(type) { if (!adopted) return '✍ ' + esc(type === 'signature' ? T('sign_here') : T('initial_here')); if (type === 'signature') return adopted.image ? '<img src="' + adopted.image + '" alt="">' : '<span class="sig">' + esc(adopted.name) + '</span>'; return '<span class="sig" style="font-size:20px">' + esc(adopted.initials) + '</span>'; }
+/** Builds one field's control. Returns an element with class .f and data-f. */
+function widget(f) {
+  var el = document.createElement('span'), t = f.type, req = (f.required || t === 'signature' || t === 'initials') && t !== 'calc';
+  el.className = 'f' + (req ? ' req' : ''); el.dataset.f = f.id; el.dataset.t = t; el.title = fieldLabel(f);
+  var dflt = values[f.id] != null ? values[f.id] : (f.dflt != null && f.dflt !== '' ? f.dflt : '');
+  if (values[f.id] == null && dflt !== '' && FieldCore.INPUT[t]) values[f.id] = t === 'checkbox' ? /^(1|true|yes|on)$/i.test(dflt) : dflt;
+  var ro = f.readonly ? ' disabled' : '';
+  switch (t) {
+    case 'signature': case 'initials': el.innerHTML = signed[f.id] ? sigHtml(t) : '✍ ' + esc(t === 'signature' ? T('sign_here') : T('initial_here')); if (signed[f.id]) el.classList.add('done'); el.onclick = function () { stampSig(el, f); }; break;
+    case 'date': el.className = 'f done'; el.textContent = new Date().toLocaleDateString(lang, { year: 'numeric', month: 'long', day: 'numeric' }); break;
+    case 'email': el.className = 'f done'; el.textContent = S.recipient.email; break;
+    case 'name': el.className = 'f done'; el.dataset.name = '1'; el.textContent = adopted ? adopted.name : S.recipient.name; break;
+    case 'checkbox': el.innerHTML = '<label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox"' + (values[f.id] ? ' checked' : '') + ro + '> ' + esc(fieldLabel(f)) + '</label>'; $('input', el).onchange = function () { values[f.id] = this.checked; changed(f); }; break;
+    case 'dropdown': el.innerHTML = '<select' + ro + '><option value="">' + esc(fieldLabel(f) + ' — ' + T('choose')) + '</option>' + (f.options || []).map(function (o) { return '<option' + (String(values[f.id]) === o ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>'; $('select', el).onchange = function () { values[f.id] = this.value; changed(f); }; break;
+    case 'radio': el.classList.add('radio'); el.innerHTML = '<span class="xs" style="margin-right:6px">' + esc(fieldLabel(f)) + ':</span>' + (f.options || []).map(function (o) { return '<label><input type="radio" name="r_' + f.id + '" value="' + esc(o) + '"' + (String(values[f.id]) === o ? ' checked' : '') + ro + '> ' + esc(o) + '</label>'; }).join(''); $$('input', el).forEach(function (i) { i.onchange = function () { values[f.id] = i.value; changed(f); }; }); break;
+    case 'number': case 'currency': el.innerHTML = (t === 'currency' ? '<span>' + esc((FieldCore.CUR[f.currency] || f.currency + ' ').trim()) + '</span>' : '') + '<input type="text" inputmode="decimal" placeholder="' + esc(fieldLabel(f)) + '" value="' + esc(values[f.id] == null ? '' : values[f.id]) + '"' + ro + '>'; $('input', el).oninput = function () { values[f.id] = this.value; changed(f, true); }; $('input', el).onblur = function () { changed(f); }; break;
+    case 'dateinput': el.innerHTML = '<input type="date" aria-label="' + esc(fieldLabel(f)) + '" value="' + esc(values[f.id] || '') + '"' + (f.min ? ' min="' + esc(f.min === 'today' ? today : f.min) + '"' : '') + (f.max ? ' max="' + esc(f.max === 'today' ? today : f.max) + '"' : '') + ro + '>'; $('input', el).onchange = function () { values[f.id] = this.value; changed(f); }; break;
+    case 'attachment': attachWidget(el, f); break;
+    case 'calc': el.className = 'f calc'; el.dataset.calc = '1'; el.textContent = calcText(f, liveVars()); break;
+    default: el.innerHTML = '<input type="text" placeholder="' + esc(f.placeholder || fieldLabel(f)) + '" maxlength="' + (Number(f.maxlen) || 500) + '" value="' + esc(values[f.id] == null ? '' : values[f.id]) + '"' + ro + '>'; $('input', el).oninput = function () { values[f.id] = this.value; changed(f, true); }; $('input', el).onblur = function () { changed(f); };
+  }
+  return el;
+}
+function attachWidget(el, f) {
+  var v = values[f.id];
+  el.innerHTML = v && v.id ? '📎 ' + esc(v.name) + ' <button type="button" class="btn ghost" style="padding:0 6px;font-size:11px">' + esc(T('remove')) + '</button>' : '📎 ' + esc(fieldLabel(f)) + ' <input type="file" style="display:none" accept=".pdf,.png,.jpg,.jpeg,.docx,.txt"><button type="button" class="btn ghost" style="padding:0 6px;font-size:11px">' + esc(T('attach')) + '</button>';
+  var b = $('button', el), inp = $('input[type=file]', el);
+  if (v && v.id) b.onclick = function (ev) { ev.stopPropagation(); call('sign.removeAttachment', { id: v.id }).catch(function () {}); values[f.id] = null; attachWidget(el, f); changed(f); };
+  else { b.onclick = function (ev) { ev.stopPropagation(); inp.click(); }; inp.onchange = function () { upload(inp.files[0], b).then(function (a) { if (!a) return; values[f.id] = a; attachWidget(el, f); changed(f); }); }; }
+  el.classList.toggle('done', !!(v && v.id));
+}
+function upload(file, btn) {
+  if (!file) return Promise.resolve(null);
+  if (file.size > 10 * 1024 * 1024) { toast('Files must be 10 MB or smaller.', true); return Promise.resolve(null); }
+  busy(btn, true, T('uploading'));
+  return new Promise(function (res) { var fr = new FileReader(); fr.onload = function () { res(String(fr.result).split(',')[1]); }; fr.readAsDataURL(file); })
+    .then(function (b64) { return call('sign.attach', { name: file.name, mime: file.type || (/\.docx$/i.test(file.name) ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' : ''), base64: b64 }); })
+    .then(function (a) { busy(btn, false); toast(T('upload_ok')); S.attachments = (S.attachments || []).concat([a]); return a; })
+    .catch(function (e) { busy(btn, false); toast(e.message, true); return null; });
+}
+/** After a value changes: validate it, show or hide conditional fields, refresh calculated fields and progress. */
+function changed(f, typing) {
+  var v = liveVars(), el = $('[data-f="' + f.id + '"]');
+  if (el && FieldCore.INPUT[f.type]) {
+    var r = FieldCore.validate(f, values[f.id], today), has = values[f.id] != null && values[f.id] !== '' && values[f.id] !== false;
+    el.classList.toggle('done', !r.error && (has || !f.required));
+    var bad = !!r.error && has && !typing; el.classList.toggle('bad', bad); el.title = bad ? r.error : fieldLabel(f);
+  }
+  refresh(v);
+}
+function refresh(v) {
+  v = v || liveVars();
+  mine().forEach(function (f) {
+    var el = $('[data-f="' + f.id + '"]'); if (!el) return;
+    var show = isVisible(f, v); el.classList.toggle('hid', !show); if (el.parentNode && el.parentNode.classList && el.parentNode.classList.contains('pf')) el.parentNode.style.display = show ? '' : 'none';
+    if (f.type === 'calc') el.textContent = calcText(f, v);
+  });
+  progress();
+}
+function stampSig(el, f) {
+  if (!adopted || el.classList.contains('done')) return adopt(function () { signed[f.id] = true; redrawSigs(); progress(); next(false); });
+  signed[f.id] = true; redrawSigs(); progress(); next(false);
+}
+function redrawSigs() {
+  mine().forEach(function (f) { var el = $('[data-f="' + f.id + '"]'); if (!el) return; if ((f.type === 'signature' || f.type === 'initials') && signed[f.id]) { el.innerHTML = sigHtml(f.type); el.classList.add('done'); } });
+  $$('[data-name]').forEach(function (n) { n.textContent = adopted ? adopted.name : S.recipient.name; });
+}
+function progress() {
+  var req = requiredFields(), v = liveVars(), d = req.filter(function (f) { return fieldDone(f, v); }).length, left = req.length - d;
+  if ($('#prog')) $('#prog').textContent = left ? T('left', { n: left }) : '✓';
+  if ($('#fin')) $('#fin').className = 'btn ' + (left ? 'primary' : 'teal');
+}
+function next(scroll) {
+  $$('.f.cur').forEach(function (x) { x.classList.remove('cur'); });
+  var v = liveVars(), f = requiredFields().filter(function (x) { return !fieldDone(x, v); })[0];
+  if (!f) { if (scroll && $('#fin')) $('#fin').focus(); return; }
+  var el = $('[data-f="' + f.id + '"]'); if (!el) return; el.classList.add('cur');
+  if (scroll) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); var i = $('input,select', el); if (i) setTimeout(function () { try { i.focus(); } catch (e) {} }, 350); }
+}
+
+/* ---------- document view ---------- */
 function documentView(r) {
-  var e = r.envelope, signer = r.recipient.role === 'signer';
-  var wrap = document.createElement('div'); wrap.innerHTML = r.html;
-  $$('.sf', wrap).forEach(function (s) { var f = r.fields.filter(function (x) { return x.id === s.dataset.fid; })[0] || { id: s.dataset.fid, type: s.dataset.type, label: s.dataset.label }; var t = document.createElement('span'); t.innerHTML = fieldHtml(f); s.replaceWith(t.firstChild); });
-  $('#m').innerHTML = '<div style="max-width:820px;margin:0 auto 12px"><div class="xs faint">' + esc(e.org) + ' · from ' + esc(e.sender) + '</div><h2 style="font:800 20px Manrope,sans-serif;margin:2px 0 4px">' + esc(e.title) + '</h2><div class="xs faint">Signers: ' + r.signers.map(function (x) { return (x.status === 'signed' ? '✓ ' : '') + esc(x.name) + (x.me ? ' (you)' : ''); }).join(' · ') + '</div></div><div class="paper" id="doc"></div><div style="max-width:820px;margin:16px auto;text-align:center" class="xs faint">Signing as ' + esc(r.recipient.name) + ' &lt;' + esc(r.recipient.email) + '&gt; · Your consent, views and signature are recorded with the time and your browser details.</div>';
-  $('#doc').appendChild(wrap);
-  $('#bar').innerHTML = signer ? '<span class="prog" id="prog"></span><button class="btn" id="nx">Next field</button><button class="btn primary" id="fin">Finish</button><button class="btn ghost" id="dec2" title="Decline to sign">⋯</button>' : '<span class="prog">View only</span>';
-  if (!signer) return;
-  $$('.f[data-t=signature], .f[data-t=initials]').forEach(function (el) { el.onclick = function () { if (el.classList.contains('done')) { adopt(function () { stamp(el, el.dataset.t); }); } else stamp(el, el.dataset.t); }; });
-  $$('.f[data-t=text] input').forEach(function (i) { i.oninput = function () { values[i.parentNode.dataset.f] = i.value; i.parentNode.classList.toggle('done', !!i.value.trim()); progress(); }; });
-  $$('.f[data-t=check] input').forEach(function (i) { i.onchange = function () { values[i.parentNode.dataset.f] = i.checked; i.parentNode.classList.toggle('done', i.checked); progress(); }; });
-  $('#nx').onclick = function () { next(true); }; $('#fin').onclick = finish; $('#dec2').onclick = decline;
-  progress(); setTimeout(function () { next(true); }, 300);
+  var e = r.envelope, canSign = r.canSign;
+  $('#m').innerHTML = '<div style="max-width:820px;margin:0 auto 12px"><div class="xs faint">' + esc(T('from', { sender: e.sender, org: e.org })) + '</div><h2 style="font:800 20px Manrope,sans-serif;margin:2px 0 4px">' + esc(e.title) + '</h2><div class="xs faint">' + esc(T('notary_signers')) + ': ' + r.signers.map(function (x) { return (x.status === 'signed' ? '✓ ' : '') + esc(x.name) + (x.me ? ' ★' : ''); }).join(' · ') + '</div></div>' +
+    '<div id="panels"></div><div id="doc"></div><div id="after"></div><div style="max-width:820px;margin:16px auto;text-align:center" class="xs faint">' + esc(r.recipient.name) + ' &lt;' + esc(r.recipient.email) + '&gt;</div>' + foot();
+  $('#bar').innerHTML = langPicker(r.langs) + (canSign ? '<span class="prog" id="prog"></span><button class="btn" id="nx">' + esc(T('next')) + '</button><button class="btn primary" id="fin">' + esc(T('finish')) + '</button><button class="btn ghost" id="dec2" title="' + esc(T('decline')) + '">⋯</button>' : r.canSuggest ? '<button class="btn" id="sug">' + esc(T('suggest')) + '</button><button class="btn primary" id="apv">' + esc(T('approve_as_is')) + '</button>' : '<span class="prog">' + esc(T('view_only')) + '</span>');
+  bindLang(function () { documentView(S); });
+  panels(r);
+  if (r.mode === 'pdf') pdfView(r); else htmlView(r);
+  if (canSign) { $('#nx').onclick = function () { next(true); }; $('#fin').onclick = finish; $('#dec2').onclick = decline; }
+  if (r.canSuggest) { $('#sug').onclick = function () { suggest(r.source, r.locked, function (html, note) { return call('sign.propose', { html: html, note: note, client: client() }); }); }; $('#apv').onclick = function () { var b = this; busy(b, true); call('sign.propose', { approve: true, client: client() }).then(function () { screen1('<h1>✓ ' + esc(T('approved_title')) + '</h1><p class="muted">' + esc(T('approved_help')) + '</p>'); }).catch(function (er) { busy(b, false); toast(er.message, true); }); }; }
+  startTracking();
 }
-function required() { return S.fields.filter(function (f) { return f.required; }); }
-function isDone(f) { var el = $('[data-f="' + f.id + '"]'); return el && el.classList.contains('done'); }
-function progress() { var req = required(), d = req.filter(isDone).length; if ($('#prog')) $('#prog').textContent = d + ' of ' + req.length + ' required fields'; if ($('#fin')) $('#fin').className = 'btn ' + (d === req.length ? 'teal' : 'primary'); }
-function next(scroll) { $$('.f.cur').forEach(function (x) { x.classList.remove('cur'); }); var f = required().filter(function (x) { return !isDone(x); })[0]; if (!f) { if (scroll) $('#fin').focus(); return; } var el = $('[data-f="' + f.id + '"]'); el.classList.add('cur'); if (scroll) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); var i = $('input', el); if (i && scroll) setTimeout(function () { i.focus(); }, 300); }
+function htmlView(r) {
+  var wrap = document.createElement('div'); wrap.className = 'paper'; wrap.innerHTML = r.html;
+  $$('.sf', wrap).forEach(function (s) { var f = mine().filter(function (x) { return x.id === s.dataset.fid; })[0]; if (!f) { s.remove(); return; } s.replaceWith(widget(f)); });
+  $('#doc').appendChild(wrap); refresh(); setTimeout(function () { next(true); }, 300);
+}
+function loadScript(src) { return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function () { rej(new Error('Could not load the document viewer.')); }; document.head.appendChild(s); }); }
+function pdfLib() { return window.pdfjsLib ? Promise.resolve(window.pdfjsLib) : loadScript(PDFJS + 'pdf.min.js').then(function () { window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js'; return window.pdfjsLib; }); }
+function b64bytes(b64) { var bin = atob(b64), a = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return a; }
+function pdfView(r) {
+  $('#doc').innerHTML = '<div class="pages" id="pages"><div class="card"><span class="spin"></span> ' + esc(T('loading')) + '</div></div>';
+  var load1 = pdfDoc ? Promise.resolve(pdfDoc) : Promise.all([pdfLib(), call('sign.pdf')]).then(function (x) { return x[0].getDocument({ data: b64bytes(x[1].base64), isEvalSupported: false }).promise; });
+  load1.then(function (doc) {
+    pdfDoc = doc; var box = $('#pages'); box.innerHTML = '';
+    var width = Math.min(box.clientWidth || 860, 900), jobs = [];
+    for (var n = 1; n <= doc.numPages; n++) jobs.push(drawPage(doc, n, width, box));
+    return Promise.all(jobs);
+  }).then(function () {
+    (r.filled || []).forEach(function (x) { var ov = $('#ov' + x.page); if (!ov) return; var d = place(document.createElement('div'), x); d.className = 'pf filled'; d.innerHTML = x.image ? '<img src="' + x.image + '" alt="">' : x.sig ? '<span class="sig">' + esc(x.sig) + '</span>' : esc(x.text); ov.appendChild(d); });
+    (r.pending || []).forEach(function (x) { var ov = $('#ov' + x.page); if (!ov) return; var d = place(document.createElement('div'), x); d.className = 'pf other'; d.textContent = x.label; ov.appendChild(d); });
+    mine().forEach(function (f) { var ov = $('#ov' + f.page); if (!ov) return; var d = place(document.createElement('div'), f); d.className = 'pf'; d.appendChild(widget(f)); ov.appendChild(d); });
+    refresh(); setTimeout(function () { next(true); }, 300);
+  }).catch(function (e) { $('#pages').innerHTML = '<div class="card bad">' + esc(e.message) + '</div>'; });
+}
+function place(d, f) { d.style.left = (f.x * 100) + '%'; d.style.top = (f.y * 100) + '%'; d.style.width = (f.w * 100) + '%'; d.style.height = (f.h * 100) + '%'; return d; }
+function drawPage(doc, n, width, box) {
+  var pg = document.createElement('div'); pg.className = 'pg'; pg.dataset.page = n; pg.innerHTML = '<canvas class="pdf"></canvas><div class="ov" id="ov' + n + '"></div><span class="pgno">' + esc(T('page', { n: n })) + ' ' + esc(T('of')) + ' ' + doc.numPages + '</span>'; box.appendChild(pg);
+  return doc.getPage(n).then(function (page) {
+    var v1 = page.getViewport({ scale: 1 }), scale = width / v1.width, dpr = Math.min(window.devicePixelRatio || 1, 2), vp = page.getViewport({ scale: scale * dpr }), cv = $('canvas', pg);
+    cv.width = vp.width; cv.height = vp.height; pg.style.width = width + 'px'; pg.style.maxWidth = '100%'; pg.style.aspectRatio = v1.width + ' / ' + v1.height;
+    return page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+  });
+}
+
+/* ---------- panels: payment, pricing, attachments, notary ---------- */
+function panels(r) {
+  var h = '';
+  if (r.quote) {
+    var q = r.quote.quote, c = q.currency, ch = r.quote.canChoose;
+    h += '<div class="panel" id="qp"><h3>' + esc(q.title || T('quote_title')) + '</h3><table><tr><th>' + esc(T('item')) + '</th><th class="n">' + esc(T('qty')) + '</th><th class="n">' + esc(T('price')) + '</th><th class="n">' + esc(T('total')) + '</th></tr>' +
+      q.lines.map(function (l) { return '<tr><td>' + (l.optional && ch ? '<label><input type="checkbox" data-ql="' + esc(l.id) + '"' + (l.included ? ' checked' : '') + '> ' : '') + '<b>' + esc(l.name) + '</b>' + (l.optional && ch ? '</label><div class="xs faint">' + esc(T('optional_item')) + '</div>' : '') + (l.description ? '<div class="xs muted">' + esc(l.description) + '</div>' : '') + '</td><td class="n">' + (l.qtyEditable && ch ? '<input type="number" data-qq="' + esc(l.id) + '" value="' + esc(l.qty) + '" min="' + esc(l.min || 0) + '"' + (l.max ? ' max="' + esc(l.max) + '"' : '') + ' style="width:70px;padding:4px">' : esc(FieldCore.fmtNum(l.qty))) + (l.unit ? ' ' + esc(l.unit) : '') + '</td><td class="n">' + esc(fmtMoney(l.price, c)) + (l.recurring ? '/' + esc(l.recurring) : '') + '</td><td class="n">' + (l.included ? esc(fmtMoney(l.amount, c)) : '—') + '</td></tr>'; }).join('') +
+      '<tr><td colspan="3" class="n">' + esc(T('subtotal')) + '</td><td class="n">' + esc(fmtMoney(q.subtotal, c)) + '</td></tr>' + (q.discount ? '<tr><td colspan="3" class="n">' + esc(T('discount')) + '</td><td class="n">−' + esc(fmtMoney(q.discount, c)) + '</td></tr>' : '') + (q.tax ? '<tr><td colspan="3" class="n">' + esc(T('tax')) + '</td><td class="n">' + esc(fmtMoney(q.tax, c)) + '</td></tr>' : '') + '<tr><th colspan="3" class="n">' + esc(T('total')) + ' (' + esc(c) + ')</th><th class="n">' + esc(fmtMoney(q.total, c)) + '</th></tr></table>' + (ch ? '<p style="margin:8px 0 0"><button class="btn" id="qu">' + esc(T('quote_update')) + '</button></p>' : '') + '</div>';
+  }
+  if (r.payment) {
+    var p = r.payment, amt = fmtMoney(p.amount, p.currency);
+    h += '<div class="panel"><h3>' + esc(T('pay_title')) + '</h3>' + (p.paid ? '<span class="pill ok">✓ ' + esc(T('paid', { amount: fmtMoney(p.paid.amount, p.paid.currency) })) + '</span>' : '<p class="small muted" style="margin:0 0 8px">' + esc(T('pay_due', { amount: amt })) + (p.description ? ' — ' + esc(p.description) : '') + '</p><button class="btn primary" id="pay">' + esc(T('pay_btn', { amount: amt })) + '</button>') + '</div>';
+  }
+  if (r.requestAttachments || (r.attachments || []).length) {
+    h += '<div class="panel"><h3>' + esc(T('attach_title')) + '</h3>' + (r.requestAttachments ? '<p class="small muted" style="margin:0 0 8px">' + esc(T('attach_help')) + ' <b>' + esc(r.requestAttachments) + '</b></p>' : '') + '<div id="atl">' + (r.attachments || []).map(function (a) { return '<div class="row small" style="margin-bottom:4px">📎 ' + esc(a.name) + ' <span class="faint">' + Math.round((a.size || 0) / 1024) + ' KB</span> <button class="btn ghost" data-ra="' + esc(a.id) + '" style="padding:0 6px;font-size:12px">' + esc(T('remove')) + '</button></div>'; }).join('') + '</div>' + (r.canSign ? '<input type="file" id="atf" style="display:none" accept=".pdf,.png,.jpg,.jpeg,.docx,.txt"><button class="btn" id="atb">' + esc(T('attach_add')) + '</button>' : '') + '</div>';
+  }
+  if (r.notary) {
+    var n = r.notary;
+    h += '<div class="panel" id="np"><h3>' + esc(T('notary_title')) + ': ' + esc(n.actLabel) + '</h3><p class="small muted" style="margin:0">' + esc(n.commission) + ' · ' + esc(n.state) + (n.expires ? ' · ' + esc(n.expires) : '') + '</p>' + (n.sessionUrl ? '<p><a class="btn" target="_blank" rel="noopener" href="' + esc(n.sessionUrl) + '">' + esc(T('notary_session')) + '</a></p>' : '') +
+      '<div class="small" style="margin:8px 0">' + n.signers.map(function (x) { return (x.status === 'signed' ? '✓ ' : '○ ') + esc(x.name) + (x.idVerified ? ' <span class="pill ok">ID ✓</span>' : '') + (x.smsVerified ? ' <span class="pill">SMS ✓</span>' : ''); }).join('<br>') + '</div>' +
+      '<label class="fl">' + esc(T('notary_id')) + '</label><select id="nid" style="width:100%;padding:9px;border:1px solid #d9d2ee;border-radius:10px"><option value="">' + esc(T('choose')) + '</option>' + Object.keys(n.idMethods).map(function (k) { return '<option value="' + k + '">' + esc(n.idMethods[k]) + '</option>'; }).join('') + '</select>' +
+      '<label class="fl">' + esc(T('notary_detail')) + '</label><input type="text" id="ndt" maxlength="200"><label class="fl">' + esc(T('notary_venue')) + '</label><input type="text" id="nvn" maxlength="120"><label class="fl">' + esc(T('notary_fee')) + '</label><input type="text" id="nfe" inputmode="decimal" value="0">' +
+      '<label style="display:flex;gap:8px;margin:10px 0 0;font-size:14px"><input type="checkbox" id="nrm"> ' + esc(T('notary_remote')) + '</label><label style="display:flex;gap:8px;margin:8px 0 0;font-size:14px"><input type="checkbox" id="nat"> ' + esc(T('notary_attest')) + '</label></div>';
+  }
+  $('#panels').innerHTML = h;
+  if ($('#pay')) $('#pay').onclick = function () { var b = this; if (!S.consented) return; busy(b, true); remember(); call('sign.payStart').then(function (x) { if (x.paid) return load(); location.href = x.url; }).catch(function (e) { busy(b, false); toast(e.message, true); }); };
+  if ($('#qu')) $('#qu').onclick = function () { var b = this, choices = {}; $$('[data-ql]').forEach(function (i) { choices[i.dataset.ql] = Object.assign(choices[i.dataset.ql] || {}, { include: i.checked }); }); $$('[data-qq]').forEach(function (i) { choices[i.dataset.qq] = Object.assign(choices[i.dataset.qq] || {}, { qty: i.value }); }); busy(b, true); call('sign.quoteChoose', { choices: choices }).then(function () { return call('sign.open'); }).then(function (x) { S = x; documentView(x); }).catch(function (e) { busy(b, false); toast(e.message, true); }); };
+  if ($('#atb')) { $('#atb').onclick = function () { $('#atf').click(); }; $('#atf').onchange = function () { upload(this.files[0], $('#atb')).then(function (a) { if (a) panels(S); }); }; }
+  $$('[data-ra]').forEach(function (b) { b.onclick = function () { call('sign.removeAttachment', { id: b.dataset.ra }).then(function () { S.attachments = S.attachments.filter(function (a) { return a.id !== b.dataset.ra; }); panels(S); }).catch(function (e) { toast(e.message, true); }); }; });
+}
+
+/* ---------- suggested edits (reviewers and deal rooms) ---------- */
+var ANCHOR_RE = /\{\{\s*(signature|initials|date|name|email|title|company|text|checkbox|dropdown|radio|number|currency|dateinput|attachment|calc)\s*:\s*(\d{1,2})(?:\s*:\s*([^{}]{1,400}?))?\s*\}\}/gi;
+function suggest(source, locked, send) {
+  var html = String(source || '').replace(ANCHOR_RE, function (m, t, n) { return '<span class="anchor" contenteditable="false" data-a="' + esc(btoa(unescape(encodeURIComponent(m)))) + '">' + esc(FieldCore.LABELS[String(t).toLowerCase()] || t) + ' ' + n + '</span>'; });
+  var bg = document.createElement('div'); bg.className = 'modal-bg'; bg.style.alignItems = 'stretch'; bg.style.overflow = 'auto';
+  bg.innerHTML = '<div class="modal" style="max-width:900px"><h2 style="font:800 19px Manrope,sans-serif;margin:0 0 4px">' + esc(T('suggest_title')) + '</h2><p class="small muted">' + esc(T('suggest_help')) + '</p><div class="ed" id="ed" contenteditable="true"></div><label class="fl">' + esc(T('note')) + '</label><textarea id="nt" rows="2" maxlength="1000"></textarea><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn ghost" id="c">' + esc(T('cancel')) + '</button><button class="btn primary" id="s">' + esc(T('suggest_send')) + '</button></div></div>';
+  document.body.appendChild(bg); var ed = $('#ed', bg); ed.innerHTML = html;
+  $$('[data-lock="1"]', ed).forEach(function (x) { x.setAttribute('contenteditable', 'false'); x.title = T('locked'); });
+  $('#c', bg).onclick = function () { bg.remove(); };
+  $('#s', bg).onclick = function () {
+    var b = this, copy = ed.cloneNode(true);
+    $$('.anchor', copy).forEach(function (a) { a.replaceWith(document.createTextNode(decodeURIComponent(escape(atob(a.dataset.a))))); });
+    $$('[contenteditable]', copy).forEach(function (x) { x.removeAttribute('contenteditable'); if (x.getAttribute('title') === T('locked')) x.removeAttribute('title'); });
+    busy(b, true); send(copy.innerHTML, $('#nt', bg).value).then(function (x) { bg.remove(); toast(T('suggest_sent')); if (x && x.documents) roomRender(x); else if (!roomTok) screen1('<h1>✓ ' + esc(T('suggest_sent')) + '</h1>'); }).catch(function (e) { busy(b, false); toast(e.message, true); });
+  };
+}
+
+/* ---------- signature, finish, decline, download ---------- */
+function initials(n) { return String(n || '').split(/\s+/).filter(Boolean).map(function (w) { return w[0].toUpperCase(); }).join('').slice(0, 4); }
 function adopt(done) {
   var bg = document.createElement('div'); bg.className = 'modal-bg';
-  bg.innerHTML = '<div class="modal"><h2 style="font:800 19px Manrope,sans-serif;margin:0 0 4px">Adopt your signature</h2><p class="small muted" style="margin:0">Used wherever you sign or initial in this document.</p><div style="margin-top:12px"><label class="xs faint" style="font-weight:700">FULL NAME</label><input type="text" id="an" value="' + esc(adopted ? adopted.name : S.recipient.name) + '"></div><div class="tabs"><button class="tab on" data-k="type">Type</button><button class="tab" data-k="draw">Draw</button></div><div id="ap"></div><p class="xs faint">By selecting “Adopt and sign”, I agree that this signature is the electronic representation of my signature for this document.</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" id="ac">Cancel</button><button class="btn primary" id="ao">Adopt and sign</button></div></div>';
+  bg.innerHTML = '<div class="modal"><h2 style="font:800 19px Manrope,sans-serif;margin:0 0 4px">' + esc(T('adopt_title')) + '</h2><label class="fl">' + esc(T('full_name')) + '</label><input type="text" id="an" value="' + esc(adopted ? adopted.name : S.recipient.name) + '"><div class="tabs"><button class="tab on" data-k="type">' + esc(T('tab_type')) + '</button><button class="tab" data-k="draw">' + esc(T('tab_draw')) + '</button></div><div id="ap"></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn ghost" id="ac">' + esc(T('cancel')) + '</button><button class="btn primary" id="ao">' + esc(T('adopt')) + '</button></div></div>';
   document.body.appendChild(bg);
   var mode = 'type', cv = null, ctx = null, drew = false;
   var draw = function () {
     $$('.tab', bg).forEach(function (t) { t.classList.toggle('on', t.dataset.k === mode); });
-    if (mode === 'type') { $('#ap', bg).innerHTML = '<div class="typed" id="tp"></div><div class="xs faint" style="margin-top:4px">Initials: <b id="ti"></b></div>'; var upd = function () { $('#tp', bg).textContent = $('#an', bg).value; $('#ti', bg).textContent = initials($('#an', bg).value); }; $('#an', bg).oninput = upd; upd(); }
-    else { $('#ap', bg).innerHTML = '<canvas id="cv"></canvas><div style="display:flex;justify-content:space-between;margin-top:4px"><span class="xs faint">Draw with your mouse, finger or stylus</span><button class="btn ghost" id="clr" style="padding:2px 8px;font-size:12px">Clear</button></div>'; cv = $('#cv', bg); var r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; cv.width = r.width * dpr; cv.height = r.height * dpr; ctx = cv.getContext('2d'); ctx.scale(dpr, dpr); ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#2a1d7a'; drew = false;
+    if (mode === 'type') { $('#ap', bg).innerHTML = '<div class="typed" id="tp"></div><div class="xs faint" style="margin-top:4px">' + esc(T('initials')) + ': <b id="ti"></b></div>'; var upd = function () { $('#tp', bg).textContent = $('#an', bg).value; $('#ti', bg).textContent = initials($('#an', bg).value); }; $('#an', bg).oninput = upd; upd(); }
+    else {
+      $('#ap', bg).innerHTML = '<canvas id="cv" aria-label="' + esc(T('draw_here')) + '"></canvas><div class="row" style="justify-content:space-between;margin-top:4px"><span class="xs faint">' + esc(T('draw_here')) + '</span><button class="btn ghost" id="clr" style="padding:2px 8px;font-size:12px">' + esc(T('clear')) + '</button></div>';
+      cv = $('#cv', bg); var b0 = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; cv.width = b0.width * dpr; cv.height = b0.height * dpr; ctx = cv.getContext('2d'); ctx.scale(dpr, dpr); ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#2a1d7a'; drew = false;
       var down = false, last = null, pos = function (e) { var b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
       cv.onpointerdown = function (e) { down = true; last = pos(e); cv.setPointerCapture(e.pointerId); }; cv.onpointermove = function (e) { if (!down) return; var p = pos(e); ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); last = p; drew = true; }; cv.onpointerup = cv.onpointercancel = function () { down = false; };
-      $('#clr', bg).onclick = function () { ctx.clearRect(0, 0, cv.width, cv.height); drew = false; }; }
+      $('#clr', bg).onclick = function () { ctx.clearRect(0, 0, cv.width, cv.height); drew = false; };
+    }
   };
   $$('.tab', bg).forEach(function (t) { t.onclick = function () { mode = t.dataset.k; draw(); }; });
   draw();
   $('#ac', bg).onclick = function () { bg.remove(); };
   $('#ao', bg).onclick = function () {
-    var name = $('#an', bg).value.trim(); if (name.length < 2) return toast('Type your full name.', true);
-    if (mode === 'draw' && !drew) return toast('Draw your signature, or switch to Type.', true);
+    var name = $('#an', bg).value.trim(); if (name.length < 2) return toast(T('full_name'), true);
+    if (mode === 'draw' && !drew) return toast(T('draw_here'), true);
     adopted = { method: mode === 'draw' ? 'drawn' : 'typed', name: name, initials: initials(name), image: mode === 'draw' ? scaled(cv) : '' };
-    if (adopted.image && adopted.image.length > 290000) { adopted.image = ''; adopted.method = 'typed'; toast('The drawing was too detailed; using your typed name instead.', true); }
-    bg.remove(); done();
+    if (adopted.image && adopted.image.length > 290000) { adopted.image = ''; adopted.method = 'typed'; }
+    bg.remove(); redrawSigs(); done();
   };
 }
 function scaled(c) { var w = Math.min(600, c.width), h = Math.round(c.height * w / c.width), o = document.createElement('canvas'); o.width = w; o.height = h; o.getContext('2d').drawImage(c, 0, 0, w, h); return o.toDataURL('image/png'); }
 function finish() {
-  var miss = required().filter(function (f) { return !isDone(f); });
-  if (miss.length) { toast(miss.length + ' required field' + (miss.length > 1 ? 's' : '') + ' left.', true); next(true); return; }
+  var v = liveVars(), miss = requiredFields().filter(function (f) { return !fieldDone(f, v); });
+  mine().forEach(function (f) { if (FieldCore.INPUT[f.type] && isVisible(f, v)) changed(f); });
+  if (miss.length) { var f0 = miss[0], er = FieldCore.validate(f0, values[f0.id], today).error; toast(er || T('left', { n: miss.length }), true); next(true); return; }
+  if (S.payment && !S.payment.paid) { toast(T('pay_first'), true); var pb = $('#pay'); if (pb) pb.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
   if (!adopted) return adopt(finish);
-  var vals = {}; S.fields.forEach(function (f) { if (f.type === 'checkbox') vals[f.id] = values[f.id] === true; else if (['text', 'title', 'company'].indexOf(f.type) >= 0) vals[f.id] = values[f.id] || ''; });
-  var b = $('#fin'); b.disabled = true; b.innerHTML = '<span class="spin"></span> Signing…';
-  call('sign.submit', { signature: { method: adopted.method, name: adopted.name, image: adopted.image, initials: adopted.initials }, values: vals, client: client() }).then(function (r) {
-    screen1('<h1>✓ Signed</h1><p class="muted">Thank you, ' + esc(adopted.name) + '. ' + (r.completed ? 'Everyone has signed — the completed document is ready.' : 'We will email everyone the completed document when all parties have signed.') + '</p>' + (r.completed ? '<p><button class="btn primary" id="dl">Download the signed PDF</button></p><p class="small muted">SHA-256 fingerprint<br><span class="hash">' + esc(r.sha256) + '</span></p>' + (r.tokenId ? '<p class="small">Registered in TrustChain as <b>' + esc(r.tokenId) + '</b> · <a href="/verify/?t=' + esc(r.tokenId) + '">verify</a></p>' : '') : ''));
+  var vals = {}; mine().forEach(function (f) { if (FieldCore.INPUT[f.type] && isVisible(f, v)) vals[f.id] = values[f.id] == null ? '' : values[f.id]; });
+  var payload = { signature: { method: adopted.method, name: adopted.name, image: adopted.image, initials: adopted.initials }, values: vals, client: client() };
+  if (S.notary) payload.notary = { idMethod: $('#nid').value, idDetail: $('#ndt').value, venue: $('#nvn').value, fee: $('#nfe').value, remote: $('#nrm').checked, attest: $('#nat').checked };
+  var b = $('#fin'); busy(b, true, T('finishing'));
+  call('sign.submit', payload).then(function (r) {
+    stopTracking();
+    screen1('<h1>✓ ' + esc(r.completed ? T('completed_title') : r.finalizing ? T('finalizing_title') : T('done_title')) + '</h1><p class="muted">' + esc(r.completed ? T('completed_help') : r.finalizing ? T('finalizing_help') : T('done_help')) + '</p>' + (r.completed ? '<p><button class="btn primary" id="dl">' + esc(T('download')) + '</button></p><p class="small muted">' + esc(T('fingerprint')) + '<br><span class="hash">' + esc(r.sha256) + '</span></p>' : '') + (S.recipient.inPerson ? '<p class="small muted">' + esc(T('host_title')) + '</p>' : ''));
     if ($('#dl')) $('#dl').onclick = download;
-  }).catch(function (e) { b.disabled = false; b.textContent = 'Finish'; toast(e.message, true); });
+  }).catch(function (e) { busy(b, false); toast(e.message, true); });
 }
 function decline() {
   var bg = document.createElement('div'); bg.className = 'modal-bg';
-  bg.innerHTML = '<div class="modal"><h2 style="font:800 19px Manrope,sans-serif;margin:0 0 8px">Decline to sign?</h2><p class="small muted">The sender is notified and the envelope is closed for everyone.</p><textarea id="rs" rows="3" placeholder="Reason (required)"></textarea><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button class="btn ghost" id="c">Cancel</button><button class="btn" id="d" style="color:#b3263e;border-color:#f2b8c4">Decline</button></div></div>';
+  bg.innerHTML = '<div class="modal"><h2 style="font:800 19px Manrope,sans-serif;margin:0 0 8px">' + esc(T('decline')) + '</h2><textarea id="rs" rows="3" placeholder="' + esc(T('decline_reason')) + '"></textarea><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn ghost" id="c">' + esc(T('cancel')) + '</button><button class="btn" id="d" style="color:#b3263e;border-color:#f2b8c4">' + esc(T('decline_go')) + '</button></div></div>';
   document.body.appendChild(bg);
   $('#c', bg).onclick = function () { bg.remove(); };
-  $('#d', bg).onclick = function () { var reason = $('#rs', bg).value.trim(); if (reason.length < 3) return toast('Tell the sender why.', true); call('sign.decline', { reason: reason, client: client() }).then(function () { bg.remove(); screen1('<h1>You declined</h1><p class="muted">' + esc(S.envelope.sender) + ' has been notified.</p>'); }).catch(function (e) { toast(e.message, true); }); };
+  $('#d', bg).onclick = function () { var reason = $('#rs', bg).value.trim(); if (reason.length < 3) return toast(T('decline_reason'), true); call('sign.decline', { reason: reason, client: client() }).then(function () { bg.remove(); stopTracking(); screen1('<h1>' + esc(T('declined_title')) + '</h1><p class="muted">' + esc(T('declined_help')) + '</p>'); }).catch(function (e) { toast(e.message, true); }); };
 }
-function download() { var b = this; b.disabled = true; call('sign.download').then(function (x) { var bin = atob(x.base64), a = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); var l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([a], { type: 'application/pdf' })); l.download = x.name; document.body.appendChild(l); l.click(); b.disabled = false; }).catch(function (e) { b.disabled = false; toast(e.message, true); }); }
+function download() { var b = this; busy(b, true); call('sign.download').then(function (x) { var l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([b64bytes(x.base64)], { type: 'application/pdf' })); l.download = x.name; document.body.appendChild(l); l.click(); busy(b, false); }).catch(function (e) { busy(b, false); toast(e.message, true); }); }
+
+/* ---------- view tracking (time on each page, how far they scrolled) ---------- */
+function startTracking() {
+  stopTracking(); var seen = {}, last = Date.now(), depth = 0, first = true;
+  var visiblePage = function () { var pgs = $$('.pg'); if (!pgs.length) return 1; var mid = window.innerHeight / 2, best = 1; pgs.forEach(function (p) { var b = p.getBoundingClientRect(); if (b.top <= mid && b.bottom >= mid) best = Number(p.dataset.page); }); return best; };
+  var tick = function () { var now = Date.now(), sec = Math.round((now - last) / 1000); last = now; if (document.hidden || !sec) return; var pgN = visiblePage(); seen[pgN] = (seen[pgN] || 0) + sec; var h = document.documentElement; depth = Math.max(depth, Math.min(1, (h.scrollTop + window.innerHeight) / Math.max(1, h.scrollHeight))); };
+  var flush = function () { tick(); var total = Object.keys(seen).reduce(function (a, k) { return a + seen[k]; }, 0); if (!total && !first) return; var body = { seconds: total, pages: seen, depth: Math.round(depth * 100) / 100, start: first }; first = false; seen = {}; call('sign.track', body).catch(function () {}); };
+  trackT = setInterval(function () { tick(); }, 5000); S._flushT = setInterval(flush, 20000);
+  document.addEventListener('visibilitychange', S._vis = function () { if (document.hidden) flush(); else last = Date.now(); });
+  flush();
+}
+function stopTracking() { clearInterval(trackT); clearInterval(S._flushT); if (S._vis) document.removeEventListener('visibilitychange', S._vis); }
+
+/* ---------- self-service signing links ---------- */
+function formStart() {
+  call('form.open', { form: formTok }, true).then(function (f) {
+    S.langs = f.langs; if (f.lang && !store.getItem('idt_lang')) lang = f.lang; brand(f.brand, '');
+    if (!f.open) return screen1('<h1>' + esc(f.title || f.name) + '</h1><p class="muted">' + esc(T('form_closed')) + '</p>', f.langs, formStart);
+    screen1('<h1>' + esc(f.title || f.name) + '</h1><p class="muted">' + esc(f.message || T('form_help')) + '</p>' + (f.payment ? '<p class="small"><span class="pill">' + esc(T('pay_due', { amount: fmtMoney(f.payment.amount, f.payment.currency) })) + '</span></p>' : '') + '<form id="ff"><label class="fl">' + esc(T('form_name')) + '</label><input type="text" id="fn" autocomplete="name" maxlength="100"><label class="fl">' + esc(T('form_email')) + '</label><input type="text" id="fe" autocomplete="email" inputmode="email" maxlength="200"><p><button class="btn primary">' + esc(T('form_start')) + '</button></p></form><form id="fc" style="display:none"><label class="fl">' + esc(T('form_code')) + '</label><input type="text" id="fcc" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><p><button class="btn primary">' + esc(T('sms_verify')) + '</button></p></form>', f.langs, formStart);
+    var ticket = '';
+    var go = function (x) { token = x.token; code = ''; pass = ''; formTok = ''; history.replaceState(null, '', location.pathname + '#t=' + token); load(); };
+    $('#ff').onsubmit = function (ev) { ev.preventDefault(); var b = $('button', this); busy(b, true); call('form.start', { form: formTok, name: $('#fn').value, email: $('#fe').value }, true).then(function (x) { busy(b, false); if (x.token) return go(x); ticket = x.ticket; $('#ff').style.display = 'none'; $('#fc').style.display = ''; if (x.demoCode) $('#fcc').value = x.demoCode; $('#fcc').focus(); }).catch(function (e) { busy(b, false); toast(e.message, true); }); };
+    $('#fc').onsubmit = function (ev) { ev.preventDefault(); var b = $('button', this); busy(b, true); call('form.verify', { form: formTok, ticket: ticket, code: $('#fcc').value }, true).then(go).catch(function (e) { busy(b, false); toast(e.message, true); }); };
+  }).catch(function (e) { screen1('<h1>' + esc(T('error')) + '</h1><p class="muted">' + esc(e.message) + '</p>'); });
+}
+
+/* ---------- deal rooms ---------- */
+function roomLoad() { call('room.open', { room: roomTok }, true).then(roomRender).catch(function (e) { screen1('<h1>' + esc(T('error')) + '</h1><p class="muted">' + esc(e.message) + '</p>'); }); }
+function roomRender(r) {
+  S.room = r; brand(r.brand, r.org); document.title = r.name;
+  var st = {}; (r.proposals || []).forEach(function (p) { st[p.docId] = p; });
+  $('#bar').innerHTML = '<span class="prog">' + esc(r.me.name) + '</span>';
+  $('#m').innerHTML = '<div style="max-width:820px;margin:0 auto 12px"><div class="xs" style="text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--brand)">' + esc(r.org) + ' · ' + esc(T('room_title')) + '</div><h2 style="font:800 22px Manrope,sans-serif;margin:2px 0 4px">' + esc(r.name) + '</h2></div>' +
+    '<div class="panel"><h3>' + esc(T('room_docs')) + '</h3>' + (r.documents.length ? r.documents.map(function (d) { var p = st[d.id]; return '<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0"><div><b>' + esc(d.title) + '</b> <span class="xs faint">v' + d.version + ' · ' + esc(d.status) + (d.locked ? ' · 🔒 ' + d.locked : '') + '</span>' + (p ? '<div class="xs muted">' + esc(T('suggestion_status', { status: p.status })) + (p.reply ? ' — ' + esc(p.reply) : '') + '</div>' : '') + '</div><div class="row"><button class="btn" data-open="' + esc(d.id) + '">' + esc(T('open_doc')) + '</button>' + (d.canSuggest ? '<button class="btn" data-sug="' + esc(d.id) + '">' + esc(T('suggest')) + '</button>' : '') + '</div></div>'; }).join('') : '<p class="muted small">—</p>') + '</div>' +
+    '<div class="panel"><h3>' + esc(T('room_activity')) + '</h3><div class="msgs" id="msgs">' + (r.messages.length ? r.messages.map(function (x) { return '<div class="msg' + (x.mine ? ' me' : '') + '"><div class="who">' + esc(x.by) + ' · ' + esc(new Date(x.at).toLocaleString(lang)) + '</div>' + esc(x.text).replace(/\n/g, '<br>') + '</div>'; }).join('') : '<p class="muted small">' + esc(T('no_messages')) + '</p>') + '</div>' + (r.status === 'open' ? '<form id="mf" class="row"><textarea id="mt" rows="2" placeholder="' + esc(T('room_msg')) + '" style="flex:1"></textarea><button class="btn primary">' + esc(T('room_post')) + '</button></form>' : '') + '</div><div id="docv"></div>' + foot();
+  var box = $('#msgs'); box.scrollTop = box.scrollHeight;
+  if ($('#mf')) $('#mf').onsubmit = function (ev) { ev.preventDefault(); var t = $('#mt').value.trim(); if (!t) return; var b = $('button', this); busy(b, true); call('room.post', { room: roomTok, text: t }, true).then(roomRender).catch(function (e) { busy(b, false); toast(e.message, true); }); };
+  $$('[data-open]').forEach(function (b) { b.onclick = function () { var d = r.documents.filter(function (x) { return x.id === b.dataset.open; })[0]; $('#docv').innerHTML = '<div class="paper" style="margin-top:14px">' + d.html + '</div>'; $('#docv').scrollIntoView({ behavior: 'smooth' }); }; });
+  $$('[data-sug]').forEach(function (b) { b.onclick = function () { var d = r.documents.filter(function (x) { return x.id === b.dataset.sug; })[0]; suggest(d.source, null, function (html, note) { return call('room.propose', { room: roomTok, docId: d.id, html: html, note: note }, true); }); }; });
+}
+
 load();
 })();
+
 </script>
 </body>
 </html>
