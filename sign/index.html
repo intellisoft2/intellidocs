@@ -349,6 +349,7 @@ var token = qs(/[#&?]t=([a-f0-9]{64})/), formTok = qs(/[#&?]form=([a-f0-9]{64})/
 var payReturn = qs(/[?&]ps=(cs_[A-Za-z0-9_]+)/), payCancel = /[?&]pc=1/.test(location.search), idvReturn = /[?&]idv=1/.test(location.search);
 if (!token && (payReturn || payCancel || idvReturn)) token = store.getItem('idt_t') || '';
 var code = store.getItem('idt_c_' + token.slice(0, 12)) || '', pass = store.getItem('idt_p_' + token.slice(0, 12)) || '';
+var emailPass = store.getItem('idt_ep_' + token.slice(0, 24)) || '';
 var lang = store.getItem('idt_lang') || (navigator.language || 'en').slice(0, 2);
 var S = {}, adopted = null, values = {}, signed = {}, errors = {}, pdfDoc = null, trackT = null;
 var today = (function () { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); })();
@@ -360,7 +361,7 @@ function T(k, v) { var L = I18N_STRINGS[lang] || I18N_STRINGS.en, s = L[k] != nu
 function toast(t, bad) { var el = $('.toast') || document.body.appendChild(Object.assign(document.createElement('div'), { className: 'toast' })); el.className = 'toast' + (bad ? ' bad' : ''); el.textContent = t; el.style.display = 'block'; clearTimeout(el._t); el._t = setTimeout(function () { el.style.display = 'none'; }, bad ? 6000 : 3000); }
 function client() { var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {} return { ua: navigator.userAgent, tz: tz, lang: navigator.language, screen: screen.width + 'x' + screen.height }; }
 function call(action, payload, noAuth) {
-  payload = Object.assign(noAuth ? {} : { token: token, code: code, pass: pass }, { lang: lang }, payload || {});
+  payload = Object.assign(noAuth ? {} : { token: token, code: code, pass: pass, emailPass: emailPass }, { lang: lang }, payload || {});
   if (!/^https?:/.test(API_URL)) return Promise.reject(new Error('This page is not connected to the signing service.'));
   return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: action, payload: payload }), redirect: 'follow' })
     .then(function (r) { return r.json(); }, function () { throw new Error('Could not connect. Check your connection and try again.'); })
@@ -409,6 +410,7 @@ function render(r) {
   document.documentElement.lang = lang; document.title = e.title;
   brand(r.brand, e.org);
   if (r.needCode) return gateCode(r);
+  if (r.needEmailOtp) return gateEmail(r);
   if (r.needSms) return gateSms(r);
   if (r.needIdv) return gateIdv(r);
   if (r.completed) { screen1(head(r) + '<h1>✓ ' + esc(T('completed_title')) + '</h1><p class="muted"><b>' + esc(e.title) + '</b> — ' + esc(T('completed_help')) + '</p><p><button class="btn primary" id="dl">' + esc(T('download')) + '</button></p>' + (r.sha256 ? '<p class="small muted">' + esc(T('fingerprint')) + '<br><span class="hash">' + esc(r.sha256) + '</span></p><p class="small"><a href="/verify/' + (r.tokenId ? '?t=' + esc(r.tokenId) : '') + '">' + esc(T('verify_link')) + '</a></p>' : '')); $('#dl').onclick = download; return; }
@@ -424,6 +426,11 @@ function render(r) {
 function gateCode(r) {
   screen1(head(r) + '<h1>' + esc(T('code_title')) + '</h1><p class="muted">' + esc(T('code_help')) + '</p><form id="cf"><label class="fl">' + esc(T('code_label')) + '</label><input type="password" id="code" autocomplete="one-time-code" autofocus><p><button class="btn primary">' + esc(T('cont')) + '</button></p></form>');
   $('#cf').onsubmit = function (ev) { ev.preventDefault(); code = $('#code').value.trim(); remember(); call('sign.open').then(function (x) { if (x.needCode) return toast(T('code_wrong'), true); render(x); }).catch(function (er) { toast(er.message, true); }); };
+}
+function gateEmail(r) {
+  screen1(head(r) + '<h1>Verify your email</h1><p class="muted">Request a one-time code sent to the recipient email address.</p><button class="btn primary" id="esend">Send code</button><form id="ef"><label class="fl">Email code</label><input id="ec" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required><p><button class="btn primary">Verify code</button></p></form>');
+  $('#esend').onclick = function () { var b=this; busy(b,true); call('sign.emailSend').then(function(){toast('Code submitted to mail service');}).catch(function(e){toast(e.message,true);}).finally(function(){busy(b,false);}); };
+  $('#ef').onsubmit = function(ev){ev.preventDefault();var b=$('button',this);busy(b,true);call('sign.emailVerify',{emailCode:$('#ec').value}).then(function(x){emailPass=x.emailPass;store.setItem('idt_ep_'+token.slice(0,24),emailPass);return call('sign.open');}).then(render).catch(function(e){busy(b,false);toast(e.message,true);});};
 }
 function gateSms(r) {
   screen1(head(r) + '<h1>' + esc(T('sms_title')) + '</h1><p class="muted">' + esc(T('sms_help', { phone: r.phone })) + '</p><p><button class="btn primary" id="snd">' + esc(T('sms_send')) + '</button></p><form id="sf" style="display:none"><label class="fl">' + esc(T('sms_enter')) + '</label><input type="text" id="sc" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><p class="row"><button class="btn primary">' + esc(T('sms_verify')) + '</button><button type="button" class="btn ghost" id="rs">' + esc(T('sms_resend')) + '</button></p></form>');
@@ -747,7 +754,7 @@ function formStart() {
     if (!f.open) return screen1('<h1>' + esc(f.title || f.name) + '</h1><p class="muted">' + esc(T('form_closed')) + '</p>', f.langs, formStart);
     screen1('<h1>' + esc(f.title || f.name) + '</h1><p class="muted">' + esc(f.message || T('form_help')) + '</p>' + (f.payment ? '<p class="small"><span class="pill">' + esc(T('pay_due', { amount: fmtMoney(f.payment.amount, f.payment.currency) })) + '</span></p>' : '') + '<form id="ff"><label class="fl">' + esc(T('form_name')) + '</label><input type="text" id="fn" autocomplete="name" maxlength="100"><label class="fl">' + esc(T('form_email')) + '</label><input type="text" id="fe" autocomplete="email" inputmode="email" maxlength="200"><p><button class="btn primary">' + esc(T('form_start')) + '</button></p></form><form id="fc" style="display:none"><label class="fl">' + esc(T('form_code')) + '</label><input type="text" id="fcc" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><p><button class="btn primary">' + esc(T('sms_verify')) + '</button></p></form>', f.langs, formStart);
     var ticket = '';
-    var go = function (x) { token = x.token; code = ''; pass = ''; formTok = ''; history.replaceState(null, '', location.pathname + '#t=' + token); load(); };
+    var go = function (x) { token = x.token; code = ''; pass = ''; emailPass = ''; formTok = ''; history.replaceState(null, '', location.pathname + '#t=' + token); load(); };
     $('#ff').onsubmit = function (ev) { ev.preventDefault(); var b = $('button', this); busy(b, true); call('form.start', { form: formTok, name: $('#fn').value, email: $('#fe').value }, true).then(function (x) { busy(b, false); if (x.token) return go(x); ticket = x.ticket; $('#ff').style.display = 'none'; $('#fc').style.display = ''; if (x.demoCode) $('#fcc').value = x.demoCode; $('#fcc').focus(); }).catch(function (e) { busy(b, false); toast(e.message, true); }); };
     $('#fc').onsubmit = function (ev) { ev.preventDefault(); var b = $('button', this); busy(b, true); call('form.verify', { form: formTok, ticket: ticket, code: $('#fcc').value }, true).then(go).catch(function (e) { busy(b, false); toast(e.message, true); }); };
   }).catch(function (e) { screen1('<h1>' + esc(T('error')) + '</h1><p class="muted">' + esc(e.message) + '</p>'); });
