@@ -8,7 +8,7 @@
 <title>Review and sign · IntelliDocs</title>
 <link rel="icon" href="/brand/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Dancing+Script:wght@600&family=Great+Vibes&family=Allura&family=Caveat&display=swap" rel="stylesheet">
 <style>
 :root{--brand:#5635df;--accent:#7048ed;--ink:#211b3b;--dim:#615d76;--faint:#8b87a0;--line:#e7e3f2;--bg:#f2eff9}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "DM Sans",system-ui,sans-serif}
@@ -65,6 +65,8 @@ select.lang{border:1px solid #d9d2ee;border-radius:8px;padding:5px 6px;font:13px
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.stack>*+*{margin-top:10px}
 label.fl{display:block;font-size:12px;font-weight:700;color:var(--dim);margin:10px 0 4px}
 @media(max-width:700px){.ed{padding:18px 14px}.bar .prog{display:none}.f{max-width:100%}}
+
+.modal-bg{overflow:auto}.modal{max-height:88vh;overflow:auto}.typed{overflow-wrap:anywhere}.pf>.f,.pf.filled{min-width:0;min-height:0;overflow:hidden;line-height:1;gap:2px}.pf>.f img,.pf.filled img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;min-width:0}.pf>.f .sig,.pf.filled .sig{line-height:1;white-space:nowrap}.f.done.req:after{display:none}.pf>.f.done{padding:1px 2px}.pf.filled{justify-content:center}.f img{max-width:100%;object-fit:contain}
 </style>
 </head>
 <body>
@@ -585,7 +587,8 @@ function pdfView(r) {
   }).catch(function (e) { $('#pages').innerHTML = '<div class="card bad">' + esc(e.message) + '</div>'; });
 }
 /** Shrinks the text in small PDF fields (for example a date in a narrow box) until it fits on one line. */
-function fitFields() { $$('.pf>.f').forEach(function (el) { el.style.fontSize = ''; var fs = parseFloat(getComputedStyle(el).fontSize) || 11; while (el.scrollWidth > el.clientWidth + 1 && fs > 7) { fs -= 0.5; el.style.fontSize = fs + 'px'; } }); }
+function fitFields() { $$('.pf>.f, .pf.filled').forEach(function (el) { var target = el.querySelector('.sig') || el; target.style.fontSize = ''; var fs = Math.min(parseFloat(getComputedStyle(target).fontSize) || 11, Math.max(1,el.clientHeight-4)); target.style.fontSize = fs+'px'; while ((el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1 || target.scrollWidth > el.clientWidth - 4 || target.scrollHeight > el.clientHeight) && fs > 2) { fs -= 0.5; target.style.fontSize = fs+'px'; } }); }
+window.addEventListener('resize', function () { requestAnimationFrame(fitFields); });
 function place(d, f) { d.style.left = (f.x * 100) + '%'; d.style.top = (f.y * 100) + '%'; d.style.width = (f.w * 100) + '%'; d.style.height = (f.h * 100) + '%'; return d; }
 function drawPage(doc, n, width, box) {
   var pg = document.createElement('div'); pg.className = 'pg'; pg.dataset.page = n; pg.innerHTML = '<canvas class="pdf"></canvas><div class="ov" id="ov' + n + '"></div><span class="pgno">' + esc(T('page', { n: n })) + ' ' + esc(T('of')) + ' ' + doc.numPages + '</span>'; box.appendChild(pg);
@@ -648,12 +651,14 @@ function suggest(source, locked, send) {
 function initials(n) { return String(n || '').split(/\s+/).filter(Boolean).map(function (w) { return w[0].toUpperCase(); }).join('').slice(0, 4); }
 function adopt(done) {
   var bg = document.createElement('div'); bg.className = 'modal-bg';
-  bg.innerHTML = '<div class="modal"><h2 style="font:800 19px Manrope,sans-serif;margin:0 0 4px">' + esc(T('adopt_title')) + '</h2><label class="fl">' + esc(T('full_name')) + '</label><input type="text" id="an" value="' + esc(adopted ? adopted.name : S.recipient.name) + '"><div class="tabs"><button class="tab on" data-k="type">' + esc(T('tab_type')) + '</button><button class="tab" data-k="draw">' + esc(T('tab_draw')) + '</button></div><div id="ap"></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn ghost" id="ac">' + esc(T('cancel')) + '</button><button class="btn primary" id="ao">' + esc(T('adopt')) + '</button></div></div>';
+  bg.innerHTML = '<div class="modal"><h2 style="font:800 19px Manrope,sans-serif;margin:0 0 4px">' + esc(T('adopt_title')) + '</h2><label class="fl">' + esc(T('full_name')) + '</label><input type="text" id="an" value="' + esc(adopted ? adopted.name : S.recipient.name) + '"><div class="tabs"><button class="tab on" data-k="type">' + esc(T('tab_type')) + '</button><button class="tab" data-k="draw">' + esc(T('tab_draw')) + '</button><button class="tab" data-k="upload">Upload</button></div><div id="ap"></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn ghost" id="ac">' + esc(T('cancel')) + '</button><button class="btn primary" id="ao">' + esc(T('adopt')) + '</button></div></div>';
   document.body.appendChild(bg);
-  var mode = 'type', cv = null, ctx = null, drew = false;
+  var mode = 'type', cv = null, ctx = null, drew = false, style = 0, uploaded = null;
+  var fonts = ['600 48px "Dancing Script"','48px "Great Vibes"','48px "Allura"','48px "Caveat"','italic 48px Georgia'];
   var draw = function () {
     $$('.tab', bg).forEach(function (t) { t.classList.toggle('on', t.dataset.k === mode); });
-    if (mode === 'type') { $('#ap', bg).innerHTML = '<div class="typed" id="tp"></div><div class="xs faint" style="margin-top:4px">' + esc(T('initials')) + ': <b id="ti"></b></div>'; var upd = function () { $('#tp', bg).textContent = $('#an', bg).value; $('#ti', bg).textContent = initials($('#an', bg).value); }; $('#an', bg).oninput = upd; upd(); }
+    if (mode === 'type') { $('#ap', bg).innerHTML = '<label class="fl">Signature style</label><select id="sf"><option value="0">Classic script</option><option value="1">Elegant</option><option value="2">Flowing</option><option value="3">Handwritten</option><option value="4">Formal italic</option></select><div class="typed" id="tp"></div><div class="xs faint" style="margin-top:4px">' + esc(T('initials')) + ': <b id="ti"></b></div>'; var upd = function () { $('#tp', bg).textContent = $('#an', bg).value; $('#ti', bg).textContent = initials($('#an', bg).value); }; $('#sf', bg).value = style; $('#sf', bg).onchange = function () { style = Number(this.value); upd(); }; $('#an', bg).oninput = upd; var old = upd; upd = function () { old(); $('#tp', bg).style.font = fonts[style] + ', cursive'; }; $('#an', bg).oninput = upd; upd(); }
+    else if (mode === 'upload') { uploaded = null; $('#ap', bg).innerHTML = '<label class="fl">Upload your own signature (PNG or JPEG, up to 5 MB)</label><input type="file" id="su" accept="image/png,image/jpeg"><img id="sp" alt="Signature preview" style="display:none;max-width:100%;max-height:150px;object-fit:contain">'; $('#su', bg).onchange = function () { uploaded = null; var file = this.files[0]; if (!file || !/^(image\/png|image\/jpeg)$/.test(file.type) || file.size > 5000000) return toast('Choose a PNG or JPEG under 5 MB.', true); var im = new Image(), url = URL.createObjectURL(file); im.onload = function () { URL.revokeObjectURL(url); if (!bg.isConnected || mode !== 'upload' || $('#su', bg).files[0] !== file) return; var c = document.createElement('canvas'), k = Math.min(1, 900 / Math.max(im.width, im.height)); c.width = Math.max(1, Math.round(im.width*k)); c.height = Math.max(1, Math.round(im.height*k)); c.getContext('2d').drawImage(im,0,0,c.width,c.height); uploaded = scaled(c); $('#sp', bg).src = uploaded; $('#sp', bg).style.display = 'block'; }; im.onerror = function () { URL.revokeObjectURL(url); toast('Invalid image.', true); }; im.src = url; }; }
     else {
       $('#ap', bg).innerHTML = '<canvas id="cv" aria-label="' + esc(T('draw_here')) + '"></canvas><div class="row" style="justify-content:space-between;margin-top:4px"><span class="xs faint">' + esc(T('draw_here')) + '</span><button class="btn ghost" id="clr" style="padding:2px 8px;font-size:12px">' + esc(T('clear')) + '</button></div>';
       cv = $('#cv', bg); var b0 = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; cv.width = b0.width * dpr; cv.height = b0.height * dpr; ctx = cv.getContext('2d'); ctx.scale(dpr, dpr); ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#2a1d7a'; drew = false;
@@ -665,15 +670,25 @@ function adopt(done) {
   $$('.tab', bg).forEach(function (t) { t.onclick = function () { mode = t.dataset.k; draw(); }; });
   draw();
   $('#ac', bg).onclick = function () { bg.remove(); };
-  $('#ao', bg).onclick = function () {
+  $('#ao', bg).onclick = async function () {
     var name = $('#an', bg).value.trim(); if (name.length < 2) return toast(T('full_name'), true);
     if (mode === 'draw' && !drew) return toast(T('draw_here'), true);
-    adopted = { method: mode === 'draw' ? 'drawn' : 'typed', name: name, initials: initials(name), image: mode === 'draw' ? scaled(cv) : '' };
-    if (adopted.image && adopted.image.length > 290000) { adopted.image = ''; adopted.method = 'typed'; }
+    if (mode === 'upload' && !uploaded) return toast('Upload a signature first.', true);
+    var image = mode === 'draw' ? scaled(cv) : uploaded;
+    if (mode === 'type') {
+      var font = fonts[style] + ', cursive';
+      if (document.fonts) { try { await document.fonts.load(font, name); } catch(e) {} }
+      if (!bg.isConnected || mode !== 'type' || name !== $('#an', bg).value.trim()) return;
+      var c = document.createElement('canvas'), x = c.getContext('2d'); x.font = font;
+      c.width = Math.ceil(x.measureText(name).width + 32); c.height = 120;
+      x.font = font; x.fillStyle = '#2a1d7a'; x.textBaseline = 'middle'; x.fillText(name, 16, 60); image = scaled(c);
+    }
+    if (!image || image.length > 290000) return toast('Signature image too large. Choose a simpler image.', true);
+    adopted = { method: mode === 'draw' ? 'drawn' : mode === 'upload' ? 'uploaded' : 'typed', name: name, initials: initials(name), image: image };
     bg.remove(); redrawSigs(); done();
   };
 }
-function scaled(c) { var w = Math.min(600, c.width), h = Math.round(c.height * w / c.width), o = document.createElement('canvas'); o.width = w; o.height = h; o.getContext('2d').drawImage(c, 0, 0, w, h); return o.toDataURL('image/png'); }
+function scaled(c) { var x = c.getContext('2d'), d = x.getImageData(0,0,c.width,c.height).data, l=c.width,t=c.height,r=-1,b=-1; for(var y=0;y<c.height;y++) for(var i=0;i<c.width;i++) { var j=(y*c.width+i)*4; if(d[j+3]>20 && Math.min(d[j],d[j+1],d[j+2])<235) { l=Math.min(l,i);r=Math.max(r,i);t=Math.min(t,y);b=Math.max(b,y); } } if(r<l) return ''; var w=r-l+1,h=b-t+1,k=Math.min(1,600/w,220/h),o=document.createElement('canvas'); o.width=Math.ceil(w*k)+8;o.height=Math.ceil(h*k)+8;o.getContext('2d').drawImage(c,l,t,w,h,4,4,w*k,h*k);return o.toDataURL('image/png'); }
 function finish() {
   var v = liveVars(), miss = requiredFields().filter(function (f) { return !fieldDone(f, v); });
   mine().forEach(function (f) { if (FieldCore.INPUT[f.type] && isVisible(f, v)) changed(f); });
