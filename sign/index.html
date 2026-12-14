@@ -478,7 +478,7 @@ function widget(f) {
   var ro = f.readonly ? ' disabled' : '';
   switch (t) {
     case 'signature': case 'initials': el.innerHTML = signed[f.id] ? sigHtml(t) : '✍ ' + esc(t === 'signature' ? T('sign_here') : T('initial_here')); if (signed[f.id]) el.classList.add('done'); el.onclick = function () { stampSig(el, f); }; break;
-    case 'date': el.className = 'f done'; el.textContent = new Date().toLocaleDateString(lang, { year: 'numeric', month: 'long', day: 'numeric' }); break;
+    case 'date': el.dataset.iso = new Date().toISOString().slice(0,10); el.className = 'f done'; el.textContent = new Date().toLocaleDateString(lang, { year: 'numeric', month: 'long', day: 'numeric' }); break;
     case 'email': el.className = 'f done'; el.textContent = S.recipient.email; break;
     case 'name': el.className = 'f done'; el.dataset.name = '1'; el.textContent = adopted ? adopted.name : S.recipient.name; break;
     case 'checkbox': el.innerHTML = '<label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox"' + (values[f.id] ? ' checked' : '') + ro + '> ' + esc(fieldLabel(f)) + '</label>'; $('input', el).onchange = function () { values[f.id] = this.checked; changed(f); }; break;
@@ -580,14 +580,28 @@ function pdfView(r) {
     for (var n = 1; n <= doc.numPages; n++) jobs.push(drawPage(doc, n, width, box));
     return Promise.all(jobs);
   }).then(function () {
-    (r.filled || []).forEach(function (x) { var ov = $('#ov' + x.page); if (!ov) return; var d = place(document.createElement('div'), x); d.className = 'pf filled'; d.innerHTML = x.image ? '<img src="' + x.image + '" alt="">' : x.sig ? '<span class="sig">' + esc(x.sig) + '</span>' : esc(x.text); ov.appendChild(d); });
+    (r.filled || []).forEach(function (x) { var ov = $('#ov' + x.page); if (!ov) return; var d = place(document.createElement('div'), x); d.className = 'pf filled'; d.dataset.t = x.type === 'date' ? 'signed-date' : x.type; d.dataset.iso = x.iso || ''; d.innerHTML = x.image ? '<img src="' + x.image + '" alt="">' : x.sig ? '<span class="sig">' + esc(x.sig) + '</span>' : esc(x.text); ov.appendChild(d); });
     (r.pending || []).forEach(function (x) { var ov = $('#ov' + x.page); if (!ov) return; var d = place(document.createElement('div'), x); d.className = 'pf other'; d.textContent = x.label; ov.appendChild(d); });
     mine().forEach(function (f) { var ov = $('#ov' + f.page); if (!ov) return; var d = place(document.createElement('div'), f); d.className = 'pf'; d.appendChild(widget(f)); ov.appendChild(d); });
     refresh(); setTimeout(function () { next(true); }, 300);
   }).catch(function (e) { $('#pages').innerHTML = '<div class="card bad">' + esc(e.message) + '</div>'; });
 }
 /** Shrinks the text in small PDF fields (for example a date in a narrow box) until it fits on one line. */
-function fitFields() { $$('.pf>.f, .pf.filled').forEach(function (el) { var target = el.querySelector('.sig') || el; target.style.fontSize = ''; var fs = Math.min(parseFloat(getComputedStyle(target).fontSize) || 11, Math.max(1,el.clientHeight-4)); target.style.fontSize = fs+'px'; while ((el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1 || target.scrollWidth > el.clientWidth - 4 || target.scrollHeight > el.clientHeight) && fs > 2) { fs -= 0.5; target.style.fontSize = fs+'px'; } }); }
+function fitFields() {
+  var canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  $$('.pf>.f, .pf.filled').forEach(function(el) {
+    if (!el.clientWidth || !el.clientHeight || el.querySelector('img,input,select,button')) return;
+    var target = el.querySelector('.sig') || el, cs = getComputedStyle(target);
+    var width = Math.max(1, el.clientWidth - 8), height = Math.max(1, el.clientHeight - 2);
+    var size = Math.min(target.classList.contains('sig') ? 22 : 14, height * 0.85);
+    var value = target.textContent;
+    function measure() { ctx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + size + 'px ' + cs.fontFamily; return ctx.measureText(value).width; }
+    var w = measure();
+    if (w > width && (el.dataset.t === 'date' || el.dataset.t === 'signed-date') && el.dataset.iso) { value = el.dataset.iso; target.textContent = value; w = measure(); }
+    target.style.fontSize = Math.max(1, Math.min(size, size * width / Math.max(1,w))) + 'px';
+  });
+}
 window.addEventListener('resize', function () { requestAnimationFrame(fitFields); });
 function place(d, f) { d.style.left = (f.x * 100) + '%'; d.style.top = (f.y * 100) + '%'; d.style.width = (f.w * 100) + '%'; d.style.height = (f.h * 100) + '%'; return d; }
 function drawPage(doc, n, width, box) {
