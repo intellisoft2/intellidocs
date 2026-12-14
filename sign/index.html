@@ -616,7 +616,12 @@ function drawPage(doc, n, width, box) {
   return doc.getPage(n).then(function (page) {
     var v1 = page.getViewport({ scale: 1 }), scale = width / v1.width, dpr = Math.min(window.devicePixelRatio || 1, 2), vp = page.getViewport({ scale: scale * dpr }), cv = $('canvas', pg);
     cv.width = vp.width; cv.height = vp.height; pg.style.width = width + 'px'; pg.style.maxWidth = '100%'; pg.style.aspectRatio = v1.width + ' / ' + v1.height;
-    return page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+    var paint = function () { if (cv.dataset.painted) return Promise.resolve(); cv.dataset.painted = 1; return page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise; };
+    // Later pages are drawn as the signer scrolls toward them, so long documents open quickly.
+    if (n <= 2 || !window.IntersectionObserver) return paint();
+    var io = new IntersectionObserver(function (ents) { if (ents.some(function (x) { return x.isIntersecting; })) { io.disconnect(); paint().catch(function () {}); } }, { rootMargin: '800px 0px' });
+    io.observe(pg);
+    return Promise.resolve();
   });
 }
 
