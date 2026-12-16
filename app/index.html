@@ -182,6 +182,34 @@ body.doc-wide .paper-wrap{min-height:calc(100vh - 150px)}body.doc-wide .paper{ma
 /* 1.3.30: what each demo person will find */
 .demo-role .dr-stats{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}.demo-role .dr-stats span{display:inline-block;font-size:11px;font-weight:700;line-height:1.2;white-space:nowrap;padding:4px 8px;border-radius:999px;background:#f1eefb;color:#4a3f78}.demo-role .dr-stats span.hot{background:#fff1d6;color:#8a5300}
 .demo-role .dr-try{display:block;margin-top:9px;font-size:12.5px;line-height:1.45;color:#4b4668}.demo-role .dr-try b{color:var(--brand,#5635df);font-family:inherit;font-size:12.5px}
+
+/* 1.3.31: Ask IntelliDocs */
+.ask-wrap{max-width:980px}.ask-head h2{font-size:22px;margin:0 0 4px}.ask-head p{margin:0 0 14px;max-width:760px}
+.ask-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}.chipbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-family:inherit;font-size:12.5px;font-weight:600;color:#3f3868;cursor:pointer}.chipbtn:hover{border-color:var(--brand);color:var(--brand)}
+.ask-form{display:flex;gap:8px;position:sticky;bottom:10px;background:var(--bg,#f7f6fb);padding:8px 0}.ask-form input{flex:1;font-size:15px;padding:12px 14px;border-radius:12px}
+.ask-q{margin:14px 0 6px auto;max-width:80%;width:fit-content;background:#2a1d7a;color:#fff;border-radius:14px 14px 4px 14px;padding:9px 14px;font-weight:600}
+.ask-a{padding:14px 16px}.ask-text{font-size:15px;line-height:1.55;margin:0 0 6px}.ask-ref{color:var(--brand);cursor:pointer;font-weight:700}
+.ask-tbl{overflow:auto;margin-top:10px;max-height:420px;border:1px solid var(--line);border-radius:10px}.ask-tbl .tbl{margin:0}
+.ask-chart{margin-top:12px}.ask-bar{display:grid;grid-template-columns:minmax(90px,220px) 1fr 90px;gap:8px;align-items:center;margin:3px 0;font-size:12.5px}.ask-bar .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ask-bar .b{background:#f1eefb;border-radius:6px;height:14px;overflow:hidden}.ask-bar .b i{display:block;height:100%;background:linear-gradient(90deg,#5635df,#8b6df2);border-radius:6px}.ask-bar .n{text-align:right;font-variant-numeric:tabular-nums}
+.ask-cites{display:grid;gap:6px}.ask-cite{text-align:left;border:1px solid var(--line);background:#fbfaff;border-radius:10px;padding:8px 10px;cursor:pointer;font:inherit;display:grid;gap:3px}.ask-cite b{font-size:12.5px;color:#2a1d7a}.ask-cite span{font-size:12.5px;color:#4b4668;line-height:1.45}.ask-cite:hover,.ask-cite.hl{border-color:var(--brand);background:#f4f0ff}
+@media(max-width:600px){.ask-bar{grid-template-columns:100px 1fr 70px}.ask-q{max-width:92%}}
+.ask-home{display:flex;gap:8px;margin:0 0 14px}.ask-home input{flex:1;padding:11px 14px;border-radius:12px;font-size:14.5px}
+
+/* 1.3.31: playbook redlining */
+.fix{margin-top:8px;border-top:1px dashed #e3def3;padding-top:8px}.fix-pick{display:flex;gap:6px;align-items:center;font-size:12.5px;cursor:pointer}.fix-pick input{margin:0}
+.rl{font-size:13px;line-height:1.55;margin-top:4px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px}.rl del{background:#fde4ea;color:#9b1c35;text-decoration:line-through;text-decoration-color:#c94a63}.rl ins{background:#ddf6e8;color:#0c5f3f;text-decoration:none;display:inline;margin-left:4px}.rl .xs{display:block;margin-bottom:3px}.rl .fix-in{display:inline-block;width:auto;min-width:180px;padding:4px 8px;font-size:13px}
+.fix-none{margin-top:6px}.fix-none .btn{margin-left:6px}
+.fixbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#f4f0ff;border:1px solid #ded5fb;border-radius:12px;padding:8px 12px;margin:10px 0}.fixbar .btn{margin-left:auto}
+
+/* 1.3.31: intake requests */
+.triage{border:1px solid #ded5fb;background:#faf8ff;border-radius:12px;padding:12px;margin-top:10px}.kv{display:flex;flex-direction:column;gap:2px;font-size:13px;margin-bottom:6px}.kv span{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim,#8a85a3);font-weight:700}
+.rq-actions{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}.timeline div{padding:4px 0;border-bottom:1px dashed #eee}.bad-t{color:#b3263e;font-weight:700}
+
+/* 1.3.31: contract families */
+.fam-tree{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff}.fam-n{padding:6px 0;border-bottom:1px dashed #eee;font-size:13.5px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.fam-n:last-child{border-bottom:0}.fam-n.me{background:#faf8ff;border-radius:6px;padding-left:6px}
+.fam-rel{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#6b5fae;background:#f1eefb;border-radius:999px;padding:2px 7px;white-space:nowrap}.fam-rel.master{background:#2a1d7a;color:#fff}
+.fam-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 8px}.fam-kpis div{background:#faf9fd;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}.fam-kpis b{display:block;font-size:15px}.fam-kpis span{font-size:11px;color:var(--dim,#8a85a3)}
+.fam-sug{border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin-bottom:6px;gap:8px}
 </style>
 </head>
 <body>
@@ -330,7 +358,7 @@ var FieldCore = (function () {
 (function () {
 'use strict';
 var API_URL = 'https://script.google.com/macros/s/AKfycbwOKXG-Hucgd1ORGfHhps-ystEZ6H_tBmFRYt70b75qHsLUAFX8eFInp4t01zKTOl2DzQ/exec';
-var VERSION = '1.3.30';
+var VERSION = '1.3.31';
 var LOGO = 'data:image/png;base64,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';
 var SITE = 'https://docs.intellisoft-tech.com';
 var S = { token: null, session: null, route: 'overview', dirty: false, users: null };
@@ -350,7 +378,7 @@ function requestIndicator(delta) {
 var READS = { 'auth.me': 1, 'overview.get': 1, 'docs.list': 1, 'docs.get': 1, 'templates.list': 1, 'clauses.list': 1, 'comments.list': 1, 'rules.list': 1, 'policies.list': 1, 'approvals.queue': 1, 'approvals.preview': 1, 'envelopes.list': 1, 'envelopes.check': 1,
   'obligations.list': 1, 'trust.list': 1, 'records.overview': 1, 'users.list': 1, 'settings.get': 1, 'mfa.status': 1, 'identity.sessions': 1, 'compliance.status': 1, 'reviews.list': 1, 'incidents.list': 1, 'billing.invoices': 1,
   'forms.list': 1, 'products.list': 1, 'payments.status': 1, 'sms.status': 1, 'notary.list': 1, 'rooms.list': 1, 'integrations.status': 1, 'sso.get': 1, 'delegation.get': 1, 'quotes.get': 1, 'envelopes.analytics': 1,
-  'personal.get': 1, 'payments.list': 1, 'docs.recycleBin': 1 };
+  'personal.get': 1, 'payments.list': 1, 'docs.recycleBin': 1, 'assistant.suggestions': 1, 'requests.list': 1, 'docs.family': 1, 'families.list': 1 };
 var PRE = {}, INFLIGHT = {}, PRE_TTL = 15000;
 function readKey(a, p) { return a + '|' + JSON.stringify(p || {}); }
 function call(action, payload) {
@@ -365,7 +393,7 @@ function call(action, payload) {
 }
 /** 1.3.30: reads for the page that opens after signing in, sent with the sign-in call itself (auth.demo, auth.login,
     auth.me accept `then`). Their answers are put where prefetch() puts its own, so the page opens without another round trip. */
-function firstPageReads() { var h = (location.hash || '').replace(/^#/, '').split('/')[0] || 'overview'; return h === 'overview' ? [['overview.get'], ['approvals.queue']] : [['approvals.queue']]; }
+function firstPageReads() { var h = (location.hash || '').replace(/^#/, '').split('/')[0] || 'overview'; return (h === 'overview' ? [['overview.get'], ['approvals.queue']] : [['approvals.queue']]).concat([['requests.list', { status: 'open' }]]); }
 function withFirstPage(payload) { var t = firstPageReads(); return Object.assign({}, payload || {}, { then: t.map(function (c) { return { action: c[0], payload: c[1] || {} }; }), __then: t }); }
 function seedFirstPage(sess, list) {
   if (!sess || !Array.isArray(sess.prefetched) || !list) return;
@@ -677,7 +705,7 @@ function renderAuth(tab) {
 
 /* ---------------- shell & routing ---------------- */
 var NAV = [
-  ['Work', [['overview', 'Overview', '◎'], ['documents', 'Documents', '▤'], ['approvals', 'Approvals', '✓', 'approve', true], ['agreements', 'Signatures', '✍'], ['forms', 'Signing links', '⇲', 'docs.send'], ['rooms', 'Deal rooms', '⌂', 'docs.send'], ['obligations', 'Obligations', '⏱']]],
+  ['Work', [['overview', 'Overview', '◎'], ['assistant', 'Ask IntelliDocs', '✦'], ['documents', 'Documents', '▤'], ['approvals', 'Approvals', '✓', 'approve', true], ['requests', 'Requests', '⇢', 'docs.view', true], ['agreements', 'Signatures', '✍'], ['forms', 'Signing links', '⇲', 'docs.send'], ['rooms', 'Deal rooms', '⌂', 'docs.send'], ['obligations', 'Obligations', '⏱']]],
   ['Library', [['library', 'Templates & clauses', '§'], ['playbook', 'Playbook & approvals', '⚖'], ['products', 'Product catalog', '▦']]],
   ['Govern', [['trust', 'TrustChain', '⛓', 'trust'], ['records', 'Records & holds', '▣', 'recordsview'], ['audit', 'Audit trail', '☰', 'audit'], ['compliance', 'Trust & compliance', '◈', 'compliance'], ['users', 'People', '☺', 'users']]],
   ['Organization', [['settings', 'Organization settings', '⚙', 'config'], ['integrations', 'Connected apps', '⇄', 'config'], ['notaries', 'Notaries', '⚜', 'notaries'], ['billing', 'Plan & billing', '$', 'config']]],
@@ -693,7 +721,7 @@ function renderShell() {
   var s = S.session, o = s.org;
   document.body.innerHTML = '<div class="shell"><aside class="side" id="side"><a class="brand" href="#overview"><img class="bmark" src="' + LOGO + '" alt="" width="28" height="28"><b>Intelli<span>Docs</span></b><sup>™</sup></a><div class="org"><b>' + esc(o.name) + '</b><br><span class="plan">' + esc(o.demo ? 'Demo workspace' : o.kind === 'platform' ? 'Platform organization · vault operator' : o.kind === 'individual' ? 'Personal · ' + o.planLabel : o.planLabel) + '</span></div><nav class="nav">' +
     NAV.filter(function (sec) { return shellPlatform ? sec[0] === "Platform" : sec[0] !== "Platform"; }).map(function (sec) {
-      var items = sec[1].filter(function (i) { return allowed(i[3]); });
+      var items = sec[1].filter(function (i) { return allowed(i[3]) && !(i[0] === 'requests' && kind() === 'individual'); });   // 1.3.31: intake is for teams
       if (!items.length) return '';
       var lbl = function (t) { return kind() === 'individual' ? t.replace(/^Organization settings$/, 'Workspace settings').replace(/^Organization$/, 'Workspace').replace(/^Playbook & approvals$/, 'Playbook') : kind() === 'platform' ? t.replace(/^Organization$/, 'Platform organization') : t; };
       return '<div class="sec">' + lbl(sec[0]) + '</div>' + items.map(function (i) { return '<a href="#' + i[0] + '" data-r="' + i[0] + '"><i>' + i[2] + '</i>' + lbl(i[1]) + (i[4] ? '<span class="cnt" id="cnt-' + i[0] + '"></span>' : '') + '</a>'; }).join('');
@@ -729,7 +757,7 @@ function route() {
   if ($('#side')) $('#side').classList.remove('open');
   var v = $('#view'); v.innerHTML = '<div class="loading"><span class="spin"></span> Loading…</div>';
   if (PREFETCH[S.route]) { try { prefetch(PREFETCH[S.route]()); } catch (e) { /* the page loads on its own */ } }
-  var views = { overview: vOverview, documents: vDocuments, recycle: vRecycle, doc: vDoc, approvals: vApprovals, agreements: vAgreements, obligations: vObligations, library: vLibrary, playbook: vPlaybook, trust: vTrust, records: vRecords, audit: vAudit, compliance: vCompliance, users: vUsers, settings: vSettings, billing: vBilling, platform: vPlatform, platformsettings: vPlatformSettings, platformdocs: vPlatformDocs, platformrecovery: vPlatformRecovery, profile: vProfile, forms: vForms, rooms: vRooms, products: vProducts, integrations: vIntegrations, notaries: vNotaries };
+  var views = { overview: vOverview, assistant: vAssistant, requests: vRequests, documents: vDocuments, recycle: vRecycle, doc: vDoc, approvals: vApprovals, agreements: vAgreements, obligations: vObligations, library: vLibrary, playbook: vPlaybook, trust: vTrust, records: vRecords, audit: vAudit, compliance: vCompliance, users: vUsers, settings: vSettings, billing: vBilling, platform: vPlatform, platformsettings: vPlatformSettings, platformdocs: vPlatformDocs, platformrecovery: vPlatformRecovery, profile: vProfile, forms: vForms, rooms: vRooms, products: vProducts, integrations: vIntegrations, notaries: vNotaries };
   (views[S.route] || vOverview)(v, parts[1], parts[2]);
   refreshCounts();
   window.scrollTo(0, 0);
@@ -737,7 +765,11 @@ function route() {
 function title(t) { $('#title').textContent = t; document.title = t + ' · IntelliDocs'; }
 function fail(v) { return function (e) { v.innerHTML = '<div class="empty"><b>Could not load this page</b>' + esc(e.message) + '</div>'; }; }
 var countsAt = 0;
-function refreshCounts(force) { if (!perm('approve')) return; if (!force && Date.now() - countsAt < 45000) return; countsAt = Date.now(); call('approvals.queue', {}).then(function (r) { var el = $('#cnt-approvals'); if (el) el.textContent = r.length || ''; }).catch(function () {}); }
+function refreshCounts(force) {
+  if (!force && Date.now() - countsAt < 45000) return; countsAt = Date.now();
+  if (perm('approve')) call('approvals.queue', {}).then(function (r) { var el = $('#cnt-approvals'); if (el) el.textContent = r.length || ''; }).catch(function () {});
+  if (perm('templates') && (S.session.org || {}).kind !== 'individual') call('requests.list', { status: 'open' }).then(function (r) { var el = $('#cnt-requests'); if (el) el.textContent = r.counts.new || ''; }).catch(function () {});   // 1.3.31: new intake requests
+}
 function banner() {
   var o = S.session.org;
   if (o.demo) return '<div class="banner"><span><b>Demo workspace.</b> You are ' + esc(S.session.user.name) + ' (' + esc(S.session.user.roleLabel) + '). Everything is fictitious, no emails are sent, and the workspace resets daily.</span><a class="btn sm amber" href="#" id="leaveDemo">Start your own free trial</a></div>';
@@ -759,7 +791,7 @@ function vOverview(v) {
     if (r.envelopesUsed != null) S.session.org.envelopesUsed = r.envelopesUsed;
     var list = function (rows, empty, fn) { return rows.length ? rows.map(fn).join('') : '<div class="empty small">' + empty + '</div>'; };
     v.innerHTML = banner() +
-      '<div class="welcome"><div><h2>Good ' + (hr < 12 ? 'morning' : hr < 18 ? 'afternoon' : 'evening') + ', ' + esc(greetName(u.name)) + '</h2><p>' + (r.myApprovals ? r.myApprovals + ' document' + (r.myApprovals > 1 ? 's' : '') + ' waiting for your approval · ' : '') + k.outForSignature + ' out for signature · ' + r.obligations.length + ' obligations due in the next 30 days</p></div><div class="row">' + (r.myApprovals ? '<a class="btn" href="#approvals">Review approvals</a>' : '') + (perm('docs.edit') ? '<button class="btn" id="ovNew">＋ New document</button>' : '') + '</div></div>' +
+      '<form class="ask-home" id="askHome"><input type="text" id="askHomeQ" maxlength="400" placeholder="✦ Ask about all your agreements — e.g. which contracts renew in the next 90 days?" aria-label="Ask IntelliDocs"><button class="btn primary" type="submit">Ask</button></form>' + '<div class="welcome"><div><h2>Good ' + (hr < 12 ? 'morning' : hr < 18 ? 'afternoon' : 'evening') + ', ' + esc(greetName(u.name)) + '</h2><p>' + (r.myApprovals ? r.myApprovals + ' document' + (r.myApprovals > 1 ? 's' : '') + ' waiting for your approval · ' : '') + k.outForSignature + ' out for signature · ' + r.obligations.length + ' obligations due in the next 30 days</p></div><div class="row">' + (r.myApprovals ? '<a class="btn" href="#approvals">Review approvals</a>' : '') + (perm('docs.edit') ? '<button class="btn" id="ovNew">＋ New document</button>' : '') + '</div></div>' +
       nextStepsCard(r) +
       (canConvert() ? '<div class="card row sp" style="gap:12px;flex-wrap:wrap"><div><b>Working with others?</b><div class="small muted">Turn your personal workspace into a firm or an institution and invite colleagues. Your documents, templates and signed agreements stay where they are.</div></div><button class="btn" data-convert="1">Convert to a team workspace</button></div>' : kind() === 'individual' && S.session.org.demo ? '<div class="card"><b>Working with others?</b> <span class="small muted">In your own personal workspace you can convert to a firm or an institution at any time and invite colleagues. Your documents, templates and signed agreements carry across.</span></div>' : '') +
       '<div class="kpis"><div class="kpi violet"><div class="l">Documents</div><div class="v">' + k.documents + '</div><div class="s">' + k.drafts + ' drafts · ' + k.inReview + ' in review</div></div><div class="kpi amber"><div class="l">Out for signature</div><div class="v">' + k.outForSignature + '</div><div class="s">awaiting signers</div></div><div class="kpi teal"><div class="l">Completion rate</div><div class="v">' + k.completionRate + '%</div><div class="s">' + k.completed30 + ' completed in 30 days</div></div><div class="kpi"><div class="l">Avg. send → signed</div><div class="v">' + k.avgCycleDays + 'd</div><div class="s">cycle time</div></div><div class="kpi"><div class="l">Executed contract value</div><div class="v">' + money(k.contractValue) + '</div><div class="s">' + k.openObligations + ' open obligations</div></div></div>' +
@@ -770,6 +802,7 @@ function vOverview(v) {
       '<div class="card flush"><div class="card-head"><h2>Recent activity</h2>' + (perm('audit') ? '<a class="small" href="#audit">Audit trail</a>' : '') + '</div><table class="tbl">' + r.activity.map(function (a) { return '<tr class="click" data-doc="' + esc(a.docId) + '"><td class="nowrap small faint">' + when(a.ts) + '</td><td class="small"><b>' + esc(a.actor) + '</b> ' + esc(ACTIONS[a.action] || a.action) + ' <b>' + esc(a.title) + '</b><div class="xs faint ellip" style="max-width:720px">' + esc(a.detail) + '</div></td></tr>'; }).join('') + '</table></div>';
     wireBanner();
     if ($('#ovNew')) $('#ovNew').onclick = function () { newDocModal(); };
+    if ($('#askHome', v)) $('#askHome', v).onsubmit = function (e) { e.preventDefault(); var q = $('#askHomeQ', v).value.trim(); if (q.length < 3) return; S.askNext = q; location.hash = '#assistant'; };
     wireNextSteps(v);
     $$('[data-doc]', v).forEach(function (row) { row.onclick = function () { location.hash = '#doc/' + row.dataset.doc; }; });
     wireObRows(v, function () { vOverview(v); });
@@ -1006,7 +1039,7 @@ function diffHtml(oldHtml, newHtml) {
   return { html: out.join(''), changes: adds + dels };
 }
 
-var PTABS = [['details', 'Details'], ['review', 'Review'], ['copilot', 'Copilot'], ['privacy', 'Privacy'], ['comments', 'Comments'], ['approval', 'Approval'], ['quote', 'Pricing'], ['signing', 'Signing'], ['obligations', 'Obligations'], ['versions', 'Versions'], ['evidence', 'Evidence'], ['activity', 'Activity']];
+var PTABS = [['details', 'Details'], ['review', 'Review'], ['copilot', 'Copilot'], ['privacy', 'Privacy'], ['comments', 'Comments'], ['approval', 'Approval'], ['quote', 'Pricing'], ['signing', 'Signing'], ['obligations', 'Obligations'], ['family', 'Family'], ['versions', 'Versions'], ['evidence', 'Evidence'], ['activity', 'Activity']];
 /* Full-width editing on the document page: hides the menu, header, banners, stage bar and side panel so the
    text gets the whole screen. The same toolbar, fields, clauses and saving stay. Esc or the button returns.
    The choice is remembered on this browser; the side panel can be brought back beside the text while wide. */
@@ -1053,6 +1086,7 @@ function vDoc(v, id, tab) {
     var paper = $('#paper');
     if (editable) wireEditor(paper, d);
     if (d.format === 'pdf') esPdfEditor($('.paper-wrap', v), d, function () { vDoc(v, d.id, tab); });
+    if (S.jump && S.jump.doc === d.id && Date.now() - S.jump.at < 8000) { var jt = S.jump.text; setTimeout(function () { highlight(jt); }, 350); }   // 1.3.31: opened from an Ask IntelliDocs citation
     $('#dTitle').onchange = function () { var t = this.value.trim(); if (t.length < 2) return; call('docs.updateMeta', { id: d.id, title: t }).then(function () { toast('Title saved'); title(t); }).catch(function (e) { toast(e.message, true); }); };
     $$('[data-go]', v).forEach(function (b) { b.onclick = function () { showTab(b.dataset.go); }; });
     $$('.nextbar [data-step]', v).forEach(function (b) { b.onclick = function () { var k = b.dataset.step; if (k === 'send') { if (S.dirty) return toast('Save your changes first.', true); return sendModal(d); } if (k === 'fields') { var pe = $('.pdfed, .pdf-editor, .es-editor', v); if (pe) pe.scrollIntoView({ behavior: 'smooth' }); return; } if (k === 'sign_now') return goStep(k, d.id, '', b.dataset.rid, b); if (b.dataset.tab) showTab(b.dataset.tab); }; });
@@ -1075,7 +1109,7 @@ function vDoc(v, id, tab) {
       tab = t; $$('.ptab', v).forEach(function (b) { b.classList.toggle('on', b.dataset.t === t); });
       history.replaceState(null, '', '#doc/' + d.id + '/' + t); lastHash = location.hash;
       var pp = $('#pp'); pp.innerHTML = '<div class="loading"><span class="spin"></span></div>';
-      ({ details: pDetails, review: pReview, copilot: pCopilot, privacy: pPrivacy, comments: pComments, approval: pApproval, quote: pQuote, signing: pSigning, obligations: pObligations, versions: pVersions, evidence: pEvidence, activity: pActivity })[t](pp, d, function () { vDoc(v, d.id, tab); });
+      ({ details: pDetails, review: pReview, copilot: pCopilot, privacy: pPrivacy, comments: pComments, approval: pApproval, quote: pQuote, signing: pSigning, obligations: pObligations, family: pFamily, versions: pVersions, evidence: pEvidence, activity: pActivity })[t](pp, d, function () { vDoc(v, d.id, tab); });
     }
     $$('.ptab', v).forEach(function (b) { b.onclick = function () { showTab(b.dataset.t); }; });
     showTab(tab);
@@ -1165,13 +1199,58 @@ function pReview(pp, d, reload) {
     pp.innerHTML = '<div class="score"><div class="ring" style="background:' + col + ';color:' + tc + '">' + (sc == null ? '—' : sc) + '</div><div class="grow"><b>Playbook review</b><div class="xs faint">' + (f.at ? 'v' + f.version + ' · ' + when(f.at) + ' · ' + (f.rules || 0) + ' rules' : 'Not reviewed yet') + '</div></div><button class="btn sm primary" id="runRv">Run review</button></div>' +
       (stale ? '<div class="banner" style="margin-bottom:10px">The document changed since this review.</div>' : '') +
       '<p class="xs faint" style="margin-top:0">Deterministic rules from your playbook — each finding quotes the clause it matched. Not a legal opinion. High findings block submission and sending until fixed or waived by legal.</p>' +
-      (items.length ? items.map(function (x) { return '<div class="finding ' + x.severity + (x.waived ? ' waived' : '') + '" data-ex="' + esc(x.evidence.block ? x.evidence.excerpt : '') + '"><div class="row sp"><span>' + st(x.severity) + ' <b>' + esc(x.rule) + '</b></span><span class="xs faint">' + esc(x.kind) + '</span></div><div class="small" style="margin-top:4px">' + esc(x.message) + '</div><div class="q">' + esc(x.evidence.excerpt) + '</div>' + (x.waived ? '<div class="xs" style="margin-top:5px;color:#087c60">✓ Waived by ' + esc(x.waiver.by) + ' — ' + esc(x.waiver.reason) + '</div>' : '') + (perm('playbook') ? '<div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn sm" data-wv="' + esc(x.id) + '">' + (x.waived ? 'Remove waiver' : 'Waive…') + '</button></div>' : '') + '</div>'; }).join('') : '<div class="empty small">' + (f.at ? 'No findings. 👍' : 'Run the review to check this document against your playbook.') + '</div>');
+      (items.length ? items.map(function (x) { return '<div class="finding ' + x.severity + (x.waived ? ' waived' : '') + '" data-fkey="' + esc(x.key || '') + '" data-ex="' + esc(x.evidence.block ? x.evidence.excerpt : '') + '"><div class="row sp"><span>' + st(x.severity) + ' <b>' + esc(x.rule) + '</b></span><span class="xs faint">' + esc(x.kind) + '</span></div><div class="small" style="margin-top:4px">' + esc(x.message) + '</div><div class="q">' + esc(x.evidence.excerpt) + '</div>' + (x.waived ? '<div class="xs" style="margin-top:5px;color:#087c60">✓ Waived by ' + esc(x.waiver.by) + ' — ' + esc(x.waiver.reason) + '</div>' : '') + (perm('playbook') ? '<div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn sm" data-wv="' + esc(x.id) + '">' + (x.waived ? 'Remove waiver' : 'Waive…') + '</button></div>' : '') + '</div>'; }).join('') : '<div class="empty small">' + (f.at ? 'No findings. 👍' : 'Run the review to check this document against your playbook.') + '</div>');
     $('#runRv', pp).onclick = function () { act(this, call('review.run', { id: d.id }), 'Review complete').then(function (r) { d.findingsDetail = r; draw(r); }).catch(function () {}); };
-    $$('.finding', pp).forEach(function (c) { c.onclick = function (e) { if (e.target.tagName === 'BUTTON') return; if (c.dataset.ex) highlight(c.dataset.ex); }; });
+    $$('.finding', pp).forEach(function (c) { c.onclick = function (e) { if (/BUTTON|INPUT|TEXTAREA|LABEL/.test(e.target.tagName) || e.target.closest('.fix')) return; if (c.dataset.ex) highlight(c.dataset.ex); }; });
+    if (items.some(function (x) { return !x.waived; }) && d.format !== 'pdf') drawFixes(pp, d, reload);
     $$('[data-wv]', pp).forEach(function (b) { b.onclick = function () { var x = items.filter(function (i) { return i.id === b.dataset.wv; })[0]; (x.waived ? Promise.resolve('removing waiver') : ask('Waive “' + x.rule + '”', 'Why is this risk accepted? (recorded in the audit trail)', { ok: 'Record waiver' })).then(function (reason) { if (!reason) return; act(b, call('review.waive', { id: d.id, findingId: x.id, reason: x.waived ? 'Waiver removed by ' + S.session.user.email : reason }), 'Recorded').then(function (r) { d.findingsDetail = r; draw(r); }).catch(function () {}); }); }; });
   };
   if (!f.at || stale) call('review.run', { id: d.id }).then(function (r) { d.findingsDetail = r; draw(r); }).catch(function () { draw(f); }); else draw(f);
 }
+/* 1.3.31: playbook redlining — a proposed fix under each finding, applied as a new version. */
+function drawFixes(pp, d, reload) {
+  call('review.fixes', { id: d.id }).then(function (r) {
+    if (!pp.isConnected) return;
+    var fixes = {}, ai = {}, chosen = {}, edits = {};
+    r.fixes.forEach(function (fx) { fixes[fx.key] = fx; if (fx.mode !== 'input') chosen[fx.key] = 1; });
+    var red = function (fx) {
+      var ed = Object.prototype.hasOwnProperty.call(edits, fx.key), after = ed ? edits[fx.key] : fx.after;
+      if (fx.mode === 'input') return '<div class="rl"><del>' + esc(fx.before) + '</del> → <input type="text" class="fix-in" data-fin="' + esc(fx.key) + '" placeholder="Type the replacement" value="' + esc(edits[fx.key] || '') + '"' + (r.canEdit ? '' : ' disabled') + '></div>';
+      if (fx.mode === 'insert') return '<div class="rl"><span class="xs faint">New section “' + esc(fx.heading) + '”</span><ins>' + esc(after) + '</ins></div>';
+      if (fx.mode === 'phrase') return '<div class="rl">' + esc(fx.context).replace(esc(fx.before), '<del>' + esc(fx.before) + '</del><ins>' + esc(after) + '</ins>') + '</div>';
+      var keep = fx.keep ? esc(fx.keep) + ' ' : '';
+      return '<div class="rl">' + keep + '<del>' + esc(fx.cut ? fx.cut.replace(/^,?\s*(and\s+)?/i, '') : fx.before) + '</del><ins>' + esc(after) + '</ins></div>';
+    };
+    var card = function (fx, isAi) {
+      return '<div class="fix" data-fx="' + esc(fx.key) + '">' + (r.canEdit ? '<label class="fix-pick"><input type="checkbox" data-pick="' + esc(fx.key) + '"' + (chosen[fx.key] ? ' checked' : '') + '> <b>Suggested fix</b></label>' : '<b>Suggested fix</b>') + red(fx) +
+        '<div class="row sp" style="margin-top:4px"><span class="xs faint">' + esc(fx.source || '') + (fx.note ? ' · ' + esc(fx.note) : '') + '</span>' + (r.canEdit && fx.mode !== 'input' ? '<button type="button" class="btn sm ghost" data-fedit="' + esc(fx.key) + '">Edit</button>' : '') + '</div></div>';
+    };
+    var paint = function () {
+      $$('.finding[data-fkey]', pp).forEach(function (c) {
+        var k = c.dataset.fkey, old = $('.fix, .fix-none', c); if (old) old.remove();
+        var fx = fixes[k] || ai[k], no = r.none.filter(function (n) { return n.key === k; })[0];
+        if (fx) c.insertAdjacentHTML('beforeend', card(fx, !!ai[k]));
+        else if (no) c.insertAdjacentHTML('beforeend', '<div class="fix-none xs faint">' + esc(no.reason) + (r.ai && r.canEdit && no.sentence && !no.covered ? ' <button type="button" class="btn sm" data-fai="' + esc(k) + '">✦ Draft a fix with AI</button>' : '') + '</div>');
+      });
+      var n = Object.keys(chosen).length, bar = $('#fixBar', pp);
+      var html = r.canEdit && (r.fixes.length || Object.keys(ai).length) ? '<div class="fixbar"><b>' + (r.fixes.length + Object.keys(ai).length) + ' suggested fix' + (r.fixes.length + Object.keys(ai).length === 1 ? '' : 'es') + '</b><span class="xs faint">Applied as a new version; the review runs again.</span><button type="button" class="btn sm primary" id="fixGo"' + (n ? '' : ' disabled') + '>Apply ' + n + ' fix' + (n === 1 ? '' : 'es') + '</button></div>' : (!r.canEdit && r.fixes.length ? '<div class="fixbar xs faint">' + r.fixes.length + ' suggested fixes. ' + (EDITABLE_CLIENT[d.status] ? 'Only people who can edit this document can apply them.' : 'Withdraw or revise the document to apply them.') + '</div>' : '');
+      if (bar) bar.outerHTML = '<div id="fixBar">' + html + '</div>'; else { var sc = $('.score', pp); if (sc) sc.insertAdjacentHTML('afterend', '<div id="fixBar">' + html + '</div>'); }
+      wire();
+    };
+    var wire = function () {
+      $$('[data-pick]', pp).forEach(function (x) { x.onchange = function () { if (x.checked) chosen[x.dataset.pick] = 1; else delete chosen[x.dataset.pick]; paint(); }; });
+      $$('[data-fin]', pp).forEach(function (x) { x.oninput = function () { edits[x.dataset.fin] = x.value; var had = !!chosen[x.dataset.fin]; if (x.value.trim()) chosen[x.dataset.fin] = 1; else delete chosen[x.dataset.fin]; if (had !== !!chosen[x.dataset.fin]) { var cb = $('[data-pick="' + x.dataset.fin + '"]', pp); if (cb) cb.checked = !!chosen[x.dataset.fin]; var go = $('#fixGo', pp), n = Object.keys(chosen).length; if (go) { go.disabled = !n; go.textContent = 'Apply ' + n + ' fix' + (n === 1 ? '' : 'es'); } } }; });
+      $$('[data-fedit]', pp).forEach(function (b) { b.onclick = function () { var fx = fixes[b.dataset.fedit] || ai[b.dataset.fedit]; ask('Edit the suggested wording', fx.rule, { ok: 'Use this wording', value: Object.prototype.hasOwnProperty.call(edits, fx.key) ? edits[fx.key] : fx.after, textarea: true }).then(function (t) { if (t == null) return; edits[fx.key] = t; chosen[fx.key] = 1; paint(); }); }; });
+      $$('[data-fai]', pp).forEach(function (b) { b.onclick = function () { act(b, call('review.suggest', { id: d.id, key: b.dataset.fai })).then(function (fx) { ai[fx.key] = fx; chosen[fx.key] = 1; paint(); }).catch(function () {}); }; });
+      if ($('#fixGo', pp)) $('#fixGo', pp).onclick = function () {
+        var keys = Object.keys(chosen), aiPay = {}; keys.forEach(function (k) { if (ai[k]) aiPay[k] = { before: ai[k].before, after: Object.prototype.hasOwnProperty.call(edits, k) ? edits[k] : ai[k].after }; });
+        act(this, call('review.applyFixes', { id: d.id, version: r.version, keys: keys, edits: edits, ai: aiPay })).then(function (x) { toast(x.applied.length + ' fix' + (x.applied.length === 1 ? '' : 'es') + ' applied · version ' + x.version + ' · score ' + x.review.score + (x.blank ? ' · ' + x.blank + ' placeholder' + (x.blank === 1 ? '' : 's') + ' left to fill' : '')); reload(); }).catch(function () {});
+      };
+    };
+    paint();
+  }).catch(function () { /* fixes are optional; the findings stand */ });
+}
+var EDITABLE_CLIENT = { draft: 1, changes_requested: 1, approved: 1, declined: 1, voided: 1, expired: 1 };
 function hasFeature(f) { var o = S.session && S.session.org; return !!(o && (o.demo || (o.features || []).indexOf(f) >= 0)); }
 function lockedHtml(name, what) { return '<div class="empty plan-lock"><b>' + esc(name) + ' is part of the Professional plan</b>' + esc(what) + (perm('config') ? ' <a href="#billing">See plans →</a>' : ' Ask an owner or administrator to upgrade.') + '</div>'; }
 function pCopilot(pp, d) {
@@ -1273,6 +1352,43 @@ function pSigning(pp, d, reload) {
   esSigningExtras(pp, d, e, reload);
 }
 /* sendModal (v1.2.0) is in esign.js. */
+/* 1.3.31: contract family — the master agreement and its orders, amendments, renewals and addenda. */
+function pFamily(pp, d, reload) {
+  call('docs.family', { id: d.id }).then(function (f) {
+    var node = function (n, depth) {
+      var me = n.id === d.id;
+      return '<div class="fam-n' + (me ? ' me' : '') + '" style="margin-left:' + (depth * 16) + 'px">' + (depth ? '<span class="fam-rel">' + esc(n.relationLabel || 'Related') + '</span>' : '<span class="fam-rel master">Master</span>') +
+        (n.hidden ? '<span class="muted">' + esc(n.title) + '</span>' : (me ? '<b>' + esc(n.title) + '</b>' : '<a href="#doc/' + esc(n.id) + '">' + esc(n.title) + '</a>') + ' <span class="xs faint">' + esc(n.statusLabel) + (n.value ? ' · ' + money(n.value) : '') + (n.expirationDate ? ' · ends ' + esc(n.expirationDate) : '') + '</span>') + '</div>' +
+        (n.children || []).map(function (c) { return node(c, depth + 1); }).join('');
+    };
+    var t = f.totals;
+    pp.innerHTML = '<p class="xs faint" style="margin-top:0">A master agreement and everything that hangs off it: orders and statements of work, amendments, renewals and addenda.</p>' +
+      (f.size > 1 ? '<div class="fam-kpis"><div><b>' + t.documents + '</b><span>documents</span></div><div><b>' + money(t.value) + '</b><span>recorded value</span></div><div><b>' + t.signed + '</b><span>signed</span></div><div><b>' + t.open + '</b><span>in progress</span></div></div>' + (t.nextExpiration ? '<p class="small">Next expiration: <a href="#doc/' + esc(t.nextExpiration.id) + '">' + esc(t.nextExpiration.title) + '</a> on ' + esc(t.nextExpiration.date) + '</p>' : '') : '') +
+      '<div class="fam-tree">' + node(f.tree, 0) + '</div>' +
+      (f.canEdit ? (f.parent ? '<div class="row" style="gap:8px;margin-top:10px"><span class="small">Part of <a href="#doc/' + esc(f.parent.id) + '">' + esc(f.parent.title) + '</a></span><button class="btn sm ghost" id="famUn">Unlink</button></div>' :
+        ((f.tree.children || []).length && f.tree.id === d.id ? '' : '<h3 style="margin:14px 0 6px">Link to a master agreement</h3>' + (f.suggestions.length ? '<div class="small" style="margin-bottom:6px">Suggested, same counterparty:</div>' + f.suggestions.map(function (x) { return '<div class="row sp fam-sug"><span><b>' + esc(x.title) + '</b> <span class="xs faint">' + esc(x.docType) + ' · ' + esc(x.statusLabel) + '</span></span><button class="btn sm" data-famlink="' + esc(x.id) + '">Link as ' + esc((f.relations[f.guess] || 'related').toLowerCase()) + '</button></div>'; }).join('') : '') +
+        '<div class="row" style="gap:8px;margin-top:8px"><button class="btn sm" id="famPick">Choose a parent…</button></div>')) +
+        (d.status !== 'deleted' ? '<h3 style="margin:14px 0 6px">Add to this family</h3><div class="row" style="gap:6px;flex-wrap:wrap">' + ['sow', 'amendment', 'renewal', 'addendum'].map(function (k) { return '<button class="btn sm ghost" data-famnew="' + k + '">＋ ' + esc(f.relations[k]) + '</button>'; }).join('') + '</div>' : '') : '');
+    var link = function (pid, rel) { act(null, call('docs.link', { id: d.id, parentId: pid, relation: rel || f.guess }), 'Linked').then(function () { pFamily(pp, d, reload); }).catch(function () {}); };
+    $$('[data-famlink]', pp).forEach(function (b) { b.onclick = function () { link(b.dataset.famlink); }; });
+    if ($('#famUn', pp)) $('#famUn', pp).onclick = function () { act(this, call('docs.unlink', { id: d.id }), 'Unlinked').then(function () { pFamily(pp, d, reload); }).catch(function () {}); };
+    if ($('#famPick', pp)) $('#famPick', pp).onclick = function () {
+      call('docs.list', { status: '', limit: 300 }).then(function (r) {
+        var docs = r.documents.filter(function (x) { return x.id !== d.id; });
+        modal('<h2>Choose the parent agreement</h2><div class="grid2"><div class="field"><label class="f">Relation</label><select id="famRel">' + Object.keys(f.relations).map(function (k) { return '<option value="' + k + '"' + (k === f.guess ? ' selected' : '') + '>' + esc(f.relations[k]) + '</option>'; }).join('') + '</select></div><div class="field"><label class="f">Search</label><input type="search" id="famQ" placeholder="Title or counterparty"></div></div><div id="famL" style="max-height:50vh;overflow:auto"></div>', function (m, close) {
+          var drawL = function () { var q = $('#famQ', m).value.toLowerCase(); $('#famL', m).innerHTML = docs.filter(function (x) { return !q || (x.title + ' ' + ((x.meta || {}).counterparty || '')).toLowerCase().indexOf(q) >= 0; }).slice(0, 60).map(function (x) { return '<div class="row sp fam-sug"><span><b>' + esc(x.title) + '</b> <span class="xs faint">' + esc(x.docType) + ' · ' + esc(x.statusLabel) + '</span></span><button class="btn sm" data-pick="' + esc(x.id) + '">Choose</button></div>'; }).join('') || '<div class="empty small">No matching documents</div>';
+            $$('[data-pick]', m).forEach(function (b) { b.onclick = function () { var rel = $('#famRel', m).value; close(); link(b.dataset.pick, rel); }; }); };
+          $('#famQ', m).oninput = drawL; drawL();
+        }, true);
+      });
+    };
+    $$('[data-famnew]', pp).forEach(function (b) { b.onclick = function () {
+      var rel = b.dataset.famnew, root = f.tree.id === d.id ? d.title : f.tree.title, n = ((f.tree.children || []).filter(function (c) { return c.relation === rel; }).length) + 1;
+      var nm = { sow: 'Statement of Work ' + n, amendment: 'Amendment ' + n, renewal: 'Renewal', addendum: 'Addendum ' + n }[rel] + ' — ' + root.replace(/\s*\(draft\)$/i, '');
+      act(b, call('docs.create', { title: nm, docType: rel === 'sow' ? 'Statement of work' : d.docType, content: '<h1>' + esc(nm) + '</h1><p>This ' + esc(f.relations[rel].toLowerCase()) + ' is made under the ' + esc(root) + ' and is governed by its terms, except as stated below.</p><h2>1. Changes</h2><p>[INSERT CHANGES]</p><p>{{signature:1}} {{date:1}}</p><p>{{signature:2}} {{name:2}} {{date:2}}</p>', meta: { counterparty: (d.meta || {}).counterparty || '', counterpartyEmail: (d.meta || {}).counterpartyEmail || '' }, parentId: f.tree.id === d.id ? d.id : (d.meta || {}).parentId ? f.tree.id : d.id, relation: rel }), 'Created').then(function (x) { location.hash = '#doc/' + x.id; }).catch(function () {});
+    }; });
+  }).catch(function (e) { pp.innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; });
+}
 function pObligations(pp, d) {
   var draw = function () { call('obligations.list', { docId: d.id }).then(function (list) {
     pp.innerHTML = '<div class="row" style="margin-bottom:10px">' + (perm('docs.edit') ? '<button class="btn sm" id="obX">Extract from text</button><button class="btn sm" id="obA">＋ Add</button>' : '') + '</div><div class="cal">' + (list.length ? list.map(obRow).join('') : '<div class="empty small">No obligations yet. They are extracted automatically when an agreement is completed.</div>') + '</div>';
@@ -1336,6 +1452,113 @@ function vAgreements(v) {
 }
 
 /* ---------------- Obligations ---------------- */
+/* 1.3.31: Ask IntelliDocs — questions across every agreement you can see, with the evidence. */
+/* 1.3.31: intake requests — anyone asks for an agreement; triage suggests template, owner, priority and due date. */
+var PRIO = { urgent: ['bad', 'Urgent'], high: ['warn', 'High'], normal: ['', 'Normal'] };
+function vRequests(v, openId) {
+  title('Requests');
+  var f = S.reqFilter || (S.reqFilter = { status: 'open', scope: '' });
+  var draw = function () {
+    call('requests.list', f).then(function (r) {
+      if (S.route !== 'requests') return;
+      var pills = [['open', 'Open'], ['', 'All'], ['converted', 'Draft created'], ['declined', 'Declined']];
+      v.innerHTML = banner() + '<div class="row sp" style="gap:10px;flex-wrap:wrap"><p class="muted" style="margin:0;max-width:680px">' + (r.handler ? 'Requests from across the organization. Triage suggests a template, an owner, a priority and a due date; create the draft in one click.' : 'Ask legal for an agreement. You will see its status here, and the draft once it exists.') + '</p><button class="btn primary" id="rqNew">＋ Request an agreement</button></div>' +
+        '<div class="filters" style="margin-top:12px">' + pills.map(function (p) { return '<button class="pill' + (f.status === p[0] ? ' on' : '') + '" data-rs="' + p[0] + '">' + p[1] + (p[0] === 'open' ? '<b>' + r.counts.open + '</b>' : '') + '</button>'; }).join('') + (r.handler ? '<label class="check" style="margin-left:8px"><input type="checkbox" id="rqMine"' + (f.scope === 'mine' ? ' checked' : '') + '> Assigned to me' + (r.counts.mine ? ' (' + r.counts.mine + ')' : '') + '</label>' : '') + '</div>' +
+        '<div class="card flush">' + (r.requests.length ? '<table class="tbl"><thead><tr><th>Request</th><th>Requested by</th><th>Priority</th><th>Due</th><th>Owner</th><th>Status</th></tr></thead><tbody>' + r.requests.map(function (q) {
+          var pr = PRIO[q.priority] || PRIO.normal, due = (q.triage || {}).dueAt || '';
+          return '<tr class="click" data-rq="' + esc(q.id) + '"><td><div class="t">' + esc(q.title) + '</div><div class="xs faint">' + esc(q.number) + (q.counterparty ? ' · ' + esc(q.counterparty) : '') + (q.value ? ' · ' + money(q.value) : '') + '</div></td><td class="small">' + esc((q.requester || {}).name || '') + '</td><td>' + (pr[0] ? st(pr[0], pr[1]) : '<span class="xs faint">Normal</span>') + '</td><td class="small nowrap' + (q.overdue ? ' bad-t' : '') + '">' + (q.open ? esc(due) + (q.overdue ? ' · overdue' : '') : '—') + '</td><td class="small">' + esc(q.assignee || '—') + '</td><td>' + st(q.status === 'converted' ? 'ok' : q.status === 'declined' ? 'archived' : q.status === 'new' ? 'info' : 'warn', q.statusLabel) + '</td></tr>';
+        }).join('') + '</tbody></table>' : '<div class="empty"><b>No requests here</b>' + (f.status === 'open' ? 'New requests appear here as soon as someone asks.' : '') + '</div>') + '</div>';
+      wireBanner();
+      $('#rqNew', v).onclick = function () { requestModal(r, function (q) { f.status = 'open'; draw(); requestDetail(q.id, r, draw); }); };
+      $$('[data-rs]', v).forEach(function (b) { b.onclick = function () { f.status = b.dataset.rs; draw(); }; });
+      if ($('#rqMine', v)) $('#rqMine', v).onchange = function () { f.scope = this.checked ? 'mine' : ''; draw(); };
+      $$('[data-rq]', v).forEach(function (row) { row.onclick = function () { requestDetail(row.dataset.rq, r, draw); }; });
+      if (openId) { var o = openId; openId = null; requestDetail(o, r, draw); }
+    }).catch(fail(v));
+  };
+  draw();
+}
+function requestModal(r, done) {
+  modal('<h2>Request an agreement</h2><p class="muted small" style="margin-top:-4px">Tell legal what you need. Triage picks the template and the owner straight away.</p><form id="rqf">' +
+    '<div class="field"><label class="f">What do you need?</label><input type="text" name="title" required maxlength="160" placeholder="e.g. NDA with Beacon Labs for a data pilot"></div>' +
+    '<div class="grid2"><div class="field"><label class="f">Type</label><select name="docType"><option value="">Let triage decide</option>' + r.types.map(function (t) { return '<option>' + esc(t) + '</option>'; }).join('') + '</select></div><div class="field"><label class="f">Needed by</label><input type="date" name="neededBy"></div></div>' +
+    '<div class="grid2"><div class="field"><label class="f">Counterparty</label><input type="text" name="counterparty" maxlength="160" placeholder="Company or person"></div><div class="field"><label class="f">Their email</label><input type="email" name="counterpartyEmail"></div></div>' +
+    '<div class="grid2"><div class="field"><label class="f">Approximate value (USD)</label><input type="number" name="value" min="0" step="1"></div><div></div></div>' +
+    '<div class="field"><label class="f">Details</label><textarea name="details" maxlength="3000" placeholder="Purpose, special terms, anything legal should know"></textarea></div>' +
+    '<div class="row" style="justify-content:flex-end"><button type="button" class="btn ghost" id="rqc">Cancel</button><button class="btn primary">Send request</button></div></form>', function (m, close) {
+    $('#rqc', m).onclick = close;
+    $('#rqf', m).onsubmit = function (e) { e.preventDefault(); var p = formData(this); act($('button.primary', m), call('requests.create', p)).then(function (q) { close(); toast(q.number + ' sent' + (q.triage.ownerName ? ' to ' + q.triage.ownerName : '') + ' · ' + (PRIO[q.priority] || PRIO.normal)[1].toLowerCase() + ' · due ' + q.triage.dueAt); refreshCounts(true); done(q); }).catch(function () {}); };
+  });
+}
+function requestDetail(id, list, redraw) {
+  var q = list.requests.filter(function (x) { return x.id === id; })[0];
+  if (!q) return call('requests.list', { status: '' }).then(function (r) { var x = r.requests.filter(function (y) { return y.id === id; })[0]; if (x) requestDetail(id, r, redraw); });
+  var t = q.triage || {}, h = list.handler && q.open, pr = PRIO[q.priority] || PRIO.normal;
+  var row = function (l, v) { return '<div class="kv"><span>' + l + '</span><b>' + v + '</b></div>'; };
+  modal('<h2 style="margin-bottom:2px">' + esc(q.title) + '</h2><div class="xs faint" style="margin-bottom:10px">' + esc(q.number) + ' · requested by ' + esc((q.requester || {}).name || '') + ' · ' + when(q.createdAt) + ' · ' + st(q.status === 'converted' ? 'ok' : q.status === 'declined' ? 'archived' : 'info', q.statusLabel) + '</div>' +
+    '<div class="grid2">' + row('Counterparty', esc(q.counterparty || '—') + (q.counterpartyEmail ? ' <span class="xs faint">' + esc(q.counterpartyEmail) + '</span>' : '')) + row('Value', q.value ? money(q.value) : '—') + row('Needed by', esc(q.neededBy || '—')) + row('Type', esc(q.docType || '—')) + '</div>' +
+    (q.details ? '<p class="small" style="white-space:pre-line;background:#faf9fd;border:1px solid var(--line);border-radius:10px;padding:10px">' + esc(q.details) + '</p>' : '') +
+    (q.doc ? '<div class="banner ok"><span>Draft created: <a href="#doc/' + esc(q.doc.id) + '">' + esc(q.doc.title) + '</a> · ' + esc(q.doc.statusLabel) + '</span></div>' : '') +
+    '<div class="triage"><div class="row sp"><b>✦ Triage</b>' + (pr[0] ? st(pr[0], pr[1]) : '<span class="xs faint">Normal priority</span>') + '</div>' +
+      '<div class="grid2" style="margin-top:6px">' + row('Template', esc(t.templateName || 'None — draft from scratch')) + row('Owner', esc(((list.handlers || []).filter(function (u) { return u.email === q.assignee; })[0] || {}).name || q.assignee || 'Unassigned')) + row('Due', esc(t.dueAt || '—') + (q.overdue ? ' <span class="bad-t">overdue</span>' : '')) + row('Priority', pr[1]) + '</div>' +
+      '<ul class="small" style="margin:8px 0 0;padding-left:18px">' + (t.reasons || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      ((t.related || []).length ? '<div class="small" style="margin-top:6px"><b>Related:</b> ' + t.related.map(function (x) { return x.kind === 'document' ? '<a href="#doc/' + esc(x.id) + '">' + esc(x.title) + '</a> <span class="xs faint">(' + esc(x.status) + ')</span>' : esc(x.title) + ' <span class="xs faint">(' + esc(x.status) + ')</span>'; }).join(' · ') + '</div>' : '') + '</div>' +
+    (h ? '<div class="rq-actions"><div class="grid2"><div class="field"><label class="f">Template for the draft</label><select id="rqTpl"><option value="">No template (blank draft)</option>' + list.templates.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === (q.templateId || t.templateId) ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') + '</select></div><div class="field"><label class="f">Owner</label><select id="rqOwn"><option value="">Unassigned</option>' + list.handlers.map(function (u) { return '<option value="' + esc(u.email) + '"' + (u.email === q.assignee ? ' selected' : '') + '>' + esc(u.name) + '</option>'; }).join('') + '</select></div></div>' +
+      '<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn primary" id="rqConv">Create the draft</button><button class="btn" id="rqProg">' + (q.status === 'in_progress' ? 'Waiting for requester' : 'Mark in progress') + '</button><button class="btn ghost" id="rqNote">Add note</button><button class="btn ghost danger" id="rqDec">Decline…</button></div></div>' : '') +
+    '<h3 style="margin:14px 0 6px">Activity</h3><div class="timeline small">' + (q.events || []).slice().reverse().map(function (e) { return '<div><span class="xs faint">' + when(e.at) + '</span> <b>' + esc(e.type.replace(/_/g, ' ')) + '</b> · ' + esc(e.by === 'system' ? 'Triage' : e.by) + (e.note ? ' — ' + esc(e.note) : '') + '</div>'; }).join('') + '</div>',
+  function (m, close) {
+    if (!h) return;
+    var upd = function (p, msg) { return act(null, call('requests.update', Object.assign({ id: q.id }, p)), msg).then(function () { close(); refreshCounts(true); redraw(); }).catch(function () {}); };
+    $('#rqOwn', m).onchange = function () { upd({ assignee: this.value }, 'Owner updated'); };
+    $('#rqConv', m).onclick = function () { act(this, call('requests.convert', { id: q.id, templateId: $('#rqTpl', m).value })).then(function (x) { close(); toast('Draft created'); refreshCounts(true); location.hash = '#doc/' + x.doc.id; }).catch(function () {}); };
+    $('#rqProg', m).onclick = function () { upd({ status: q.status === 'in_progress' ? 'waiting' : 'in_progress' }, 'Status updated'); };
+    $('#rqNote', m).onclick = function () { ask('Add a note', 'Note (the requester can see it)').then(function (n) { if (n) upd({ note: n }, 'Note added'); }); };
+    $('#rqDec', m).onclick = function () { ask('Decline ' + q.number, 'Reason (sent to the requester)').then(function (n) { if (n) upd({ status: 'declined', note: n }, 'Declined'); }); };
+  }, true);
+}
+function vAssistant(v, preset) {
+  title('Ask IntelliDocs');
+  var hist = S.askHist || (S.askHist = []);
+  var cell = function (c) { return c && c.doc ? '<a href="#doc/' + esc(c.doc) + '">' + esc(c.text) + '</a>' : esc(c == null ? '' : String(c)); };
+  var fmt = function (n, kind) { return kind === 'money' ? '$' + Math.round(n).toLocaleString('en-US') : String(n); };
+  var chart = function (c) {
+    if (!c || !c.labels || !c.labels.length) return '';
+    var max = Math.max.apply(null, c.values.concat([1]));
+    return '<div class="ask-chart"><div class="xs faint" style="margin-bottom:6px">' + esc(c.title || '') + '</div>' + c.labels.map(function (l, i) { return '<div class="ask-bar"><span class="l" title="' + esc(l) + '">' + esc(l) + '</span><span class="b"><i style="width:' + Math.max(2, Math.round(c.values[i] / max * 100)) + '%"></i></span><span class="n">' + esc(fmt(c.values[i], c.format)) + '</span></div>'; }).join('') + '</div>';
+  };
+  var answerHtml = function (a, i) {
+    if (a.pending) return '<div class="ask-q">' + esc(a.q) + '</div><div class="ask-a card"><span class="spin"></span> Reading your agreements…</div>';
+    if (a.error) return '<div class="ask-q">' + esc(a.q) + '</div><div class="ask-a card"><b>Could not answer.</b> ' + esc(a.error) + '</div>';
+    var r = a.r, cites = r.citations || [];
+    return '<div class="ask-q">' + esc(r.q) + '</div><div class="ask-a card"><p class="ask-text">' + esc(r.answer).replace(/\[(\d{1,2})\]/g, '<sup class="ask-ref" data-ref="' + i + ':$1">[$1]</sup>') + '</p>' +
+      '<div class="xs faint">' + (r.engine === 'model' ? '✦ Written by your AI model from the evidence below' + (r.masked ? ' · ' + r.masked + ' identifiers masked' : '') : 'Rules engine') + ' · ' + r.scanned + ' agreements read · scope: ' + esc(r.scope) + (r.note ? ' · ' + esc(r.note) : '') + '</div>' +
+      chart(r.chart) +
+      (r.table && r.table.rows.length ? '<div class="ask-tbl"><table class="tbl"><thead><tr>' + r.table.columns.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' + r.table.rows.map(function (row) { return '<tr>' + row.map(function (c) { return '<td>' + cell(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' : '') +
+      (cites.length ? '<div class="ask-cites"><div class="xs faint" style="margin:10px 0 6px">Evidence</div>' + cites.map(function (c, k) { return '<button type="button" class="ask-cite" data-cdoc="' + esc(c.docId) + '" data-ctext="' + esc(c.text) + '"><b>[' + (k + 1) + '] ' + esc(c.title) + (c.block ? ' · ¶' + c.block : '') + '</b><span>' + esc(c.text) + '</span></button>'; }).join('') + '</div>' : '') +
+      (r.followups && r.followups.length ? '<div class="ask-chips" style="margin-top:10px">' + r.followups.map(function (f) { return '<button type="button" class="chipbtn" data-ask="' + esc(f) + '">' + esc(f) + '</button>'; }).join('') + '</div>' : '') + '</div>';
+  };
+  var draw = function (sugs, ai) {
+    v.innerHTML = banner() + '<div class="ask-wrap"><div class="ask-head"><h2>Ask about all your agreements</h2><p class="muted small">Renewals, value by counterparty, which contracts have or lack a clause, risk, obligations, what is waiting. Every answer shows the agreements and paragraphs it came from. ' + (ai ? 'Your AI model writes the answer from that evidence.' : 'Answers come from the rules engine; with AI turned on, your model writes them from the same evidence.') + '</p></div>' +
+      '<div id="askLog">' + hist.map(answerHtml).join('') + '</div>' +
+      (hist.length ? '' : '<div class="ask-chips">' + (sugs || []).map(function (q) { return '<button type="button" class="chipbtn" data-ask="' + esc(q) + '">' + esc(q) + '</button>'; }).join('') + '</div>') +
+      '<form id="askF" class="ask-form"><input type="text" id="askQ" maxlength="400" placeholder="e.g. Which agreements with Apex renew in the next 6 months?" autocomplete="off" aria-label="Your question"><button class="btn primary" type="submit">Ask</button>' + (hist.length ? '<button class="btn ghost" type="button" id="askClr">Clear</button>' : '') + '</form></div>';
+    wireBanner && wireBanner();
+    $('#askF', v).onsubmit = function (e) { e.preventDefault(); ask($('#askQ', v).value); };
+    if ($('#askClr', v)) $('#askClr', v).onclick = function () { S.askHist = hist = []; draw(sugs, ai); };
+    $$('[data-ask]', v).forEach(function (b) { b.onclick = function () { ask(b.dataset.ask); }; });
+    $$('[data-cdoc]', v).forEach(function (b) { b.onclick = function () { S.jump = { doc: b.dataset.cdoc, text: b.dataset.ctext.replace(/^[^—:]{0,80}(—|:)\s*/, ''), at: Date.now() }; location.hash = '#doc/' + b.dataset.cdoc; }; });
+    $$('[data-ref]', v).forEach(function (sp) { sp.onclick = function () { var x = sp.dataset.ref.split(':'), el = $$('.ask-a', v)[Number(x[0])], c = el && $$('.ask-cite', el)[Number(x[1]) - 1]; if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.classList.add('hl'); setTimeout(function () { c.classList.remove('hl'); }, 1600); } }; });
+    var log = $$('.ask-a', v); if (log.length) log[log.length - 1].scrollIntoView({ block: 'nearest' });
+    if (!('ontouchstart' in window)) $('#askQ', v).focus();
+  };
+  var state = { sugs: null, ai: false };
+  var ask = function (q) {
+    q = String(q || '').trim(); if (q.length < 3) return;
+    var item = { q: q, pending: true }; hist.push(item); if (hist.length > 12) hist.shift(); draw(state.sugs, state.ai);
+    call('assistant.ask', { q: q }).then(function (r) { item.pending = false; item.r = r; }).catch(function (e) { item.pending = false; item.error = e.message; }).then(function () { if (S.route === 'assistant') draw(state.sugs, state.ai); });
+  };
+  call('assistant.suggestions').then(function (x) { state.sugs = x.suggestions; state.ai = x.ai; draw(x.suggestions, x.ai); if (preset) ask(decodeURIComponent(preset)); else if (S.askNext) { var n = S.askNext; S.askNext = null; ask(n); } }).catch(fail(v));
+}
 function vObligations(v) {
   title('Obligations');
   var f = S.oblFilter || (S.oblFilter = { status: 'open', within: '', mine: false });
@@ -1510,7 +1733,7 @@ function vSettings(v) {
       '<div style="margin-top:12px">' + meterB('Document vault' + (vz.unlimited ? '' : vz.enabled ? ' (' + vz.includedGB + ' GB free + paid vault)' : ' (' + vz.includedGB + ' GB free)'), vz.bytes || 0, vz.unlimited ? 0 : vz.limit) + '<p class="help">' + gbs(vz.bytes) + ' stored' + (vz.unlimited ? '' : ' of ' + gbs(vz.limit)) + ' — every document version, template and executed PDF is kept in the Intellisoft vault.' + (K !== 'platform' && !vz.unlimited ? ' <a href="#billing">Storage options →</a>' : '') + '</p></div></div>';
     v.innerHTML = banner() + '<p class="muted">' + (K === 'individual' ? 'Settings for your personal workspace' : 'Settings for everyone in ' + esc(r.org.name)) + '. Your own name, email, password, two-factor and sessions are in <a href="#profile">My profile</a>.</p>' + acct +
       '<div class="card"><h2>' + (K === 'individual' ? 'Workspace' : 'Organization') + '</h2><form id="of" class="grid3" style="margin-top:10px"><div class="field"><label class="f">Name</label><input type="text" name="name" value="' + esc(r.org.name) + '"' + dis + '></div><div class="field"><label class="f">Brand name on emails and signing pages</label><input type="text" name="brandName" value="' + esc(s.brandName || '') + '"' + dis + '></div><div class="field"><label class="f">Email footer</label><input type="text" name="emailFooter" value="' + esc(s.emailFooter || '') + '"' + dis + '></div>' + (K === 'organization' ? customerFields(r.org.customerType, r.org.entityType, dis) : '') + '<div><button class="btn primary"' + dis + '>Save</button></div></form></div>' +
-      '<div class="card"><h2>Signing & workflow</h2><form id="wf" style="margin-top:10px"><div class="grid2"><div>' + chk('blockOnHigh', 'High-risk findings block submission and sending', 'Legal can waive individual findings with a recorded reason.') + chk('requireApprovalToSend', 'Documents must pass their approval policies before sending') + chk('signerAccessCode', 'Suggest access codes for signers', 'Senders can still set a code per recipient.') + '</div><div>' + chk('autoTrustChain', 'Register executed agreements in TrustChain') + chk('autoObligations', 'Extract obligations when an agreement completes') + '</div></div><div class="grid3">' + num('envelopeExpiryDays', 'Envelopes expire after (days)', 1, 365) + num('reminderDays', 'Automatic reminder every (days, 0 = off)', 0, 30) + '<div class="field"><label class="f">&nbsp;</label><button class="btn primary"' + dis + '>Save workflow settings</button></div></div></form></div>' +
+      '<div class="card"><h2>Signing & workflow</h2><form id="wf" style="margin-top:10px"><div class="grid2"><div>' + chk('blockOnHigh', 'High-risk findings block submission and sending', 'Legal can waive individual findings with a recorded reason.') + chk('requireApprovalToSend', 'Documents must pass their approval policies before sending') + chk('signerAccessCode', 'Suggest access codes for signers', 'Senders can still set a code per recipient.') + '</div><div>' + chk('autoTrustChain', 'Register executed agreements in TrustChain') + chk('autoObligations', 'Extract obligations when an agreement completes') + '<label class="check"><input type="checkbox" name="signerSummary"' + (s.signerSummary !== false ? ' checked' : '') + dis + '> <span>Show signers a plain-language summary<br><span class="xs faint">Key terms from the document (payment, term, renewal, liability, governing law), each linked to its paragraph. Made by the rules engine; no AI model sees the signer’s document.</span></span></label>' + '</div></div><div class="grid3">' + num('envelopeExpiryDays', 'Envelopes expire after (days)', 1, 365) + num('reminderDays', 'Automatic reminder every (days, 0 = off)', 0, 30) + '<div class="field"><label class="f">&nbsp;</label><button class="btn primary"' + dis + '>Save workflow settings</button></div></div></form></div>' +
       (r.ai && r.ai.managedBy === 'platform' ? aiManagedCard(r.ai) : '<div class="card"><h2>Private AI gateway</h2><p class="muted small" style="margin-top:4px">Controls what Copilot may send to a model provider. Without a provider, Copilot uses the deterministic rules engine and Google Translate.</p><form id="af"><div class="grid3"><div class="field"><label class="f">AI mode</label><select name="aiMode"' + dis + '>' + [['masked', 'Masked — identifiers replaced before sending (recommended)'], ['full', 'Full — send text unmasked'], ['off', 'Off — never call a model']].map(function (o) { return '<option value="' + o[0] + '"' + (s.aiMode === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div><div class="field"><label class="f">Provider</label><select name="aiProvider"' + dis + '>' + r.providers.map(function (p) { return '<option value="' + p.id + '"' + (s.aiProvider === p.id ? ' selected' : '') + '>' + esc(p.name) + (p.configured ? ' ✓' : '') + '</option>'; }).join('') + '</select></div><div class="field"><label class="f">Model (blank = default)</label><input type="text" name="aiModel" value="' + esc(s.aiModel || '') + '"' + dis + '></div></div><button class="btn primary"' + dis + '>Save AI settings</button></form>' +
       '<table class="tbl" style="margin-top:14px">' + r.providers.map(function (p) { return '<tr><td><b>' + esc(p.name) + '</b><div class="xs faint">' + esc((s.aiProvider === p.id && s.aiModel) || p.defaultModel || '') + '</div><div class="ptest" id="pt-' + p.id + '"></div></td><td>' + (p.configured ? st('ok', 'Configured · ' + (p.source || 'endpoint')) : st('info', 'Not configured')) + '</td><td class="nowrap"><button class="btn sm" data-pk="' + p.id + '"' + dis + '>Set key</button> ' + (p.configured ? '<button class="btn sm" data-pt="' + p.id + '">Test</button> <button class="btn sm danger" data-pr="' + p.id + '"' + dis + '>Remove</button>' : '') + '</td></tr>'; }).join('') + '</table></div>') +
       '<div class="card"><h2>Webhooks</h2><p class="muted small" style="margin-top:4px">POST events (' + esc(r.webhookEvents.join(', ')) + ') to your system. Each request carries <span class="mono">X-IntelliDocs-Signature: sha256=HMAC(body, secret)</span>.</p>' + (!ctrlOk(r, 'developer') ? managedNote('Webhooks') : !hasFeature('api') ? lockedHtml('Webhooks', 'Event delivery to your systems is included in Professional and Enterprise.') : '<form id="whf" class="row"><input type="url" name="webhookUrl" placeholder="https://…" value="' + esc(s.webhookUrl || '') + '" style="max-width:420px"' + dis + '><button class="btn primary"' + dis + '>Save URL</button><button type="button" class="btn" id="whs"' + dis + '>' + (r.webhookSecretSet ? 'Rotate secret' : 'Create secret') + '</button><button type="button" class="btn" id="wht"' + dis + '>Send test</button></form>') + '</div>' +

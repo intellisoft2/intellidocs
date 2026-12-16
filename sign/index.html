@@ -67,6 +67,7 @@ label.fl{display:block;font-size:12px;font-weight:700;color:var(--dim);margin:10
 @media(max-width:700px){.ed{padding:18px 14px}.bar .prog{display:none}.f{max-width:100%}}
 
 .modal-bg{overflow:auto}.modal{max-height:88vh;overflow:auto}.typed{overflow-wrap:anywhere}.pf>.f,.pf.filled{min-width:0;min-height:0;overflow:hidden;line-height:1;gap:2px}.pf>.f img,.pf.filled img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;min-width:0}.pf>.f .sig,.pf.filled .sig{line-height:1;white-space:nowrap}.f.done.req:after{display:none}.pf>.f.done{padding:1px 2px}.pf.filled{justify-content:center}.f img{max-width:100%;object-fit:contain}
+.sumry summary{cursor:pointer;list-style:none}.sumry summary::-webkit-details-marker{display:none}.sumry summary h3{margin:0}.sumry summary h3:after{content:' ▾';font-size:12px;color:#8a85a3}.sumry dl{margin:10px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}.sumry dl>div{min-width:0}.sumry dt{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#8a85a3;font-weight:700;margin-bottom:2px}.sumry dd{margin:0;font-size:14px;line-height:1.45}.sumry .linkb{border:0;background:none;color:#5635df;font:inherit;font-size:12.5px;cursor:pointer;padding:0;text-decoration:underline;white-space:nowrap}.sum-hl{background:#fff3c4;outline:2px solid #f5d77a;border-radius:3px}@media(max-width:600px){.sumry dl{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -223,6 +224,7 @@ var I18N_STRINGS = {
     closed_title: 'This document is closed', closed_help: 'It is {status}. Contact the sender if you have questions.',
     consent_title: 'Before you start', agree: 'I agree — continue', decline: 'Decline to sign', decline_reason: 'Tell the sender why you are declining', decline_go: 'Decline', declined_title: 'You declined', declined_help: 'We let the sender know.',
     from: 'From {sender} at {org}', sign_title: 'Review and sign', left: '{n} required left', next: 'Next', finish: 'Finish', finishing: 'Signing…', view_only: 'This copy is for your information. There is nothing to sign.',
+    sum_title: 'What you’re signing', sum_note: 'Summary made automatically from the document text. It is not legal advice; the document itself is what you agree to.', sum_show: 'See in document', sum_parties: 'Parties', sum_effective: 'Effective date', sum_term: 'Term', sum_amount: 'Amount', sum_payment: 'Payment terms', sum_renewal: 'Renewal', sum_auto: 'Renews automatically unless notice is given', sum_notice: 'Notice period', sum_termination: 'Ending the agreement', sum_cap: 'Liability limit', sum_law: 'Governing law',
     adopt_title: 'Adopt your signature', tab_type: 'Type', tab_draw: 'Draw', clear: 'Clear', full_name: 'Full name', initials: 'Initials', adopt: 'Adopt and sign', draw_here: 'Draw your signature here',
     sign_here: 'Sign', initial_here: 'Initial', choose: 'Choose…', attach: 'Attach a file', uploading: 'Uploading…', remove: 'Remove', required: 'Required', optional: 'Optional', fix: 'Please fix this field',
     pay_title: 'Payment', pay_due: '{amount} is due when you sign.', pay_btn: 'Pay {amount}', paid: 'Paid {amount}', pay_wait: 'Confirming your payment…', pay_first: 'Pay first, then finish signing.',
@@ -249,6 +251,7 @@ var I18N_STRINGS = {
     closed_title: 'Este documento está cerrado', closed_help: 'Su estado es: {status}. Contacte al remitente si tiene preguntas.',
     consent_title: 'Antes de empezar', agree: 'Acepto — continuar', decline: 'Rechazar la firma', decline_reason: 'Indique al remitente por qué rechaza', decline_go: 'Rechazar', declined_title: 'Ha rechazado', declined_help: 'Hemos avisado al remitente.',
     from: 'De {sender} en {org}', sign_title: 'Revisar y firmar', left: 'Faltan {n} obligatorios', next: 'Siguiente', finish: 'Finalizar', finishing: 'Firmando…', view_only: 'Esta copia es informativa. No hay nada que firmar.',
+    sum_title: 'Lo que va a firmar', sum_note: 'Resumen generado automáticamente a partir del texto. No es asesoramiento legal; lo que acepta es el documento.', sum_show: 'Ver en el documento', sum_parties: 'Partes', sum_effective: 'Fecha de vigencia', sum_term: 'Plazo', sum_amount: 'Importe', sum_payment: 'Condiciones de pago', sum_renewal: 'Renovación', sum_auto: 'Se renueva automáticamente salvo aviso', sum_notice: 'Plazo de aviso', sum_termination: 'Terminación', sum_cap: 'Límite de responsabilidad', sum_law: 'Ley aplicable',
     adopt_title: 'Adopte su firma', tab_type: 'Escribir', tab_draw: 'Dibujar', clear: 'Borrar', full_name: 'Nombre completo', initials: 'Iniciales', adopt: 'Adoptar y firmar', draw_here: 'Dibuje su firma aquí',
     sign_here: 'Firmar', initial_here: 'Iniciales', choose: 'Elija…', attach: 'Adjuntar un archivo', uploading: 'Subiendo…', remove: 'Quitar', required: 'Obligatorio', optional: 'Opcional', fix: 'Corrija este campo',
     pay_title: 'Pago', pay_due: 'Debe pagar {amount} al firmar.', pay_btn: 'Pagar {amount}', paid: 'Pagado {amount}', pay_wait: 'Confirmando su pago…', pay_first: 'Pague primero y luego termine de firmar.',
@@ -273,6 +276,7 @@ var I18N_STRINGS = {
     closed_title: 'Ce document est clos', closed_help: 'Statut : {status}. Contactez l’expéditeur pour toute question.',
     consent_title: 'Avant de commencer', agree: 'J’accepte — continuer', decline: 'Refuser de signer', decline_reason: 'Indiquez à l’expéditeur pourquoi vous refusez', decline_go: 'Refuser', declined_title: 'Vous avez refusé', declined_help: 'Nous avons prévenu l’expéditeur.',
     from: 'De {sender} chez {org}', sign_title: 'Relire et signer', left: '{n} champ(s) obligatoire(s) restant(s)', next: 'Suivant', finish: 'Terminer', finishing: 'Signature…', view_only: 'Cette copie est pour information. Il n’y a rien à signer.',
+    sum_title: 'Ce que vous signez', sum_note: 'Résumé créé automatiquement à partir du texte. Ce n’est pas un avis juridique ; c’est le document qui vous engage.', sum_show: 'Voir dans le document', sum_parties: 'Parties', sum_effective: 'Date d’effet', sum_term: 'Durée', sum_amount: 'Montant', sum_payment: 'Conditions de paiement', sum_renewal: 'Renouvellement', sum_auto: 'Renouvelé automatiquement sauf préavis', sum_notice: 'Préavis', sum_termination: 'Résiliation', sum_cap: 'Plafond de responsabilité', sum_law: 'Droit applicable',
     adopt_title: 'Adoptez votre signature', tab_type: 'Saisir', tab_draw: 'Dessiner', clear: 'Effacer', full_name: 'Nom complet', initials: 'Initiales', adopt: 'Adopter et signer', draw_here: 'Dessinez votre signature ici',
     sign_here: 'Signer', initial_here: 'Parapher', choose: 'Choisir…', attach: 'Joindre un fichier', uploading: 'Envoi…', remove: 'Retirer', required: 'Obligatoire', optional: 'Facultatif', fix: 'Corrigez ce champ',
     pay_title: 'Paiement', pay_due: '{amount} est à régler lors de la signature.', pay_btn: 'Payer {amount}', paid: 'Payé {amount}', pay_wait: 'Confirmation du paiement…', pay_first: 'Payez d’abord, puis terminez la signature.',
@@ -297,6 +301,7 @@ var I18N_STRINGS = {
     closed_title: 'Dieses Dokument ist geschlossen', closed_help: 'Status: {status}. Wenden Sie sich bei Fragen an den Absender.',
     consent_title: 'Bevor Sie beginnen', agree: 'Ich stimme zu — weiter', decline: 'Unterschrift ablehnen', decline_reason: 'Teilen Sie dem Absender den Grund mit', decline_go: 'Ablehnen', declined_title: 'Sie haben abgelehnt', declined_help: 'Wir haben den Absender informiert.',
     from: 'Von {sender} bei {org}', sign_title: 'Prüfen und unterschreiben', left: 'Noch {n} Pflichtfelder', next: 'Weiter', finish: 'Abschließen', finishing: 'Wird unterschrieben…', view_only: 'Diese Kopie dient zur Information. Es gibt nichts zu unterschreiben.',
+    sum_title: 'Was Sie unterschreiben', sum_note: 'Automatisch aus dem Text erstellte Zusammenfassung. Keine Rechtsberatung; maßgeblich ist das Dokument selbst.', sum_show: 'Im Dokument zeigen', sum_parties: 'Parteien', sum_effective: 'Gültig ab', sum_term: 'Laufzeit', sum_amount: 'Betrag', sum_payment: 'Zahlungsbedingungen', sum_renewal: 'Verlängerung', sum_auto: 'Verlängert sich automatisch ohne Kündigung', sum_notice: 'Kündigungsfrist', sum_termination: 'Beendigung', sum_cap: 'Haftungsgrenze', sum_law: 'Anwendbares Recht',
     adopt_title: 'Unterschrift festlegen', tab_type: 'Tippen', tab_draw: 'Zeichnen', clear: 'Löschen', full_name: 'Vollständiger Name', initials: 'Initialen', adopt: 'Übernehmen und unterschreiben', draw_here: 'Unterschrift hier zeichnen',
     sign_here: 'Unterschreiben', initial_here: 'Paraphieren', choose: 'Auswählen…', attach: 'Datei anhängen', uploading: 'Wird hochgeladen…', remove: 'Entfernen', required: 'Pflichtfeld', optional: 'Optional', fix: 'Bitte korrigieren Sie dieses Feld',
     pay_title: 'Zahlung', pay_due: 'Bei der Unterschrift sind {amount} fällig.', pay_btn: '{amount} bezahlen', paid: '{amount} bezahlt', pay_wait: 'Zahlung wird bestätigt…', pay_first: 'Bitte zuerst bezahlen, dann unterschreiben.',
@@ -321,6 +326,7 @@ var I18N_STRINGS = {
     closed_title: 'Este documento está encerrado', closed_help: 'Situação: {status}. Fale com o remetente se tiver dúvidas.',
     consent_title: 'Antes de começar', agree: 'Concordo — continuar', decline: 'Recusar assinatura', decline_reason: 'Diga ao remetente por que está recusando', decline_go: 'Recusar', declined_title: 'Você recusou', declined_help: 'Avisamos o remetente.',
     from: 'De {sender} na {org}', sign_title: 'Revisar e assinar', left: 'Faltam {n} obrigatórios', next: 'Próximo', finish: 'Concluir', finishing: 'Assinando…', view_only: 'Esta cópia é informativa. Não há nada para assinar.',
+    sum_title: 'O que você está assinando', sum_note: 'Resumo gerado automaticamente a partir do texto. Não é aconselhamento jurídico; o que você aceita é o documento.', sum_show: 'Ver no documento', sum_parties: 'Partes', sum_effective: 'Data de vigência', sum_term: 'Prazo', sum_amount: 'Valor', sum_payment: 'Condições de pagamento', sum_renewal: 'Renovação', sum_auto: 'Renova automaticamente salvo aviso', sum_notice: 'Prazo de aviso', sum_termination: 'Rescisão', sum_cap: 'Limite de responsabilidade', sum_law: 'Lei aplicável',
     adopt_title: 'Adote sua assinatura', tab_type: 'Digitar', tab_draw: 'Desenhar', clear: 'Limpar', full_name: 'Nome completo', initials: 'Iniciais', adopt: 'Adotar e assinar', draw_here: 'Desenhe sua assinatura aqui',
     sign_here: 'Assinar', initial_here: 'Rubricar', choose: 'Escolha…', attach: 'Anexar arquivo', uploading: 'Enviando…', remove: 'Remover', required: 'Obrigatório', optional: 'Opcional', fix: 'Corrija este campo',
     pay_title: 'Pagamento', pay_due: '{amount} deve ser pago na assinatura.', pay_btn: 'Pagar {amount}', paid: 'Pago {amount}', pay_wait: 'Confirmando seu pagamento…', pay_first: 'Pague primeiro e depois conclua a assinatura.',
@@ -626,8 +632,19 @@ function drawPage(doc, n, width, box) {
 }
 
 /* ---------- panels: payment, pricing, attachments, notary ---------- */
+function sumJump(text) {
+  var root = $('#doc'); if (!root) return;
+  var norm = function (x) { return String(x).replace(/^[•\s]+/, '').replace(/\s+/g, ' ').trim().toLowerCase(); }, want = norm(text).slice(0, 60);
+  var els = Array.prototype.slice.call(root.querySelectorAll('p,li,h1,h2,h3,h4,td,blockquote')).filter(function (e) { return !e.querySelector('p,li,td') && norm(e.textContent).indexOf(want) >= 0; });
+  if (!els[0]) return; els[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); els[0].classList.add('sum-hl'); setTimeout(function () { els[0].classList.remove('sum-hl'); }, 2200);
+}
 function panels(r) {
   var h = '';
+  if (r.summary && r.summary.items && r.summary.items.length) {   // 1.3.31: what you are signing
+    var lab = function (it) { var k = 'sum_' + it.key, t = T(k); return t && t !== k ? t : it.label; };
+    var val = function (it) { return it.key === 'renewal' ? T('sum_auto') : it.value; };
+    h += '<details class="panel sumry" id="sumry"' + (window.innerWidth > 700 ? ' open' : '') + '><summary><h3 style="display:inline">' + esc(T('sum_title')) + '</h3></summary><dl>' + r.summary.items.map(function (it) { return '<div><dt>' + esc(lab(it)) + '</dt><dd>' + esc(val(it)) + (it.block && r.mode !== 'pdf' ? ' <button type="button" class="linkb" data-sb="' + esc(it.text) + '">' + esc(T('sum_show')) + '</button>' : '') + '</dd></div>'; }).join('') + '</dl><p class="xs faint" style="margin:8px 0 0">' + esc(T('sum_note')) + '</p></details>';
+  }
   if (r.quote) {
     var q = r.quote.quote, c = q.currency, ch = r.quote.canChoose;
     h += '<div class="panel" id="qp"><h3>' + esc(q.title || T('quote_title')) + '</h3><table><tr><th>' + esc(T('item')) + '</th><th class="n">' + esc(T('qty')) + '</th><th class="n">' + esc(T('price')) + '</th><th class="n">' + esc(T('total')) + '</th></tr>' +
@@ -650,6 +667,7 @@ function panels(r) {
       '<label style="display:flex;gap:8px;margin:10px 0 0;font-size:14px"><input type="checkbox" id="nrm"> ' + esc(T('notary_remote')) + '</label><label style="display:flex;gap:8px;margin:8px 0 0;font-size:14px"><input type="checkbox" id="nat"> ' + esc(T('notary_attest')) + '</label></div>';
   }
   $('#panels').innerHTML = h;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sb]'), function (b) { b.onclick = function () { sumJump(b.dataset.sb); }; });
   if ($('#pay')) $('#pay').onclick = function () { var b = this; if (!S.consented) return; busy(b, true); remember(); call('sign.payStart').then(function (x) { if (x.paid) return load(); location.href = x.url; }).catch(function (e) { busy(b, false); toast(e.message, true); }); };
   if ($('#qu')) $('#qu').onclick = function () { var b = this, choices = {}; $$('[data-ql]').forEach(function (i) { choices[i.dataset.ql] = Object.assign(choices[i.dataset.ql] || {}, { include: i.checked }); }); $$('[data-qq]').forEach(function (i) { choices[i.dataset.qq] = Object.assign(choices[i.dataset.qq] || {}, { qty: i.value }); }); busy(b, true); call('sign.quoteChoose', { choices: choices }).then(function () { return call('sign.open'); }).then(function (x) { S = x; documentView(x); }).catch(function (e) { busy(b, false); toast(e.message, true); }); };
   if ($('#atb')) { $('#atb').onclick = function () { $('#atf').click(); }; $('#atf').onchange = function () { upload(this.files[0], $('#atb')).then(function (a) { if (a) panels(S); }); }; }
