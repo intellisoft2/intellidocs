@@ -214,6 +214,9 @@ body.doc-wide .paper-wrap{min-height:calc(100vh - 150px)}body.doc-wide .paper{ma
 /* 1.3.32: clickwrap */
 .cw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:12px}.cw-card{display:block;text-decoration:none;color:inherit}.cw-card:hover{border-color:var(--brand)}.cw-num{font-size:13px;margin:10px 0 2px}.cw-num b{font-size:24px;font-family:var(--display)}
 .cw-two{gap:12px;margin:12px 0}.cw-code{background:#1d1a2e;color:#e9e6ff;border-radius:10px;padding:10px 12px;font-size:12px;white-space:pre-wrap;word-break:break-all;margin:8px 0}.cw-try{display:grid;gap:6px;max-width:360px}.cw-paper{min-height:0;max-height:420px;overflow:auto;padding:18px 22px;max-width:none;box-shadow:none;border:1px solid var(--line);border-radius:10px}
+
+/* 1.3.34: automations */
+.auto-line{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:6px;margin-bottom:6px;align-items:center}.auto-act{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:var(--panel-2)}.auto-act .field{margin:8px 0 0}@media (max-width:640px){.auto-line{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -362,7 +365,7 @@ var FieldCore = (function () {
 (function () {
 'use strict';
 var API_URL = 'https://script.google.com/macros/s/AKfycbwOKXG-Hucgd1ORGfHhps-ystEZ6H_tBmFRYt70b75qHsLUAFX8eFInp4t01zKTOl2DzQ/exec';
-var VERSION = '1.3.33';
+var VERSION = '1.3.34';
 var LOGO = 'data:image/png;base64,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';
 var SITE = 'https://docs.intellisoft-tech.com';
 var S = { token: null, session: null, route: 'overview', dirty: false, users: null };
@@ -710,7 +713,7 @@ function renderAuth(tab) {
 /* ---------------- shell & routing ---------------- */
 var NAV = [
   ['Work', [['overview', 'Overview', '◎'], ['assistant', 'Ask IntelliDocs', '✦'], ['documents', 'Documents', '▤'], ['approvals', 'Approvals', '✓', 'approve', true], ['requests', 'Requests', '⇢', 'docs.view', true], ['agreements', 'Signatures', '✍'], ['forms', 'Signing links', '⇲', 'docs.send'], ['rooms', 'Deal rooms', '⌂', 'docs.send'], ['obligations', 'Obligations', '⏱']]],
-  ['Library', [['library', 'Templates & clauses', '§'], ['playbook', 'Playbook & approvals', '⚖'], ['products', 'Product catalog', '▦'], ['clickwrap', 'Clickwrap', '☑', 'docs.view']]],
+  ['Library', [['library', 'Templates & clauses', '§'], ['playbook', 'Playbook & approvals', '⚖'], ['automations', 'Automations', '↯', 'playbook'], ['products', 'Product catalog', '▦'], ['clickwrap', 'Clickwrap', '☑', 'docs.view']]],
   ['Govern', [['trust', 'TrustChain', '⛓', 'trust'], ['records', 'Records & holds', '▣', 'recordsview'], ['audit', 'Audit trail', '☰', 'audit'], ['compliance', 'Trust & compliance', '◈', 'compliance'], ['users', 'People', '☺', 'users']]],
   ['Organization', [['settings', 'Organization settings', '⚙', 'config'], ['integrations', 'Connected apps', '⇄', 'config'], ['notaries', 'Notaries', '⚜', 'notaries'], ['billing', 'Plan & billing', '$', 'config']]],
   ['Platform', [['platform', 'Tenants & subscriptions', '⌘', 'platform'], ['platformdocs', 'Documents', '▤', 'platform'], ['platformrecovery', 'Recovery', '↻', 'platform'], ['platformsettings', 'Platform settings', '◆', 'platform']]],
@@ -761,7 +764,7 @@ function route() {
   if ($('#side')) $('#side').classList.remove('open');
   var v = $('#view'); v.innerHTML = '<div class="loading"><span class="spin"></span> Loading…</div>';
   if (PREFETCH[S.route]) { try { prefetch(PREFETCH[S.route]()); } catch (e) { /* the page loads on its own */ } }
-  var views = { overview: vOverview, assistant: vAssistant, requests: vRequests, clickwrap: vClickwrap, documents: vDocuments, recycle: vRecycle, doc: vDoc, approvals: vApprovals, agreements: vAgreements, obligations: vObligations, library: vLibrary, playbook: vPlaybook, trust: vTrust, records: vRecords, audit: vAudit, compliance: vCompliance, users: vUsers, settings: vSettings, billing: vBilling, platform: vPlatform, platformsettings: vPlatformSettings, platformdocs: vPlatformDocs, platformrecovery: vPlatformRecovery, profile: vProfile, forms: vForms, rooms: vRooms, products: vProducts, integrations: vIntegrations, notaries: vNotaries };
+  var views = { overview: vOverview, assistant: vAssistant, requests: vRequests, clickwrap: vClickwrap, automations: vAutomations, documents: vDocuments, recycle: vRecycle, doc: vDoc, approvals: vApprovals, agreements: vAgreements, obligations: vObligations, library: vLibrary, playbook: vPlaybook, trust: vTrust, records: vRecords, audit: vAudit, compliance: vCompliance, users: vUsers, settings: vSettings, billing: vBilling, platform: vPlatform, platformsettings: vPlatformSettings, platformdocs: vPlatformDocs, platformrecovery: vPlatformRecovery, profile: vProfile, forms: vForms, rooms: vRooms, products: vProducts, integrations: vIntegrations, notaries: vNotaries };
   (views[S.route] || vOverview)(v, parts[1], parts[2]);
   refreshCounts();
   window.scrollTo(0, 0);
@@ -1518,6 +1521,130 @@ function requestDetail(id, list, redraw) {
     $('#rqProg', m).onclick = function () { upd({ status: q.status === 'in_progress' ? 'waiting' : 'in_progress' }, 'Status updated'); };
     $('#rqNote', m).onclick = function () { ask('Add a note', 'Note (the requester can see it)').then(function (n) { if (n) upd({ note: n }, 'Note added'); }); };
     $('#rqDec', m).onclick = function () { ask('Decline ' + q.number, 'Reason (sent to the requester)').then(function (n) { if (n) upd({ status: 'declined', note: n }, 'Declined'); }); };
+  }, true);
+}
+/* 1.3.34: Automations — when … if … then … rules, test mode and the run log. */
+var AUTO_STATUS = { off: ['archived', 'Off'], test: ['pending', 'Test mode'], on: ['ok', 'On'] };
+var RUN_STATUS = { done: ['ok', 'Done'], partial: ['warn', 'Partly done'], failed: ['fail', 'Failed'], skipped: ['warn', 'Skipped'], dry_run: ['info', 'Test: would run'], no_match: ['archived', 'Test: no match'] };
+function autoGroups(cat, trigger) { var T = cat.triggers[trigger] || {}; return { doc: T.subject !== 'request', request: T.subject === 'request', obligation: T.subject === 'obligation', renewal: T.subject === 'renewal', signer: !!T.signer }; }
+function autoFields(cat, trigger) { var g = autoGroups(cat, trigger); return Object.keys(cat.fields).filter(function (k) { return g[cat.fields[k][1]]; }); }
+function vAutomations(v) {
+  title('Automations');
+  call('automations.list').then(function (cat) {
+    if (S.route !== 'automations') return;
+    S.autoCat = cat;
+    var rows = cat.rules.map(function (r) {
+      var s = AUTO_STATUS[r.status] || AUTO_STATUS.off;
+      return '<tr><td><b>' + esc(r.name) + '</b><div class="xs faint">by ' + esc(r.ownerEmail) + '</div></td><td class="small">' + esc(r.triggerLabel) + (r.conditions.length ? '<div class="xs faint">if ' + r.conditions.map(function (c) { return esc((cat.fields[c.field] || [c.field])[0].toLowerCase() + ' ' + (cat.ops[c.op] || c.op) + (c.value ? ' ' + c.value : '')); }).join(r.options && r.options.match === 'any' ? ' or ' : ' and ') + '</div>' : '') + '</td>' +
+        '<td class="small">' + esc(r.summary) + '</td><td>' + st(s[0], s[1]) + '</td><td class="small">' + (r.runs || 0) + (r.lastRunAt ? '<div class="xs faint">' + esc(when(r.lastRunAt)) + '</div>' : '') + '</td>' +
+        '<td style="white-space:nowrap"><select class="autoSt" data-id="' + esc(r.id) + '" style="width:auto"><option value="off"' + (r.status === 'off' ? ' selected' : '') + '>Off</option><option value="test"' + (r.status === 'test' ? ' selected' : '') + '>Test mode</option><option value="on"' + (r.status === 'on' ? ' selected' : '') + '>On</option></select> ' +
+        '<button class="btn sm autoEdit" data-id="' + esc(r.id) + '">Edit</button> <button class="btn sm ghost autoTry" data-id="' + esc(r.id) + '">Test</button> <button class="btn sm ghost autoDel" data-id="' + esc(r.id) + '" aria-label="Delete">✕</button></td></tr>';
+    }).join('');
+    v.innerHTML = banner() + '<div class="row sp" style="gap:10px;flex-wrap:wrap"><p class="muted" style="margin:0;max-width:720px">When something happens in your workspace, IntelliDocs can check a few conditions and then act for you: assign, notify, apply playbook fixes, submit for approval, send for signature, run an AI step or call a webhook. New automations start in test mode, which records what they would do without doing it. Every run is in the log below and in the audit trail.</p>' +
+      '<button class="btn primary" id="autoNew">＋ New automation</button></div>' +
+      '<div class="card" style="margin-top:12px">' + (cat.rules.length ? '<table class="tbl"><thead><tr><th>Automation</th><th>When</th><th>Then</th><th>Status</th><th>Runs</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>' :
+        '<div class="empty"><b>No automations yet</b>Start with one, for example: when a playbook review finishes with high-risk findings, assign the document to legal and notify its owner.</div>') + '</div>' +
+      '<div class="card"><div class="row sp"><h3 style="margin:0">Run log</h3><span class="xs faint">' + cat.runsToday + ' of ' + cat.limits.runsPerDay + ' live runs used today' + (cat.demo ? ' · demo workspace: no email is sent and no webhook is called' : '') + '</span></div><div id="autoRuns" class="small muted" style="margin-top:8px">Loading…</div></div>';
+    wireBanner();
+    $('#autoNew', v).onclick = function () { autoEdit(cat, null); };
+    $$('.autoEdit', v).forEach(function (b) { b.onclick = function () { autoEdit(cat, cat.rules.filter(function (r) { return r.id === b.dataset.id; })[0]); }; });
+    $$('.autoTry', v).forEach(function (b) { b.onclick = function () { autoTest(cat, cat.rules.filter(function (r) { return r.id === b.dataset.id; })[0]); }; });
+    $$('.autoSt', v).forEach(function (s) { s.onchange = function () { var x = this; act(null, call('automations.setStatus', { id: x.dataset.id, status: x.value }), x.value === 'on' ? 'Automation on: it now runs as you' : x.value === 'test' ? 'Test mode: it records what it would do' : 'Automation off').then(function () { vAutomations(v); }).catch(function () { vAutomations(v); }); }; });
+    $$('.autoDel', v).forEach(function (b) { b.onclick = function () { var r = cat.rules.filter(function (x) { return x.id === b.dataset.id; })[0]; confirmBox('Delete “' + r.name + '”?', 'The automation stops running. Its past runs stay in the log and the audit trail.', 'Delete', true).then(function (yes) { if (yes) act(b, call('automations.remove', { id: r.id }), 'Automation deleted').then(function () { vAutomations(v); }).catch(function () {}); }); }; });
+    autoRuns(cat, $('#autoRuns', v));
+  }).catch(fail(v));
+}
+function autoRuns(cat, el) {
+  call('automations.runs', { limit: 60 }).then(function (runs) {
+    if (!runs.length) { el.innerHTML = 'No runs yet. Runs appear here when an automation’s trigger happens, or when you press Test.'; return; }
+    el.innerHTML = '<table class="tbl"><thead><tr><th>When</th><th>Automation</th><th>About</th><th>Result</th><th>Steps</th></tr></thead><tbody>' + runs.map(function (r, i) {
+      var s = RUN_STATUS[r.status] || ['info', r.status], acts = (r.steps || {}).actions || [];
+      return '<tr class="autoRun" data-i="' + i + '" style="cursor:pointer"><td class="xs">' + esc(dt(r.at)) + '</td><td>' + esc(r.ruleName) + '</td><td class="small">' + esc((r.subject || {}).title || '') + '</td><td>' + st(s[0], s[1]) + '</td><td class="xs faint">' + (acts.length ? acts.map(function (a) { return (a.ok ? '✓ ' : a.skipped ? '– ' : '✕ ') + esc((cat.actions[a.action] || {}).label || a.action); }).join('<br>') : '—') + '</td></tr>';
+    }).join('') + '</tbody></table>';
+    $$('.autoRun', el).forEach(function (tr) { tr.onclick = function () { autoRunDetail(cat, runs[Number(tr.dataset.i)]); }; });
+  }).catch(function (e) { el.textContent = e.message; });
+}
+function autoCondList(cat, list) {
+  return list.length ? '<ul class="small" style="margin:4px 0 0;padding-left:18px">' + list.map(function (c) { return '<li>' + (c.ok ? '✓ ' : '✕ ') + esc(c.label) + ' ' + esc(cat.ops[c.op] || c.op) + (c.value ? ' “' + esc(c.value) + '”' : '') + ' <span class="faint">(it is “' + esc(String(c.actual)) + '”)</span></li>'; }).join('') + '</ul>' : '<p class="small faint" style="margin:4px 0 0">No conditions: it runs every time.</p>';
+}
+function autoRunDetail(cat, r) {
+  var s = RUN_STATUS[r.status] || ['info', r.status], steps = r.steps || {};
+  modal('<h2>' + esc(r.ruleName) + '</h2><p class="small muted">' + esc(dt(r.at)) + ' · ' + esc(((cat.triggers[r.trigger] || {}).label || r.trigger)) + ' · ' + esc((r.subject || {}).title || '') + ' · ' + st(s[0], s[1]) + (r.actor && r.actor !== 'system' ? ' · tested by ' + esc(r.actor) : '') + '</p>' +
+    '<h3>Conditions</h3>' + autoCondList(cat, steps.conditions || []) + '<h3>Actions</h3>' + ((steps.actions || []).length ? '<ol class="small" style="padding-left:18px">' + steps.actions.map(function (a) { return '<li><b>' + (a.ok ? '✓' : a.skipped ? '–' : '✕') + ' ' + esc((cat.actions[a.action] || {}).label || a.action) + '</b><div class="muted">' + esc(a.detail || '') + '</div></li>'; }).join('') + '</ol>' : '<p class="small faint">No actions ran.</p>'), null, true);
+}
+function autoBlank(cat) { return { name: '', trigger: 'review.finished', status: 'test', options: { match: 'all' }, conditions: [], actions: [{ type: 'notify', to: ['owner'], subject: '', message: '' }] }; }
+function autoEdit(cat, rule, after) {
+  var r = JSON.parse(JSON.stringify(rule || autoBlank(cat)));
+  r.options = r.options || { match: 'all' };
+  var people = cat.people.map(function (p) { return p.email; });
+  modal('<h2>' + (rule ? 'Edit automation' : 'New automation') + '</h2><div id="autoForm"></div>', function (m, close) {
+    var box = $('#autoForm', m);
+    var opt = function (list, cur) { return list.map(function (x) { var k = Array.isArray(x) ? x[0] : x, l = Array.isArray(x) ? x[1] : x; return '<option value="' + esc(k) + '"' + (k === cur ? ' selected' : '') + '>' + esc(l) + '</option>'; }).join(''); };
+    var actionHtml = function (a, i) {
+      var T = cat.triggers[r.trigger] || {}, types = Object.keys(cat.actions).filter(function (k) { return cat.actions[k].subjects.indexOf(T.subject) >= 0; });
+      var h = '<div class="auto-act"><div class="row sp" style="gap:8px"><select data-a="' + i + '" data-k="type" class="autoRe" style="width:auto">' + opt(types.map(function (k) { return [k, cat.actions[k].label]; }), a.type) + '</select><button type="button" class="btn sm ghost autoRmA" data-i="' + i + '" aria-label="Remove action">✕</button></div>';
+      if (a.type === 'assign') { var who = T.subject === 'request' ? cat.handlers : people; h += '<div class="field"><label class="f">Assign to</label><select data-a="' + i + '" data-k="to"><option value="">Choose…</option>' + opt(who, a.to) + '</select><div class="help">' + (T.subject === 'request' ? 'Requests go to legal, administrators or owners.' : T.subject === 'obligation' ? 'Becomes the obligation’s owner.' : 'Shares the document with them and emails them.') + '</div></div>'; }
+      if (a.type === 'notify') h += '<div class="field"><label class="f">Who to email</label><input type="text" data-a="' + i + '" data-k="to" value="' + esc((a.to || []).join(', ')) + '" placeholder="owner, role:legal, dana@yourfirm.com"><div class="help">People in your workspace: owner' + (T.subject === 'request' ? ', requester, assignee' : '') + ', role:legal, role:admin, role:approver, role:owner, or their email.</div></div><div class="field"><label class="f">Subject</label><input type="text" data-a="' + i + '" data-k="subject" maxlength="160" value="' + esc(a.subject || '') + '" placeholder="Needs your attention: {{doc.title}}"></div><div class="field"><label class="f">Message</label><textarea rows="3" data-a="' + i + '" data-k="message" maxlength="2000">' + esc(a.message || '') + '</textarea></div>';
+      if (a.type === 'apply_fixes') h += '<p class="small muted" style="margin:6px 0 0">Applies every playbook fix that needs no typing, as a new version, then runs the review again. Fixes that need your own text are left for you.</p>';
+      if (a.type === 'submit_approval') h += '<div class="field"><label class="f">Note to approvers (optional)</label><input type="text" data-a="' + i + '" data-k="note" maxlength="300" value="' + esc(a.note || '') + '"></div><div class="help">Your approval policies decide who approves. High-risk findings still block submission.</div>';
+      if (a.type === 'send_signature') { var rc = (a.recipients || [])[0] || { name: '{{doc.counterparty}}', email: '{{doc.counterpartyEmail}}' }; h += (cat.canSend ? '' : '<p class="small" style="color:var(--red)">Your role cannot send documents for signature.</p>') + '<div class="row" style="gap:8px"><div class="field" style="flex:1"><label class="f">Signer name</label><input type="text" data-a="' + i + '" data-k="rname" value="' + esc(rc.name) + '"></div><div class="field" style="flex:1"><label class="f">Signer email</label><input type="text" data-a="' + i + '" data-k="remail" value="' + esc(rc.email) + '"></div></div><div class="field"><label class="f">Message to the signer</label><textarea rows="2" data-a="' + i + '" data-k="message" maxlength="1000">' + esc(a.message || '') + '</textarea></div><div class="help">Approval rules still apply: a document that needs approval is not sent.</div>'; }
+      if (a.type === 'ai_step') h += (cat.ai ? '' : '<p class="small" style="color:var(--red)">AI is not turned on for this workspace, so this step cannot be saved yet.</p>') + '<div class="field"><label class="f">Instruction for your AI model</label><textarea rows="3" data-a="' + i + '" data-k="prompt" maxlength="2000" placeholder="List the payment terms and anything unusual in {{doc.title}}.">' + esc(a.prompt || '') + '</textarea><div class="help">The document’s text is added after your instruction, with personal details masked when masking is on. The answer is saved as a comment' + (T.subject === 'request' ? ' (a note on the request)' : '') + '.</div></div>';
+      if (a.type === 'webhook') h += (cat.canWebhook ? '' : '<p class="small" style="color:var(--red)">Only owners and administrators can add a webhook' + (cat.demo ? ', and not in the demo workspace' : '') + '.</p>') + '<div class="field"><label class="f">Webhook URL</label><input type="url" data-a="' + i + '" data-k="url" value="' + esc(a.url || '') + '" placeholder="https://hooks.example.com/intellidocs"><div class="help">IntelliDocs POSTs the event as JSON, signed with your webhook secret in X-IntelliDocs-Signature.</div></div>';
+      return h + '</div>';
+    };
+    var draw = function () {
+      var T = cat.triggers[r.trigger] || {}, fields = autoFields(cat, r.trigger);
+      box.innerHTML = '<div class="field"><label class="f">Name</label><input type="text" id="aName" maxlength="120" value="' + esc(r.name) + '" placeholder="Route risky drafts to legal"></div>' +
+        '<h3 style="margin:14px 0 6px">When</h3><div class="row" style="gap:8px;align-items:center"><select id="aTrig" style="flex:1">' + opt(Object.keys(cat.triggers).map(function (k) { return [k, cat.triggers[k].label]; }), r.trigger) + '</select>' +
+        (T.days ? '<span class="small">within</span><input type="number" id="aDays" min="1" max="365" style="width:80px" value="' + esc(String((r.options || {}).days || T.days)) + '"><span class="small">days</span>' : '') + '</div>' +
+        '<h3 style="margin:14px 0 6px">If <select id="aMatch" style="width:auto;font-size:13px">' + opt([['all', 'all of these are true'], ['any', 'any of these is true']], r.options.match || 'all') + '</select></h3>' +
+        r.conditions.map(function (c, i) { return '<div class="auto-line"><select data-c="' + i + '" data-k="field">' + opt(fields.map(function (k) { return [k, cat.fields[k][0]]; }), c.field) + '</select><select data-c="' + i + '" data-k="op">' + opt(Object.keys(cat.ops).map(function (k) { return [k, cat.ops[k]]; }), c.op) + '</select><input type="text" data-c="' + i + '" data-k="value" value="' + esc(c.value || '') + '"' + (c.op === 'is_set' || c.op === 'is_empty' ? ' disabled' : '') + '><button type="button" class="btn sm ghost autoRmC" data-i="' + i + '" aria-label="Remove condition">✕</button></div>'; }).join('') +
+        '<button type="button" class="btn sm ghost" id="aAddC">＋ Condition</button>' + (r.conditions.length ? '' : '<span class="xs faint"> No conditions: it runs every time.</span>') +
+        '<h3 style="margin:14px 0 6px">Then</h3>' + r.actions.map(actionHtml).join('') + '<button type="button" class="btn sm ghost" id="aAddA">＋ Action</button>' +
+        '<details style="margin-top:10px"><summary class="xs">Details you can use in messages: {{…}}</summary><div class="xs faint mono" style="margin-top:4px">' + fields.map(function (k) { return '{{' + esc(k) + '}}'; }).join(' ') + '</div></details>' +
+        '<h3 style="margin:14px 0 6px">Status</h3><div class="row" style="gap:14px">' + [['test', 'Test mode (records what it would do)'], ['on', 'On (acts for you)'], ['off', 'Off']].map(function (x) { return '<label class="check"><input type="radio" name="aStatus" value="' + x[0] + '"' + (r.status === x[0] ? ' checked' : '') + '> ' + esc(x[1]) + '</label>'; }).join('') + '</div>' +
+        '<p class="xs faint">Actions run with your permissions, because you save the automation. Automations do not trigger other automations.</p>' +
+        '<div class="row" style="justify-content:flex-end;gap:8px"><button type="button" class="btn ghost" id="aCancel">Cancel</button><button type="button" class="btn" id="aTry">Test it</button><button type="button" class="btn primary" id="aSave">Save</button></div>';
+      $('#aName', box).oninput = function () { r.name = this.value; };
+      $('#aTrig', box).onchange = function () { r.trigger = this.value; var f2 = autoFields(cat, r.trigger); r.conditions = r.conditions.filter(function (c) { return f2.indexOf(c.field) >= 0; }); var sub = cat.triggers[r.trigger].subject; r.actions = r.actions.filter(function (a) { return cat.actions[a.type].subjects.indexOf(sub) >= 0; }); if (!r.actions.length) r.actions.push({ type: 'notify', to: ['owner'] }); draw(); };
+      if ($('#aDays', box)) $('#aDays', box).oninput = function () { r.options.days = Number(this.value); };
+      $('#aMatch', box).onchange = function () { r.options.match = this.value; };
+      $$('[data-c]', box).forEach(function (el) { el[el.tagName === 'SELECT' ? 'onchange' : 'oninput'] = function () { var c = r.conditions[Number(el.dataset.c)]; c[el.dataset.k] = el.value; if (el.dataset.k === 'op') draw(); }; });
+      $$('[data-a]', box).forEach(function (el) { el[el.tagName === 'SELECT' ? 'onchange' : 'oninput'] = function () {
+        var a = r.actions[Number(el.dataset.a)], k = el.dataset.k;
+        if (k === 'type') { r.actions[Number(el.dataset.a)] = { type: el.value }; return draw(); }
+        if (k === 'to' && a.type === 'notify') a.to = el.value.split(/[,;\s]+/).filter(Boolean);
+        else if (k === 'rname' || k === 'remail') { a.recipients = a.recipients || [{ name: '{{doc.counterparty}}', email: '{{doc.counterpartyEmail}}' }]; a.recipients[0][k === 'rname' ? 'name' : 'email'] = el.value; }
+        else a[k] = el.value; }; });
+      $$('.autoRmC', box).forEach(function (b) { b.onclick = function () { r.conditions.splice(Number(b.dataset.i), 1); draw(); }; });
+      $$('.autoRmA', box).forEach(function (b) { b.onclick = function () { r.actions.splice(Number(b.dataset.i), 1); draw(); }; });
+      $('#aAddC', box).onclick = function () { if (r.conditions.length >= cat.limits.conditions) return toast('At most ' + cat.limits.conditions + ' conditions', true); r.conditions.push({ field: fields[0], op: 'equals', value: '' }); draw(); };
+      $('#aAddA', box).onclick = function () { if (r.actions.length >= cat.limits.actions) return toast('At most ' + cat.limits.actions + ' actions', true); r.actions.push({ type: 'notify', to: ['owner'] }); draw(); };
+      $$('[name=aStatus]', box).forEach(function (el) { el.onchange = function () { r.status = this.value; }; });
+      $('#aCancel', box).onclick = close;
+      $('#aTry', box).onclick = function () { autoTest(cat, null, body()); };
+      $('#aSave', box).onclick = function () { act(this, call('automations.save', body()), r.status === 'on' ? 'Saved: the automation is on' : r.status === 'test' ? 'Saved in test mode' : 'Saved (off)').then(function () { close(); if (after) after(); else if (S.route === 'automations') vAutomations($('#view')); }).catch(function () {}); };
+    };
+    var body = function () {
+      var actions = r.actions.map(function (a) { var o = Object.assign({}, a); if (o.type === 'send_signature' && !o.recipients) o.recipients = [{ name: '{{doc.counterparty}}', email: '{{doc.counterpartyEmail}}' }]; return o; });
+      return { id: rule ? rule.id : undefined, name: r.name, trigger: r.trigger, status: r.status, match: r.options.match, days: r.options.days, conditions: r.conditions, actions: actions };
+    };
+    draw();
+  }, true);
+}
+function autoTest(cat, rule, draft) {
+  var trig = rule ? rule.trigger : draft.trigger, T = cat.triggers[trig] || {}, sub = T.subject;
+  var list = sub === 'request' ? cat.samples.requests : sub === 'obligation' ? cat.samples.obligations : cat.samples.docs, key = sub === 'request' ? 'requestId' : sub === 'obligation' ? 'obligationId' : 'docId';
+  modal('<h2>Test “' + esc((rule || draft).name || 'this automation') + '”</h2><p class="small muted">Pick a ' + (sub === 'request' ? 'request' : sub === 'obligation' ? 'obligation' : 'document') + '. IntelliDocs checks the conditions against it and lists what the actions would do. Nothing is changed and nobody is emailed.</p>' +
+    (list.length ? '<div class="row" style="gap:8px"><select id="tSub" style="flex:1">' + list.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(x.title) + '</option>'; }).join('') + '</select>' + (T.signer ? '<input type="email" id="tSigner" placeholder="Signer email" style="width:200px">' : '') + '<button class="btn primary" id="tRun">Test</button></div><div id="tOut" style="margin-top:12px"></div>' : '<div class="empty"><b>Nothing to test with yet</b>Create a ' + (sub === 'request' ? 'request' : sub === 'obligation' ? 'obligation' : 'document') + ' first.</div>'), function (m) {
+    if (!$('#tRun', m)) return;
+    $('#tRun', m).onclick = function () {
+      var p = rule ? { id: rule.id } : { rule: draft }; p[key] = $('#tSub', m).value; if ($('#tSigner', m)) p.signer = $('#tSigner', m).value;
+      act(this, call('automations.test', p)).then(function (x) {
+        $('#tOut', m).innerHTML = '<p>' + (x.matched ? st('ok', 'The conditions match') : st('archived', 'The conditions do not match')) + ' <span class="small faint">' + esc(x.subject.title || '') + '</span></p>' + autoCondList(cat, x.conditions) +
+          '<h3>' + (x.matched ? 'It would' : 'If they matched, it would') + '</h3><ol class="small" style="padding-left:18px">' + x.plan.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' + (x.runId ? '<p class="xs faint">Recorded in the run log as a test.</p>' : '');
+      }).catch(function () {});
+    };
   }, true);
 }
 /* 1.3.32: clickwrap — versioned terms for your own website, with an acceptance record for every “I agree”. */
